@@ -64,7 +64,6 @@
     let response;
     try {
       response = await fetch(`${BASE}${path}`, {
-        cache: "no-store",
         signal: AbortSignal.timeout(10000)
       });
     } catch {
@@ -91,23 +90,59 @@
     };
   }
 
-  async function readTree(prefix, checkpoint, entries) {
-    const size = Number(checkpoint.size);
-    const tileRoot = await P.rootFromTiles(size, {
+  function verifyEntryRoot(checkpoint, entries) {
+    if (!compareBytes(P.rootFromLeaves(entries.raw), checkpoint.root)) {
+      throw new Error("tree mismatch");
+    }
+  }
+
+  async function readRecentRootEntries(size) {
+    const count = Number(size);
+    if (!Number.isSafeInteger(count) || count < 1) throw new Error("invalid checkpoint size");
+    const bundleCount = Math.ceil(count / 256);
+    const firstBundle = Math.max(0, bundleCount - 2);
+    const entries = [];
+    for (let bundleIndex = firstBundle; bundleIndex < bundleCount; bundleIndex += 1) {
+      const start = bundleIndex * 256;
+      const width = Math.min(256, count - start);
+      const suffix = P.entryBundlePath(bundleIndex, width < 256 ? width : undefined);
+      const raw = P.parseEntryBundle(await fetchBytes(`${ROOT_PATH}/${suffix}`), width);
+      raw.forEach((bytes, offset) => {
+        entries.push({
+          raw: bytes,
+          entry: P.decodeEntry(bytes),
+          index: start + offset
+        });
+      });
+    }
+    return entries;
+  }
+
+  async function proveRootInclusion(checkpoint, entry) {
+    const proof = await P.inclusionProofFromTiles(entry.index, checkpoint.size, {
       async readTiles(paths) {
         return Promise.all(paths.map(async (path) => {
-          const response = await fetch(`${BASE}${prefix}/${path}`, {
-            cache: "no-store",
-            signal: AbortSignal.timeout(10000)
-          });
+          let response;
+          try {
+            response = await fetch(`${BASE}${ROOT_PATH}/${path}`, {
+              signal: AbortSignal.timeout(10000)
+            });
+          } catch {
+            throw new Error("network");
+          }
           if (!response.ok) throw new Error("network");
           return new Uint8Array(await response.arrayBuffer());
         }));
       }
     });
-    const entryRoot = P.rootFromLeaves(entries.raw);
-    if (!compareBytes(tileRoot, checkpoint.root) || !compareBytes(entryRoot, checkpoint.root)) {
-      throw new Error("tree mismatch");
+    if (!P.verifyInclusion(
+      P.hashTileEntry(entry.raw),
+      entry.index,
+      checkpoint.size,
+      proof,
+      checkpoint.root
+    )) {
+      throw new Error("root inclusion proof mismatch");
     }
   }
 
@@ -171,7 +206,33 @@
     const refreshLabel = body.querySelector("[data-refresh]");
     const note = body.querySelector("[data-note]");
     let casts = [];
-    let refreshTimer;
+    let refreshTimer = null;
+    let inFlight = null;
+    let onScreen = false;
+    let hasStarted = false;
+    let lastBallot = null;
+    let lastRoot = null;
+    let lastInclusion = null;
+    const autoStopAt = Date.now() + 15 * 60 * 1000;
+
+    function checkpointKey(checkpoint) {
+      return `${checkpoint.size}:${P.encodeHex(checkpoint.root)}`;
+    }
+
+    function canAutoRefresh() {
+      return onScreen && document.visibilityState === "visible" && Date.now() < autoStopAt;
+    }
+
+    function scheduleAutoRefresh() {
+      clearTimeout(refreshTimer);
+      refreshTimer = null;
+      if (canAutoRefresh()) {
+        refreshTimer = setTimeout(() => {
+          refreshTimer = null;
+          if (canAutoRefresh()) void refresh();
+        }, 60000);
+      }
+    }
 
     function setStep(name, state, text) {
       const item = body.querySelector(`[data-step="${name}"]`);
@@ -189,31 +250,72 @@
       setStep("inclusion", "idle", "Waiting for the root-log inclusion check.");
     }
 
+    function showInvalidCastFailure() {
+      const message = "A cast entry has an invalid commitment or event kind.";
+      title.textContent = "The live log could not be verified";
+      body.querySelector("[data-org]").textContent = "";
+      question.textContent = "";
+      options.replaceChildren();
+      status.textContent = "Verification failed";
+      count.textContent = "—";
+      searchResult.textContent = "";
+      refreshLabel.textContent = "Verification failed";
+      note.textContent = message;
+      setStep("tree", "bad", message);
+      const empty = document.createElement("p");
+      empty.className = "tape-empty";
+      empty.textContent = "The signed log did not pass browser verification.";
+      list.replaceChildren(empty);
+    }
+
     function paintCasts() {
+      if (casts.some((entry) =>
+        typeof entry.c !== "string" ||
+        !/^[0-9a-f]{64}$/.test(entry.c) ||
+        typeof entry.kind !== "string" ||
+        !/^[a-z][a-z.]{0,40}$/.test(entry.kind)
+      )) {
+        showInvalidCastFailure();
+        return false;
+      }
       const query = search.value.trim().toLowerCase();
       const matches = query ? casts.filter((entry) => entry.c.toLowerCase().includes(query)) : [];
-      list.innerHTML = casts.length
-        ? casts
-            .slice()
-            .reverse()
-            .map((entry) => {
-              const matched = query && entry.c.toLowerCase().includes(query);
-              const time = new Date(entry.t * 1000).toLocaleString(undefined, {
-                dateStyle: "medium",
-                timeStyle: "short"
-              });
-              return `<div class="tline${matched ? " match" : ""}" data-c="${entry.c}">
-                <b>#${entry.index}</b><span class="tline-kind">${entry.kind}</span>
-                <span class="h" title="${entry.c}">${entry.c.slice(0, 12)}…</span><time>${time}</time>
-              </div>`;
-            })
-            .join("")
-        : '<p class="tape-empty">No sealed cast commitments are in this checkpoint.</p>';
+      if (!casts.length) {
+        const empty = document.createElement("p");
+        empty.className = "tape-empty";
+        empty.textContent = "No sealed cast commitments are in this checkpoint.";
+        list.replaceChildren(empty);
+      } else {
+        const rows = casts.slice().reverse().map((entry) => {
+          const row = document.createElement("div");
+          row.className = "tline";
+          row.dataset.c = entry.c;
+          if (query && entry.c.toLowerCase().includes(query)) row.classList.add("match");
+          const index = document.createElement("b");
+          index.textContent = `#${entry.index}`;
+          const kind = document.createElement("span");
+          kind.className = "tline-kind";
+          kind.textContent = entry.kind;
+          const commitmentValue = document.createElement("span");
+          commitmentValue.className = "h";
+          commitmentValue.title = entry.c;
+          commitmentValue.textContent = `${entry.c.slice(0, 12)}…`;
+          const time = document.createElement("time");
+          time.textContent = new Date(entry.t * 1000).toLocaleString(undefined, {
+            dateStyle: "medium",
+            timeStyle: "short"
+          });
+          row.append(index, kind, commitmentValue, time);
+          return row;
+        });
+        list.replaceChildren(...rows);
+      }
       searchResult.textContent = query
         ? matches.length
           ? `Found ${matches.length} cast ${matches.length === 1 ? "entry" : "entries"}.`
           : "No cast entry matches that log commitment."
         : "";
+      return true;
     }
 
     function showManifest() {
@@ -229,11 +331,14 @@
     }
 
     async function refresh() {
+      if (inFlight) return inFlight;
+      clearTimeout(refreshTimer);
+      refreshTimer = null;
+      const run = (async () => {
       if (!P) {
         note.textContent = "The browser verifier did not load.";
         return;
       }
-      clearTimeout(refreshTimer);
       resetSteps();
       note.textContent = "Checking the live Proof Core log…";
       refreshLabel.textContent = "Checking";
@@ -244,12 +349,22 @@
         const ballotVerified = P.verifyCheckpoint(ballotSigned, [BALLOT_KEY]);
         if (ballotVerified.checkpoint.origin !== ORIGIN) throw new Error("checkpoint origin mismatch");
         setStep("ballot", "ok", "The signed ballot checkpoint verifies against the pinned election key.");
-        setStep("tree", "working", "Rebuilding the root from Proof Core tiles and decoded entries.");
+        const ballotKey = checkpointKey(ballotVerified.checkpoint);
+        let ballotEntries;
+        if (lastBallot?.key === ballotKey) {
+          ballotEntries = lastBallot.entries;
+          setStep("tree", "ok", "The signed checkpoint is unchanged; reusing the previously verified entries.");
+        } else {
+          setStep("tree", "working", "Rebuilding the root from the decoded Proof Core entries.");
+        }
         currentStep = "tree";
-        const ballotBundle = await readEntries(BALLOT_PATH, ballotVerified.checkpoint.size);
-        await readTree(BALLOT_PATH, ballotVerified.checkpoint, ballotBundle);
-        const ballotEntries = ballotBundle.entries;
-        setStep("tree", "ok", `The tiles and ${ballotEntries.length} decoded entries both match the signed checkpoint root.`);
+        if (!ballotEntries) {
+          const ballotBundle = await readEntries(BALLOT_PATH, ballotVerified.checkpoint.size);
+          verifyEntryRoot(ballotVerified.checkpoint, ballotBundle);
+          ballotEntries = ballotBundle.entries;
+          lastBallot = { key: ballotKey, entries: ballotEntries };
+          setStep("tree", "ok", `The ${ballotEntries.length} decoded entries match the signed checkpoint root.`);
+        }
         currentStep = "manifest";
         const manifestEntry = ballotEntries[0];
         if (!manifestEntry || manifestEntry.kind !== "ballot.manifest") {
@@ -270,8 +385,14 @@
           minCosigners: 2
         });
         if (rootVerified.checkpoint.origin !== ROOT_ORIGIN) throw new Error("root origin mismatch");
-        const rootEntries = await readEntries(ROOT_PATH, rootVerified.checkpoint.size);
-        await readTree(ROOT_PATH, rootVerified.checkpoint, rootEntries);
+        const rootKey = checkpointKey(rootVerified.checkpoint);
+        let recentRootEntries;
+        if (lastRoot?.key === rootKey) {
+          recentRootEntries = lastRoot.entries;
+        } else {
+          recentRootEntries = await readRecentRootEntries(rootVerified.checkpoint.size);
+          lastRoot = { key: rootKey, entries: recentRootEntries };
+        }
         const cosigners = rootVerified.cosigners.length;
         setStep(
           "root",
@@ -280,26 +401,34 @@
         );
 
         currentStep = "inclusion";
-        setStep("inclusion", "working", "Looking for the ballot checkpoint commitment in the verified root log.");
         const digest = noteDigest(ballotVerified.note.body);
-        const inclusion = rootEntries.entries.find(
-          (entry) => entry.kind === "root.checkpoint" && entry.c === digest
-        );
-        if (inclusion) {
-          setStep(
-            "inclusion",
-            "ok",
-            `The ballot checkpoint is included at root-log entry #${rootEntries.entries.indexOf(inclusion)}.`
-          );
+        const inclusionKey = `${ballotKey}:${rootKey}:${digest}`;
+        if (lastInclusion?.key === inclusionKey) {
+          setStep("inclusion", lastInclusion.state, lastInclusion.text);
         } else {
-          setStep("inclusion", "bad", "This ballot checkpoint is not yet included in the current root checkpoint.");
+          setStep("inclusion", "working", "Looking for the ballot checkpoint commitment in the latest root entries.");
+          const inclusion = recentRootEntries.find(
+            (item) => item.entry.kind === "root.checkpoint" && item.entry.c === digest
+          );
+          if (inclusion) {
+            await proveRootInclusion(rootVerified.checkpoint, inclusion);
+            const text = `The ballot checkpoint is included at root-log entry #${inclusion.index}.`;
+            lastInclusion = { key: inclusionKey, state: "ok", text };
+            setStep("inclusion", "ok", text);
+          } else {
+            const text = "not in the latest root entries yet";
+            lastInclusion = { key: inclusionKey, state: "idle", text };
+            setStep("inclusion", "idle", text);
+          }
         }
 
         currentStep = "ballot";
         const castEntries = ballotEntries
           .map((entry, index) => ({ ...entry, index }))
           .filter((entry) => entry.kind === "ballot.cast");
+        currentStep = "tree";
         casts = castEntries;
+        if (!paintCasts()) throw new Error("invalid cast entry");
         const latest = ballotEntries.at(-1)?.kind;
         status.textContent = ballotEntries.some((entry) => entry.kind === "ballot.result")
           ? "Complete"
@@ -315,7 +444,7 @@
         paintCasts();
         note.textContent =
           "Verified from Proof Core. This board shows sealed commitments, not ballot contents.";
-        refreshLabel.textContent = "Refreshes every 20 seconds";
+        refreshLabel.textContent = "Checks every 60 seconds while visible";
       } catch (error) {
         const message = error instanceof Error ? error.message : "";
         if (message === "manifest does not match the log") {
@@ -340,7 +469,10 @@
           count.textContent = "—";
           casts = [];
           searchResult.textContent = "";
-          list.innerHTML = '<p class="tape-empty">The live log could not be reached.</p>';
+          const empty = document.createElement("p");
+          empty.className = "tape-empty";
+          empty.textContent = "The live log could not be reached.";
+          list.replaceChildren(empty);
           refreshLabel.textContent = "Offline";
           note.textContent = "The live log could not be reached.";
         } else {
@@ -351,14 +483,26 @@
           status.textContent = "Verification failed";
           count.textContent = "—";
           casts = [];
-          list.innerHTML = '<p class="tape-empty">The signed log did not pass browser verification.</p>';
+          const empty = document.createElement("p");
+          empty.className = "tape-empty";
+          empty.textContent = "The signed log did not pass browser verification.";
+          list.replaceChildren(empty);
           refreshLabel.textContent = "Verification failed";
           note.textContent = `Verification failed: ${message || "unexpected proof data"}.`;
-          setStep(currentStep, "bad", `Verification failed: ${message || "unexpected proof data"}.`);
+          setStep(currentStep, "bad", message === "invalid cast entry"
+            ? "A cast entry has an invalid commitment or event kind."
+            : `Verification failed: ${message || "unexpected proof data"}.`);
         }
       } finally {
         body.querySelector("[data-verify-button] button").disabled = false;
-        refreshTimer = setTimeout(refresh, 20000);
+        scheduleAutoRefresh();
+      }
+      })();
+      inFlight = run;
+      try {
+        return await run;
+      } finally {
+        if (inFlight === run) inFlight = null;
       }
     }
 
@@ -373,10 +517,30 @@
     );
     verifyButton.setAttribute("data-verify", "");
     search.addEventListener("input", paintCasts);
-    refresh();
-    root.addEventListener("fig:reset", () => {
-      clearTimeout(refreshTimer);
-      refresh();
+    if (typeof IntersectionObserver === "function") {
+      const observer = new IntersectionObserver((entries) => {
+        onScreen = entries.some((entry) => entry.isIntersecting);
+        if (!onScreen) {
+          clearTimeout(refreshTimer);
+          refreshTimer = null;
+        } else if (canAutoRefresh() && document.visibilityState === "visible") {
+          if (!hasStarted) {
+            hasStarted = true;
+            void refresh();
+          } else {
+            scheduleAutoRefresh();
+          }
+        }
+      });
+      observer.observe(root);
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (!canAutoRefresh()) {
+        clearTimeout(refreshTimer);
+        refreshTimer = null;
+      } else if (hasStarted) {
+        scheduleAutoRefresh();
+      }
     });
   });
 })();

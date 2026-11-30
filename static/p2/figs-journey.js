@@ -28,7 +28,6 @@
         const width = Math.min(256, size - start);
         const path = P.entryBundlePath(start / 256, width < 256 ? width : undefined);
         const response = await fetch(`${base}${LOG_PATH}/${path}`, {
-          cache: "no-store",
           signal: AbortSignal.timeout(10000)
         });
         if (!response.ok) throw new Error("entry bundle unavailable");
@@ -36,23 +35,8 @@
         entries.push(...bundle);
       }
       if (entries.length !== size) throw new Error("incomplete entry bundle");
-      const tileRoot = await P.rootFromTiles(size, {
-        async readTiles(paths) {
-          return Promise.all(paths.map(async (path) => {
-            const response = await fetch(`${base}${LOG_PATH}/${path}`, {
-              cache: "no-store",
-              signal: AbortSignal.timeout(10000)
-            });
-            if (!response.ok) throw new Error("tile unavailable");
-            return new Uint8Array(await response.arrayBuffer());
-          }));
-        }
-      });
       const entryRoot = P.rootFromLeaves(entries);
-      if (
-        !P.equalBytes(tileRoot, verified.checkpoint.root) ||
-        !P.equalBytes(entryRoot, verified.checkpoint.root)
-      ) {
+      if (!P.equalBytes(entryRoot, verified.checkpoint.root)) {
         throw new Error("log root mismatch");
       }
       return entries
@@ -67,7 +51,6 @@
       }
     }
     refreshEar();
-    window.setInterval(refreshEar, 20000);
   })();
 
   const asn = (marginPts, alpha) => { const s = 0.5 + marginPts / 200; const kl = s * Math.log(2 * s) + (1 - s) * Math.log(2 * (1 - s)); return Math.log(1 / alpha) / kl; };

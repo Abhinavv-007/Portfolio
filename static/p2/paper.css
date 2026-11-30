@@ -225,3 +225,6 @@
 .proto span:not(.proto-k):not(.proto-go) { font: 400 0.95rem/1.4 var(--f-sans); color: #b7bdc9; }
 .proto-go { position: absolute; right: 1.3rem; top: 50%; transform: translateY(-50%); font: 700 1.8rem/1 var(--f-sans); color: #7894ff; }
 .claim.m { border-color: var(--warn); }
+@media (max-width: 480px) {
+  .ledger-verify-head { flex-direction: column; align-items: flex-start; }
+}
