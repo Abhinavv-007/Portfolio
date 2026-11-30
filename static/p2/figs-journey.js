@@ -2,14 +2,72 @@
 (function () {
   "use strict";
   const { el, svg, button, tabs, fmt, lerp, clamp, icon, sha256, randomHex, wait, loop } = FK;
-  const API = "https://glass-ballot-box.abhnv.workers.dev", EID = "f7559217-fbc2-474e-a534-3a821f7d2ca4";
-  window.GB = { API, EID };
+  const ORIGIN = "proof.driped.in/ballot/reader-ledger-2026";
+  const LOG_PATH = "/ballot/reader-ledger-2026";
+  const BALLOT_KEY =
+    "proof.driped.in/ballot/reader-ledger-2026+5638e708+AUSx5CpTNpUmomDZU/VbSetTYI2QlRom88Z7Cv59ROT8";
+  window.GB = {};
 
   /* ---------- Ear: ballots on the reader ledger ---------- */
   (async function ear() {
     const out = document.getElementById("earCount"); if (!out) return;
-    try { const r = await fetch(`${API}/api/board?election_id=${EID}`, { signal: AbortSignal.timeout(6000) }); const j = await r.json(); out.textContent = fmt.int((j.ballots || []).length); }
-    catch (_) { out.textContent = "offline"; }
+    async function countVerifiedCasts() {
+      const P = window.DripedProof;
+      if (!P) throw new Error("proof verifier unavailable");
+      const base = "https://proof.driped.in";
+      const checkpointResponse = await fetch(`${base}${LOG_PATH}/checkpoint`, {
+        cache: "no-store",
+        signal: AbortSignal.timeout(10000)
+      });
+      if (!checkpointResponse.ok) throw new Error("checkpoint unavailable");
+      const verified = P.verifyCheckpoint(await checkpointResponse.text(), [BALLOT_KEY]);
+      if (verified.checkpoint.origin !== ORIGIN) throw new Error("wrong log origin");
+      const size = Number(verified.checkpoint.size);
+      const entries = [];
+      for (let start = 0; start < size; start += 256) {
+        const width = Math.min(256, size - start);
+        const path = P.entryBundlePath(start / 256, width < 256 ? width : undefined);
+        const response = await fetch(`${base}${LOG_PATH}/${path}`, {
+          cache: "no-store",
+          signal: AbortSignal.timeout(10000)
+        });
+        if (!response.ok) throw new Error("entry bundle unavailable");
+        const bundle = P.parseEntryBundle(new Uint8Array(await response.arrayBuffer()), width);
+        entries.push(...bundle);
+      }
+      if (entries.length !== size) throw new Error("incomplete entry bundle");
+      const tileRoot = await P.rootFromTiles(size, {
+        async readTiles(paths) {
+          return Promise.all(paths.map(async (path) => {
+            const response = await fetch(`${base}${LOG_PATH}/${path}`, {
+              cache: "no-store",
+              signal: AbortSignal.timeout(10000)
+            });
+            if (!response.ok) throw new Error("tile unavailable");
+            return new Uint8Array(await response.arrayBuffer());
+          }));
+        }
+      });
+      const entryRoot = P.rootFromLeaves(entries);
+      if (
+        !P.equalBytes(tileRoot, verified.checkpoint.root) ||
+        !P.equalBytes(entryRoot, verified.checkpoint.root)
+      ) {
+        throw new Error("log root mismatch");
+      }
+      return entries
+        .map((entry) => P.decodeEntry(entry))
+        .filter((entry) => entry.kind === "ballot.cast").length;
+    }
+    async function refreshEar() {
+      try {
+        out.textContent = fmt.int(await countVerifiedCasts());
+      } catch (_) {
+        out.textContent = "offline";
+      }
+    }
+    refreshEar();
+    window.setInterval(refreshEar, 20000);
   })();
 
   const asn = (marginPts, alpha) => { const s = 0.5 + marginPts / 200; const kl = s * Math.log(2 * s) + (1 - s) * Math.log(2 * (1 - s)); return Math.log(1 / alpha) / kl; };
@@ -28,7 +86,7 @@
       { at: 2, dark: [1, 2], leaks: 2, trust: 60, ev: 8, note: "Second: every handover depends on people you will never meet." },
       { at: 3, dark: [1, 2, 3], leaks: 3, trust: 80, ev: 5, note: "Third: the software's totals are all the public sees." },
       { at: 4, dark: [1, 2, 3, 4], leaks: 4, trust: 95, ev: 3, note: "The result arrives with almost no public evidence attached." },
-      { at: 4, dark: [], leaks: 0, glass: true, trust: 25, ev: 92, note: "Glass version: receipt, published ballot and public proof at every step." }
+      { at: 4, dark: [], leaks: 0, glass: true, trust: 25, ev: 92, note: "Glass version: receipt, sealed commitment and public proof at every step." }
     ];
     host.innerHTML = `<svg role="img" aria-label="A ballot moving through five stages"></svg>
       <div class="meters"><div class="meter-row"><div class="ctl-label"><span>Trust you are asked for</span><span class="val" data-t>10%</span></div><div class="bar"><i></i></div></div>
@@ -150,11 +208,11 @@
       }],
       ["Recorded as cast", "Is my ballot on the public record?", async (L) => {
         const code = randomHex(4).toUpperCase(); L("Your receipt code: <b>" + code + "</b>"); await wait(600);
-        L("Searching 1,000 published ballots…"); await wait(900);
+        L("Searching 1,000 sealed commitments…"); await wait(900);
         L('<span class="ok">Found at position 418, unchanged since the polls closed.</span>');
       }],
-      ["Tallied as recorded", "Do the published ballots add up to the result?", async (L) => {
-        L("Combining 1,000 sealed ballots…"); await wait(800);
+      ["Tallied as recorded", "Does the public evidence support the result?", async (L) => {
+        L("Checking the proofs attached to 1,000 sealed ballots…"); await wait(800);
         L("Decrypted total: A 512, B 488"); await wait(600);
         L("Announced result: A 512, B 488"); await wait(500);
         L('<span class="ok">The totals match, and anyone can repeat this check.</span>');

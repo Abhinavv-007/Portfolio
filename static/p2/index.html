@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The Glass Ballot Box: Verifiable Voting Without Giving Up the Secret Ballot · Abhinav Raj</title>
-  <meta name="description" content="A research paper by Abhinav Raj (June 2025) on how elections can move from trust to evidence: end-to-end verifiable voting, receipts that cannot be sold, risk-limiting audits, where blockchain helps and where it does not, with a live public ledger you can vote on.">
+  <meta name="description" content="A research paper by Abhinav Raj (June 2025) on verifiable voting, encrypted ballots, threshold trustees, and a public Merkle log with signed checkpoints and independent witnesses.">
   <meta name="author" content="Abhinav Raj">
   <meta name="theme-color" content="#2b2925">
   <link rel="canonical" href="https://abhnv.in/p2/">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://abhnv.in/p2/">
   <meta property="og:title" content="The Glass Ballot Box">
-  <meta property="og:description" content="Transparency where it matters, privacy where it counts. A research paper by Abhinav Raj, June 2025, with a live public ledger.">
+  <meta property="og:description" content="Transparency where it matters, privacy where it counts. A research paper by Abhinav Raj, June 2025, with a live board of sealed commitments that readers can verify.">
   <meta property="og:image" content="https://abhnv.in/p2/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,9 +23,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400..900;1,400..700&family=Noto+Serif+Display:ital,wdth,wght@0,62.5..100,400..900;1,62.5..100,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=UnifrakturMaguntia&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="/research/press/katex/katex.min.css">
-  <link rel="stylesheet" href="/research/press/press.css?v=3">
-  <link rel="stylesheet" href="/research/press/press-ui.css?v=3">
-  <link rel="stylesheet" href="/p2/paper.css?v=3">
+  <link rel="stylesheet" href="/research/press/press.css?v=4">
+  <link rel="stylesheet" href="/research/press/press-ui.css?v=4">
+  <link rel="stylesheet" href="/p2/paper.css?v=4">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"The Glass Ballot Box: Verifiable Voting Without Giving Up the Secret Ballot","author":{"@type":"Person","name":"Abhinav Raj","url":"https://abhnv.in/"},"datePublished":"2025-06-01","inLanguage":"en","url":"https://abhnv.in/p2/","keywords":"end-to-end verifiable voting, election security, risk-limiting audit, blockchain, secret ballot, cryptography"}
   </script>
@@ -47,15 +47,15 @@
     <article class="sheet" aria-label="Front page">
       <div class="sheet-half sheet-top">
         <div class="nameplate">
-          <div class="ear"><b>On the public ledger</b><span class="big num" id="earCount">&ndash;</span>reader ballots, each sealed by a hash. Not one of them can be read.</div>
+          <div class="ear"><b>On the public ledger</b><span class="big num" id="earCount">&ndash;</span>cast entries, including revotes. Each is a sealed commitment; ballot contents stay encrypted.</div>
           <div><span class="flag-over">Research Supplement</span><p class="flag">The Build Journal</p></div>
-          <div class="ear ear-r"><b>Price</b><span class="big">One vote</span>Cast it in section 6 and check it yourself.</div>
+          <div class="ear ear-r"><b>The booth</b><span class="big">Vote there</span>Use a one-time credential from the organiser.</div>
         </div>
         <div class="dateline"><span>No. 2</span><span>June 2025</span><span>By Abhinav Raj &middot; abhnv.in</span></div>
         <p class="banner-kicker">Elections, cryptography and public trust</p>
         <h1 class="banner">The Glass Ballot Box</h1>
         <p class="banner-deck">Transparency where it matters, privacy where it counts: how an election can prove it counted right without revealing a single vote.</p>
-        <div class="byline-row"><span>By <strong>Abhinav Raj</strong></span><span data-readtime>35 minute read</span><span>10 sections, a live ledger, 14 things to try</span></div>
+        <div class="byline-row"><span>By <strong>Abhinav Raj</strong></span><span data-readtime>35 minute read</span><span>10 sections, a live verified log, 14 things to try</span></div>
         <span class="fold-hint" aria-hidden="true">Scroll to unfold</span>
       </div>
       <div class="sheet-fold">
@@ -66,7 +66,7 @@
               <h3>An election is not just a count. It is a claim that needs evidence.</h3>
               <p>Every election asks millions of people to accept something enormous: that their individual choices were turned, correctly, into one result. Most voters see only two moments, the vote they cast and the winner announced. Everything between is a sealed box of machines, software, memory cards, storage rooms and people.</p>
               <p>When that box is trusted, it works. When trust breaks, facts alone rarely repair it, because the public is no longer asking who won. It is asking how anyone can know the system did not lie.</p>
-              <p>This paper looks at a different design, sometimes called a glass ballot box. The votes stay secret. The proof that they were counted correctly becomes public, so anyone can check it. One of the figures is a live public ledger you can vote on.</p>
+              <p>This paper looks at a different design, sometimes called a glass ballot box. The votes stay secret. The proof that they were counted correctly becomes public, so anyone can check it. The live figure verifies sealed commitments; voting happens separately in a booth with an organiser-issued credential.</p>
               <p><a class="jump" href="#s1">Continued in section 1</a></p>
             </div>
             <aside class="front-rail">
@@ -112,7 +112,7 @@
           <div class="step"><div><span class="t">Storage and transport</span><p>Records are written to memory cards or boxed as paper and moved. Each handover is a point where you depend on people and procedures you will never meet.</p></div></div>
           <div class="step"><div><span class="t">The tally</span><p>Software adds everything up. Unless it is audited, the public sees only the totals it prints.</p></div></div>
           <div class="step"><div><span class="t">The result</span><p>A winner is announced. In a black-box election, the evidence the public holds at this point is close to nothing: trust is doing all the work.</p></div></div>
-          <div class="step"><div><span class="t">The glass version</span><p>Now run the same journey with evidence attached. Your ballot leaves the booth sealed, with a receipt code. The sealed ballot is published. Anyone can check that the published ballots add up to the result. Watch the evidence meter fill.</p></div></div>
+          <div class="step"><div><span class="t">The glass version</span><p>Now run the same journey with evidence attached. Your ballot leaves the booth encrypted, with a receipt code. A commitment to the encrypted ballot is published. Anyone can check the public evidence without seeing ballot contents. Watch the evidence meter fill.</p></div></div>
         </div>
       </div>
 
@@ -150,7 +150,7 @@
       <div class="col">
         <p class="gist"><b>In short</b>A glass ballot box publishes proof, not votes. Every ballot is sealed before it is made public, so anyone can check the count and nobody can read a choice.</p>
         <p>A glass ballot box does not mean transparent votes. That would destroy the secret ballot, which democracies fought hard for. It means transparent proof. The goal is easy to state and hard to build: let voters and the public check that an election was counted correctly, without letting anyone learn how a particular person voted.</p>
-        <p>Systems built this way are called <dfn data-def="Voting systems in which voters can check their own ballot was recorded correctly and anyone can check the published ballots were tallied correctly, while ballots stay secret.">end-to-end verifiable</dfn>. The election produces evidence that the tally is right, and each voter can check that their own ballot is in it.<a class="cite" data-ref="3">3</a> Cast a ballot below and look at what the public is shown.</p>
+        <p>Systems built this way are called <dfn data-def="Voting systems in which voters can check their own ballot was recorded correctly and anyone can check the published evidence supports the tally, while ballots stay secret.">end-to-end verifiable</dfn>. The election produces evidence that the tally is right, and each voter can check that their own ballot is in it.<a class="cite" data-ref="3">3</a> The live board later in this paper shows sealed commitments, not ballot contents.</p>
 
         <figure class="fig breakout" id="fig-glass" data-resettable data-demo='[["click","Candidate B"],["click","Seal and publish"],["wait",600],["click","What you know"]]'>
           <header class="fig-head"><div><h3>Proofs are public. Choices stay private.</h3><p>Pick an option and seal it. Then switch between what you know and what the public can see.</p></div></header>
@@ -171,7 +171,7 @@
       </header>
       <div class="col">
         <p class="gist"><b>In short</b>Three checks make an election verifiable: cast as intended, recorded as cast, tallied as recorded. The third can be run by anyone, including the people who trust the officials least.</p>
-        <p>Verifiable voting usually comes down to three checks. <strong>Cast as intended:</strong> the voter can confirm the system captured what they meant. <strong>Recorded as cast:</strong> the voter can confirm their ballot made it into the public record. <strong>Tallied as recorded:</strong> anyone can confirm the published ballots were counted correctly.</p>
+        <p>Verifiable voting usually comes down to three checks. <strong>Cast as intended:</strong> the voter can confirm the system captured what they meant. <strong>Recorded as cast:</strong> the voter can confirm their ballot made it into the public record. <strong>Tallied as recorded:</strong> anyone can confirm the public evidence supports the tally.</p>
         <p>The last one is the real shift. Verification stops being private. It becomes public, and the result becomes something that can be checked independently by anyone, including people who distrust the officials. Run all three.</p>
 
         <figure class="fig breakout" id="fig-proofs" data-resettable data-demo='[["click","Run this check",1],["wait",900],["click","Run this check",1],["wait",900],["click","Run this check",1]]'>
@@ -225,17 +225,17 @@
         <p class="sec-deck">Where verification lives.</p>
       </header>
       <div class="col">
-        <p class="gist"><b>In short</b>The public record is a chain of sealed ballots in which each entry carries the fingerprint of the one before it. Change one entry and every link after it breaks, in public.</p>
-        <p>Verifiable designs publish a public record of sealed ballots and the mathematical proofs that go with them. Anyone can audit the tally from that record without learning how individuals voted. This is the glass part: you can see that the ballots exist, you can see they were processed correctly, and you can see that the result follows from the record. Elections move from “please trust us” to “here is the evidence”.</p>
-        <p>The record below is real. It runs on a small server built for this paper. Cast a ballot on the phone: your browser seals it, the server adds it to a hash chain, and you can then check, on your own device, that every ballot on the ledger is linked correctly and that yours is among them.</p>
+        <p class="gist"><b>In short</b>The live public record is an append-only Merkle log. Signed checkpoints commit to its root, while independent witnesses cosign checkpoints so readers can check the record for themselves.</p>
+        <p>Verifiable designs publish commitments to encrypted ballots and the mathematical evidence an election chooses to expose. Anyone can check the published record without learning how individuals voted. This is the glass part: readers can verify that public commitments have not been changed while each choice stays secret. Elections move from “please trust us” to “here is the evidence”.</p>
+        <p>The live record below is published by Proof Core. Its entries expose event kinds, timestamps and sealed commitments, not ballot contents. This page verifies the signed checkpoint, rebuilds the Merkle root from tiles and entries, checks independent witnesses, and checks that the ballot checkpoint is included in the root log. The public manifest is embedded in this figure and shown only when its commitment matches entry 0.</p>
 
-        <figure class="fig breakout" id="fig-ledger" data-kind="Live ledger">
-          <header class="fig-head"><div><h3>The reader ledger, live</h3><p>Choose what an election you could trust should protect first. Your choice never leaves your device; only a sealed commitment does.</p></div></header>
+        <figure class="fig breakout" id="fig-ledger" data-kind="Live ledger" data-demo='[["click","Verify in your browser"],["wait",900]]'>
+          <header class="fig-head"><div><h3>The reader ledger, live</h3><p>Read the sealed commitments and verify their signed public log in your browser. No ballot contents are shown here.</p></div></header>
           <div class="fig-body"></div>
-          <figcaption class="fig-source"><b>How it works:</b> commitment = SHA-256(election, choice, a random 128-bit nonce). Each ledger entry's hash = SHA-256(previous hash, election, position, commitment, time), starting from “GENESIS”. This demonstration proves inclusion and integrity. It is not coercion-resistant: anyone you showed your saved nonce to could check your choice, which a real election must prevent.</figcaption>
+          <figcaption class="fig-source"><b>How it works:</b> each public entry commits to its event body with SHA-256 over canonical JSON. Ballot bodies contain encrypted ballots and remain sealed. The figure checks the commitment to the public manifest, the ballot checkpoint signature, the Merkle root, witness cosignatures and root-log inclusion.</figcaption>
         </figure>
 
-        <p>The ledger is a <dfn data-def="A list where each entry includes a fingerprint (hash) of the entry before it, so changing any old entry breaks every link after it.">hash chain</dfn>, an idea that goes back to Stuart Haber and Scott Stornetta's 1991 method for time-stamping documents so nobody could backdate them.<a class="cite" data-ref="8">8</a> Each entry carries the fingerprint of the one before it. Change any past entry and every fingerprint after it stops matching. Try it.</p>
+        <p>The figure below is a teaching model of a <dfn data-def="A list where each entry includes a fingerprint (hash) of the entry before it, so changing any old entry breaks every link after it.">hash chain</dfn>, an idea that goes back to Stuart Haber and Scott Stornetta's 1991 method for time-stamping documents so nobody could backdate them.<a class="cite" data-ref="8">8</a> The live election uses a Merkle log instead: its signed checkpoints commit to a root that readers can rebuild from Proof Core tiles and entries.</p>
 
         <figure class="fig breakout" id="fig-chain" data-resettable data-demo='[["type","Block 2 contents","Ward 2: A 901, B 356"]]'>
           <header class="fig-head"><div><h3>Rewrite history, if you can</h3><p>Edit any block. The fingerprints are recomputed with real SHA-256 as you type.</p></div></header>
@@ -351,19 +351,19 @@
       </div>
     </section>
 
-    <!-- ============================== Prototype ============================== -->
-    <section class="sec" id="s11" data-title="Working prototype">
+    <!-- ============================== Booth ============================== -->
+    <section class="sec" id="s11" data-title="The booth">
       <header class="sec-head">
-        <p class="sec-label"><b>11</b>Try it</p>
-        <h2>The Working Prototype</h2>
-        <p class="sec-deck">A full election simulator built alongside the paper.</p>
+        <p class="sec-label"><b>11</b>Take part</p>
+        <h2>Open the booth</h2>
+        <p class="sec-deck">Voting happens in a separate booth; the paper's live figure stays read-only.</p>
       </header>
       <div class="col">
-        <p>Alongside this paper I built a working prototype of the ideas in it: candidates, commitment-based ballots, an append-only hash chain stored in a real database, receipt look-up, chain verification, an election snapshot when polls close, and exportable audit proofs. It runs on Cloudflare Workers with a D1 database. You can open it, cast ballots, close the election and audit it yourself.</p>
-        <a class="proto" href="/p2/prototype/">
-          <span class="proto-k">Open the prototype</span>
-          <b>Glass Ballot Box: election simulator</b>
-          <span>Cast, seal, verify and audit an election end to end.</span>
+        <p>The live election uses encrypted ballots and a 2-of-2 trustee threshold. Its public append-only Merkle log on Proof Core publishes sealed commitments in signed checkpoints, with independent witnesses cosigning the root log. The figure above independently verifies those commitments; it does not read ballot contents from the log. To vote, use the booth with a one-time credential issued by the organiser.</p>
+        <a class="proto" href="https://vote.driped.in/e/reader-ledger-2026" rel="noopener">
+          <span class="proto-k">Vote in the booth</span>
+          <b>The reader ledger</b>
+          <span>Voting needs a one-time credential from the organiser.</span>
           <span class="proto-go" aria-hidden="true">&rarr;</span>
         </a>
 
@@ -392,7 +392,7 @@
           <h3>Credits</h3>
           <div class="credits">
             <div><h4>Research this paper builds on</h4>Josh Benaloh; Ronald Rivest and John Wack; Philip Stark and David Wagner; Mark Lindeman and Vincent Yates; David Chaum; Ben Adida; Taher ElGamal; Ronald Cramer, Rosario Gennaro and Berry Schoenmakers; Stuart Haber and W. Scott Stornetta; Michael Specter, James Koppel and Daniel Weitzner; the Scantegrity team; the ElectionGuard team; the National Academies committee on the future of voting.</div>
-            <div><h4>The prototype</h4>Built by the author on Cloudflare Workers, the Hono framework and a D1 database. The live ledger in section 6 talks to the same server.</div>
+            <div><h4>The live election</h4>Driped Proof publishes encrypted-ballot commitments in an append-only Merkle log with signed checkpoints and independent witnesses. The browser figure verifies the sealed commitments; voting takes place in a separate booth.</div>
             <div><h4>Type and tools</h4>Set in UnifrakturMaguntia, Noto Serif Display, Source Serif 4, Libre Franklin and IBM Plex Mono, under the SIL Open Font License. Mathematics by KaTeX. Hashing uses your browser's built-in Web Crypto. No trackers, no ads.</div>
             <div><h4>About the paper</h4>Written in June 2025. It contains no generated images.</div>
           </div>
@@ -443,12 +443,13 @@
   </footer>
 
   <script src="/research/press/katex/katex.min.js" defer></script>
-  <script src="/research/press/press.js?v=3"></script>
-  <script src="/research/press/figkit.js?v=3"></script>
-  <script src="/p2/figs-journey.js?v=3"></script>
-  <script src="/p2/figs-proof.js?v=3"></script>
-  <script src="/p2/figs-ledger.js?v=3"></script>
-  <script src="/p2/figs-crypto.js?v=3"></script>
-  <script src="/p2/figs-audit.js?v=3"></script>
+  <script src="/research/press/press.js?v=4"></script>
+  <script src="/research/press/figkit.js?v=4"></script>
+  <script src="/p2/proof-kit.js?v=4"></script>
+  <script src="/p2/figs-journey.js?v=4"></script>
+  <script src="/p2/figs-proof.js?v=4"></script>
+  <script src="/p2/figs-ledger.js?v=4"></script>
+  <script src="/p2/figs-crypto.js?v=4"></script>
+  <script src="/p2/figs-audit.js?v=4"></script>
 </body>
 </html>

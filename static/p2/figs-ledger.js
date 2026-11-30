@@ -1,98 +1,382 @@
-/* The Glass Ballot Box · the live reader ledger */
+/* The Glass Ballot Box · read-only Proof Core ledger */
 (function () {
   "use strict";
-  const { el, button, fmt, sha256, randomHex, wait, iphone, loop } = FK;
-  const { API, EID } = window.GB || { API: "https://glass-ballot-box.abhnv.workers.dev", EID: "f7559217-fbc2-474e-a534-3a821f7d2ca4" };
-  const OPTS = [["SECRECY", "My secret ballot", "Nobody can learn how I voted"], ["PROOF", "Public proof of the count", "Anyone can check the total"], ["SPEED", "A fast result", "Results the same night"]];
-  const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (_) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} } };
+
+  const P = window.DripedProof;
+  const BASE = "https://proof.driped.in";
+  const ORIGIN = "proof.driped.in/ballot/reader-ledger-2026";
+  const BALLOT_PATH = "/ballot/reader-ledger-2026";
+  const ROOT_ORIGIN = "proof.driped.in/root";
+  const ROOT_PATH = "/root";
+  const BALLOT_KEY =
+    "proof.driped.in/ballot/reader-ledger-2026+5638e708+AUSx5CpTNpUmomDZU/VbSetTYI2QlRom88Z7Cv59ROT8";
+  const ROOT_KEY = "proof.driped.in/root+e3f43915+AYMNhi4qs8lX4fsTrKF7sFR9m2SkJfiRlEm3F5tJHYCq";
+  const WITNESS_KEYS = [
+    "witness-1.driped.in+eacd9a5f+BO2cqQUAk7PQLn7fCrdkujw6wD5yRG2nxRxWTqNUIbvk",
+    "witness-2.driped.in+a9103a64+BFSgYdsVtDrElEXzf+RmGbl7ClVBgh7aEt8TeT+P5Tp2",
+    "witness-3.driped.in+94b78947+BJLwxtjPpzU+huckJpYW5qy+5+WhWpbVB/FRBg7/zRk0"
+  ];
+  const MANIFEST = {
+    clientBundleHash: "755774cbecb17f16cbdc1eff2fd5bf7eb2782ee6e01840236d74d863d1c87fe2",
+    closes: 1827560455,
+    id: "reader-ledger-2026",
+    opens: 1796024455,
+    org: "Driped Proof",
+    questions: [
+      {
+        id: "protect",
+        max: 1,
+        min: 1,
+        options: [
+          { id: "secrecy", label: "My secret ballot" },
+          { id: "proof", label: "Public proof of the count" },
+          { id: "speed", label: "A fast result" }
+        ],
+        title: "What should an election you can trust protect first?"
+      }
+    ],
+    title: "The reader ledger",
+    trusteeNames: ["Trustee 1", "Trustee 2"],
+    trustees: { k: 2, n: 2 },
+    v: 1,
+    voters: 24
+  };
+
+  function compareBytes(left, right) {
+    return P.equalBytes(left, right);
+  }
+
+  async function fetchText(path) {
+    let response;
+    try {
+      response = await fetch(`${BASE}${path}`, {
+        cache: "no-store",
+        signal: AbortSignal.timeout(10000)
+      });
+    } catch {
+      throw new Error("network");
+    }
+    if (!response.ok) throw new Error("network");
+    return response.text();
+  }
+
+  async function fetchBytes(path) {
+    let response;
+    try {
+      response = await fetch(`${BASE}${path}`, {
+        cache: "no-store",
+        signal: AbortSignal.timeout(10000)
+      });
+    } catch {
+      throw new Error("network");
+    }
+    if (!response.ok) throw new Error("network");
+    return new Uint8Array(await response.arrayBuffer());
+  }
+
+  async function readEntries(prefix, size) {
+    const count = Number(size);
+    if (!Number.isSafeInteger(count) || count < 1) throw new Error("invalid checkpoint size");
+    const raw = [];
+    for (let start = 0; start < count; start += 256) {
+      const width = Math.min(256, count - start);
+      const suffix = P.entryBundlePath(start / 256, width < 256 ? width : undefined);
+      const bundle = P.parseEntryBundle(await fetchBytes(`${prefix}/${suffix}`), width);
+      raw.push(...bundle);
+    }
+    if (raw.length !== count) throw new Error("entry count does not match checkpoint size");
+    return {
+      raw,
+      entries: raw.map((bytes) => P.decodeEntry(bytes))
+    };
+  }
+
+  async function readTree(prefix, checkpoint, entries) {
+    const size = Number(checkpoint.size);
+    const tileRoot = await P.rootFromTiles(size, {
+      async readTiles(paths) {
+        return Promise.all(paths.map(async (path) => {
+          const response = await fetch(`${BASE}${prefix}/${path}`, {
+            cache: "no-store",
+            signal: AbortSignal.timeout(10000)
+          });
+          if (!response.ok) throw new Error("network");
+          return new Uint8Array(await response.arrayBuffer());
+        }));
+      }
+    });
+    const entryRoot = P.rootFromLeaves(entries.raw);
+    if (!compareBytes(tileRoot, checkpoint.root) || !compareBytes(entryRoot, checkpoint.root)) {
+      throw new Error("tree mismatch");
+    }
+  }
+
+  function commitment(value) {
+    return P.encodeHex(P.sha256(P.jcsBytes(value)));
+  }
+
+  function noteDigest(text) {
+    return P.encodeHex(P.sha256(new TextEncoder().encode(text)));
+  }
 
   Press.fig("fig-ledger", (root) => {
     const body = root.querySelector(".fig-body");
-    body.innerHTML = `<div class="ledger"><div data-phone></div><div class="tape"><div class="tape-h"><span>Public ledger</span><span data-n>loading</span></div>
-      <div class="btnrow" style="margin:.7rem 0" data-b></div><div class="tape-list" aria-live="polite"><p class="tape-empty">Loading the ledger…</p></div><p class="netnote" data-net></p><p class="say" data-say>Cast a ballot on the phone, then verify the chain yourself.</p></div></div>`;
-    const ph = iphone(body.querySelector("[data-phone]"), { finish: "blue", width: "17.5rem", label: "Voting app on a phone" });
-    ph.content.innerHTML = `<div class="vote-app"><h5>Reader Ledger</h5><p class="sub">What should an election you can trust protect first?</p><div data-opts></div><button class="vcast" type="button" disabled>Seal and cast</button><div data-r></div><p class="vstatus" data-vs>Your choice stays on this phone.</p></div>`;
-    const app = ph.content.querySelector(".vote-app"), castBtn = app.querySelector(".vcast"), list = body.querySelector(".tape-list"), say = body.querySelector("[data-say]"), net = body.querySelector("[data-net]");
-    let choice = null, board = null, offline = false, verified = {};
-    OPTS.forEach(([id, t, sub]) => { const b = el("button", { type: "button", class: "vopt", "aria-pressed": "false", html: `<span class="rd"></span><span>${t}<small>${sub}</small></span>` }); b.addEventListener("click", () => { choice = id; app.querySelectorAll(".vopt").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); castBtn.disabled = false; }); app.querySelector("[data-opts]").appendChild(b); });
-    const mine = () => store.get("gb:mine", []);
+    body.innerHTML = `
+      <div class="ledger">
+        <section class="ledger-card" aria-live="polite">
+          <p class="ledger-kicker">LIVE ELECTION · <span data-org></span></p>
+          <h4 class="ledger-title" data-title>Loading the verified log…</h4>
+          <p class="ledger-question" data-question></p>
+          <ul class="ledger-options" data-options></ul>
+          <div class="ledger-metrics">
+            <p><span>Status</span><b data-status>Checking</b></p>
+            <p><span>Cast entries</span><b data-count>—</b></p>
+          </div>
+          <p class="ledger-count-note">Counts every <code>ballot.cast</code> entry, including revotes. The tally uses the latest accepted cast per credential.</p>
+          <a class="ledger-booth" href="https://vote.driped.in/e/reader-ledger-2026" rel="noopener">Vote in the booth <span aria-hidden="true">↗</span></a>
+          <p class="ledger-credential">Voting needs a one-time credential from the organiser.</p>
+        </section>
+        <section class="tape" aria-label="Sealed ballot commitments">
+          <div class="tape-h"><span>Sealed commitments</span><span data-refresh>Loading</span></div>
+          <label class="ledger-search">Find a ballot by its log commitment
+            <input type="search" data-search autocomplete="off" spellcheck="false" placeholder="Paste the full c value">
+          </label>
+          <p class="ledger-search-result" data-search-result aria-live="polite"></p>
+          <div class="tape-list" data-list aria-live="polite"><p class="tape-empty">Loading the live log…</p></div>
+        </section>
+      </div>
+      <section class="ledger-verify" aria-label="Browser verification">
+        <div class="ledger-verify-head">
+          <div><p class="ledger-kicker">INDEPENDENT CHECK</p><h4>Verify in your browser</h4></div>
+          <div data-verify-button></div>
+        </div>
+        <ol class="ledger-steps">
+          <li data-step="ballot"><span class="ledger-mark">·</span><span><b>Ballot checkpoint signature</b><small>Waiting for the signed checkpoint.</small></span></li>
+          <li data-step="tree"><span class="ledger-mark">·</span><span><b>Tiles and entry bundles</b><small>Waiting to rebuild the Merkle root.</small></span></li>
+          <li data-step="manifest"><span class="ledger-mark">·</span><span><b>Public manifest commitment</b><small>Waiting to compare the embedded public manifest with entry 0.</small></span></li>
+          <li data-step="root"><span class="ledger-mark">·</span><span><b>Root checkpoint and witnesses</b><small>Waiting for the root log and witness signatures.</small></span></li>
+          <li data-step="inclusion"><span class="ledger-mark">·</span><span><b>Ballot checkpoint in the root log</b><small>Waiting for the root-log inclusion check.</small></span></li>
+        </ol>
+        <p class="ledger-live-note" data-note aria-live="polite"></p>
+      </section>`;
 
-    async function api(path, opts) {
-      const r = await fetch(API + path, Object.assign({ signal: AbortSignal.timeout(8000) }, opts || {}));
-      const j = await r.json().catch(() => ({ ok: false, error: "Bad response" }));
-      if (r.status === 429) throw Object.assign(new Error("rate"), { rate: true, msg: j.error });
-      return j;
-    }
-    function localLedger() { return store.get("gb:local", { election: { chain_head: "GENESIS" }, ballots: [] }); }
+    const title = body.querySelector("[data-title]");
+    const question = body.querySelector("[data-question]");
+    const options = body.querySelector("[data-options]");
+    const status = body.querySelector("[data-status]");
+    const count = body.querySelector("[data-count]");
+    const list = body.querySelector("[data-list]");
+    const search = body.querySelector("[data-search]");
+    const searchResult = body.querySelector("[data-search-result]");
+    const refreshLabel = body.querySelector("[data-refresh]");
+    const note = body.querySelector("[data-note]");
+    let casts = [];
+    let refreshTimer;
 
-    async function load() {
-      try { const j = await api(`/api/board?election_id=${EID}`); if (!j.ok) throw new Error(j.error); board = j; offline = false; net.textContent = "Connected to the live ledger server."; net.className = "netnote"; }
-      catch (e) { board = localLedger(); offline = true; net.textContent = "The live server could not be reached, so this is a local ledger on your device. Everything else works the same."; net.className = "netnote warn"; }
-      paint();
-    }
-    function paint() {
-      const bs = board.ballots || [], mineH = new Set(mine().map((m) => m.receipt_hash));
-      body.querySelector("[data-n]").textContent = fmt.int(bs.length) + (bs.length === 1 ? " ballot" : " ballots");
-      list.innerHTML = bs.length ? bs.slice().reverse().slice(0, 40).map((b) => `<div class="tline ${mineH.has(b.receipt_hash) ? "mine" : ""}" data-i="${b.index}"><b>#${b.index}</b><span class="h">${b.chain_hash}</span><span class="st ${verified[b.index] === true ? "ok" : verified[b.index] === false ? "bad" : ""}"></span></div>`).join("") : `<p class="tape-empty">No ballots yet. Yours could be the first.</p>`;
+    function setStep(name, state, text) {
+      const item = body.querySelector(`[data-step="${name}"]`);
+      item.dataset.state = state;
+      item.querySelector(".ledger-mark").textContent =
+        state === "ok" ? "✓" : state === "bad" ? "×" : state === "working" ? "…" : "·";
+      item.querySelector("small").textContent = text;
     }
 
-    castBtn.addEventListener("click", async () => {
-      if (!choice) return; castBtn.disabled = true; const vs = app.querySelector("[data-vs]");
-      const token = randomHex(32), nonce = randomHex(16);
-      vs.textContent = "Sealing on this phone…";
-      const commit = await sha256(`${EID}|${choice}|${nonce}`), receipt_hash = await sha256(token);
-      await wait(300); vs.textContent = "Sending the sealed ballot…";
-      let res;
+    function resetSteps() {
+      setStep("ballot", "working", "Checking the signature with the pinned election key.");
+      setStep("tree", "idle", "Waiting to rebuild the Merkle root.");
+      setStep("manifest", "idle", "Waiting to compare the embedded public manifest with entry 0.");
+      setStep("root", "idle", "Waiting for the root log and witness signatures.");
+      setStep("inclusion", "idle", "Waiting for the root-log inclusion check.");
+    }
+
+    function paintCasts() {
+      const query = search.value.trim().toLowerCase();
+      const matches = query ? casts.filter((entry) => entry.c.toLowerCase().includes(query)) : [];
+      list.innerHTML = casts.length
+        ? casts
+            .slice()
+            .reverse()
+            .map((entry) => {
+              const matched = query && entry.c.toLowerCase().includes(query);
+              const time = new Date(entry.t * 1000).toLocaleString(undefined, {
+                dateStyle: "medium",
+                timeStyle: "short"
+              });
+              return `<div class="tline${matched ? " match" : ""}" data-c="${entry.c}">
+                <b>#${entry.index}</b><span class="tline-kind">${entry.kind}</span>
+                <span class="h" title="${entry.c}">${entry.c.slice(0, 12)}…</span><time>${time}</time>
+              </div>`;
+            })
+            .join("")
+        : '<p class="tape-empty">No sealed cast commitments are in this checkpoint.</p>';
+      searchResult.textContent = query
+        ? matches.length
+          ? `Found ${matches.length} cast ${matches.length === 1 ? "entry" : "entries"}.`
+          : "No cast entry matches that log commitment."
+        : "";
+    }
+
+    function showManifest() {
+      title.textContent = MANIFEST.title;
+      body.querySelector("[data-org]").textContent = MANIFEST.org;
+      question.textContent = MANIFEST.questions[0].title;
+      options.replaceChildren();
+      MANIFEST.questions[0].options.forEach((option) => {
+        const item = document.createElement("li");
+        item.textContent = option.label;
+        options.appendChild(item);
+      });
+    }
+
+    async function refresh() {
+      if (!P) {
+        note.textContent = "The browser verifier did not load.";
+        return;
+      }
+      clearTimeout(refreshTimer);
+      resetSteps();
+      note.textContent = "Checking the live Proof Core log…";
+      refreshLabel.textContent = "Checking";
+      body.querySelector("[data-verify-button] button").disabled = true;
+      let currentStep = "ballot";
       try {
-        if (offline) throw new Error("offline");
-        res = await api("/api/cast", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ election_id: EID, commit, receipt_hash, mode: "safe" }) });
-        if (!res.ok) throw new Error(res.error || "Cast failed");
-      } catch (e) {
-        if (e.rate) { vs.textContent = "Too many ballots from this network in the last minute. Try again shortly."; castBtn.disabled = false; return; }
-        const L = localLedger(); const prev = L.ballots.length ? L.ballots[L.ballots.length - 1].chain_hash : "GENESIS"; const index = L.ballots.length + 1, cast_at = new Date().toISOString();
-        const chain_hash = await sha256(`${prev}|${EID}|${index}|${commit}|${cast_at}`);
-        L.ballots.push({ index, cast_at, commit, receipt_hash, prev_hash: prev, chain_hash }); L.election.chain_head = chain_hash; store.set("gb:local", L);
-        res = { ok: true, index, chain_hash, cast_at }; offline = true;
-      }
-      const m = mine(); m.push({ token, nonce, choice, receipt_hash, index: res.index, offline }); store.set("gb:mine", m);
-      app.querySelector("[data-r]").innerHTML = `<div class="vreceipt"><b>Ballot #${res.index} sealed</b>Your receipt token, saved on this phone:<code>${token.slice(0, 24)}…</code>Ledger fingerprint:<code>${res.chain_hash.slice(0, 24)}…</code></div>`;
-      vs.textContent = "Cast. Now check the ledger.";
-      say.innerHTML = `<b>Your ballot is #${res.index}.</b> The server stored only the sealed commitment. Press “Verify the whole chain” to recompute every fingerprint yourself, or “Find my ballot” to prove yours is there.`;
-      await load();
-      const ln = list.querySelector(`[data-i="${res.index}"]`); if (ln) ln.scrollIntoView({ block: "nearest" });
-    });
+        const ballotSigned = await fetchText(`${BALLOT_PATH}/checkpoint`);
+        const ballotVerified = P.verifyCheckpoint(ballotSigned, [BALLOT_KEY]);
+        if (ballotVerified.checkpoint.origin !== ORIGIN) throw new Error("checkpoint origin mismatch");
+        setStep("ballot", "ok", "The signed ballot checkpoint verifies against the pinned election key.");
+        setStep("tree", "working", "Rebuilding the root from Proof Core tiles and decoded entries.");
+        currentStep = "tree";
+        const ballotBundle = await readEntries(BALLOT_PATH, ballotVerified.checkpoint.size);
+        await readTree(BALLOT_PATH, ballotVerified.checkpoint, ballotBundle);
+        const ballotEntries = ballotBundle.entries;
+        setStep("tree", "ok", `The tiles and ${ballotEntries.length} decoded entries both match the signed checkpoint root.`);
+        currentStep = "manifest";
+        const manifestEntry = ballotEntries[0];
+        if (!manifestEntry || manifestEntry.kind !== "ballot.manifest") {
+          setStep("manifest", "bad", "manifest does not match the log");
+          throw new Error("manifest does not match the log");
+        }
+        setStep("manifest", "working", "Computing SHA-256 over the canonical JSON manifest.");
+        if (commitment(MANIFEST) !== manifestEntry.c) {
+          setStep("manifest", "bad", "manifest does not match the log");
+          throw new Error("manifest does not match the log");
+        }
+        setStep("manifest", "ok", "The embedded public manifest commitment matches entry 0.");
 
-    const bar = body.querySelector("[data-b]");
-    const vBtn = button(bar, "Verify the whole chain", async () => {
-      vBtn.disabled = true; await load(); const bs = board.ballots || []; verified = {};
-      let prev = "GENESIS", okAll = true;
-      for (const b of bs) {
-        const h = await sha256(`${prev}|${EID}|${b.index}|${b.commit}|${b.cast_at}`);
-        const ok = h === b.chain_hash && b.prev_hash === prev; verified[b.index] = ok; if (!ok) okAll = false; prev = b.chain_hash;
-        const ln = list.querySelector(`[data-i="${b.index}"] .st`); if (ln) { ln.className = "st " + (ok ? "ok" : "bad"); await wait(bs.length > 60 ? 4 : 40); }
-      }
-      const headOk = prev === (board.election.chain_head || "GENESIS");
-      let server = "";
-      if (!offline) { try { const v = await api(`/api/verify?election_id=${EID}`); server = v.ok ? ` The server's own check agrees: chain ${v.chain_valid ? "valid" : "invalid"}, ${v.ballot_count} ballot${v.ballot_count === 1 ? "" : "s"}.` : ""; } catch (_) {} }
-      paint();
-      say.innerHTML = bs.length ? `<b>${okAll && headOk ? "Every link checks out." : "Something does not match."}</b> Your browser recomputed ${fmt.int(bs.length)} SHA-256 fingerprint${bs.length === 1 ? "" : "s"} from the published data and ${headOk ? "arrived at the same head the ledger reports" : "did not reach the reported head"}.${server}` : "There is nothing to verify yet. Cast the first ballot.";
-      vBtn.disabled = false;
-    }, "solid");
-    const fBtn = button(bar, "Find my ballot", async () => {
-      const m = mine(); if (!m.length) { say.textContent = "You have not cast a ballot on this device yet."; return; }
-      const last = m[m.length - 1]; fBtn.disabled = true;
-      let b = null;
-      if (!last.offline && !offline) { try { const r = await api(`/api/receipt?election_id=${EID}&receipt_hash=${last.receipt_hash}`); b = r.found ? r.ballot : null; } catch (_) {} }
-      else b = (localLedger().ballots || []).find((x) => x.receipt_hash === last.receipt_hash) || null;
-      const commit = await sha256(`${EID}|${last.choice}|${last.nonce}`);
-      const label = OPTS.find((o) => o[0] === last.choice)[1];
-      say.innerHTML = b ? `<b>Found: ballot #${b.index}.</b> Recomputing your commitment from the choice and nonce saved on this phone gives ${commit.slice(0, 12)}…, which ${commit === b.commit ? "matches" : "does not match"} the ledger. So the sealed ballot on the public record is the one you cast: “${label}”. Nobody else can see that without your nonce.` : "Your ballot could not be found on the current ledger.";
-      const ln = list.querySelector(`[data-i="${last.index}"]`); if (ln) { ln.scrollIntoView({ block: "nearest" }); ln.animate([{ background: "var(--spot)" }, { background: "transparent" }], { duration: 1200 }); }
-      fBtn.disabled = false;
-    });
+        currentStep = "root";
+        setStep("root", "working", "Checking the root checkpoint and pinned witness quorum.");
+        const rootSigned = await fetchText(`${ROOT_PATH}/checkpoint`);
+        const rootVerified = P.verifyCheckpoint(rootSigned, [ROOT_KEY], WITNESS_KEYS, {
+          minCosigners: 2
+        });
+        if (rootVerified.checkpoint.origin !== ROOT_ORIGIN) throw new Error("root origin mismatch");
+        const rootEntries = await readEntries(ROOT_PATH, rootVerified.checkpoint.size);
+        await readTree(ROOT_PATH, rootVerified.checkpoint, rootEntries);
+        const cosigners = rootVerified.cosigners.length;
+        setStep(
+          "root",
+          "ok",
+          `The root checkpoint verifies with the pinned root key and ${cosigners} pinned witness cosignature${cosigners === 1 ? "" : "s"} (2 required).`
+        );
 
-    if (mine().length) { const l = mine()[mine().length - 1]; app.querySelector("[data-r]").innerHTML = `<div class="vreceipt"><b>You voted: ballot #${l.index}</b>Receipt token on this phone:<code>${l.token.slice(0, 24)}…</code></div>`; }
-    load();
-    let acc = 0; loop(root, (dt) => { acc += dt; if (acc > 20 && !vBtn.disabled) { acc = 0; load(); } }).start();
+        currentStep = "inclusion";
+        setStep("inclusion", "working", "Looking for the ballot checkpoint commitment in the verified root log.");
+        const digest = noteDigest(ballotVerified.note.body);
+        const inclusion = rootEntries.entries.find(
+          (entry) => entry.kind === "root.checkpoint" && entry.c === digest
+        );
+        if (inclusion) {
+          setStep(
+            "inclusion",
+            "ok",
+            `The ballot checkpoint is included at root-log entry #${rootEntries.entries.indexOf(inclusion)}.`
+          );
+        } else {
+          setStep("inclusion", "bad", "This ballot checkpoint is not yet included in the current root checkpoint.");
+        }
+
+        currentStep = "ballot";
+        const castEntries = ballotEntries
+          .map((entry, index) => ({ ...entry, index }))
+          .filter((entry) => entry.kind === "ballot.cast");
+        casts = castEntries;
+        const latest = ballotEntries.at(-1)?.kind;
+        status.textContent = ballotEntries.some((entry) => entry.kind === "ballot.result")
+          ? "Complete"
+          : ballotEntries.some((entry) => entry.kind === "ballot.close")
+            ? "Closed"
+            : ballotEntries.some((entry) => entry.kind === "ballot.open")
+              ? "Open"
+              : latest === "ballot.manifest"
+                ? "Setup"
+                : "Live";
+        count.textContent = String(castEntries.length);
+        showManifest();
+        paintCasts();
+        note.textContent =
+          "Verified from Proof Core. This board shows sealed commitments, not ballot contents.";
+        refreshLabel.textContent = "Refreshes every 20 seconds";
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "";
+        if (message === "manifest does not match the log") {
+          setStep("manifest", "bad", "manifest does not match the log");
+          title.textContent = "Manifest verification failed";
+          body.querySelector("[data-org]").textContent = "";
+          question.textContent = "";
+          options.replaceChildren();
+          status.textContent = "Unverified";
+          count.textContent = "—";
+          casts = [];
+          paintCasts();
+          refreshLabel.textContent = "Verification failed";
+          note.textContent = "manifest does not match the log";
+        } else if (message === "network") {
+          if (currentStep) setStep(currentStep, "idle", "Waiting for the live log to return.");
+          title.textContent = "The live log could not be reached";
+          body.querySelector("[data-org]").textContent = "";
+          question.textContent = "";
+          options.replaceChildren();
+          status.textContent = "Offline";
+          count.textContent = "—";
+          casts = [];
+          searchResult.textContent = "";
+          list.innerHTML = '<p class="tape-empty">The live log could not be reached.</p>';
+          refreshLabel.textContent = "Offline";
+          note.textContent = "The live log could not be reached.";
+        } else {
+          title.textContent = "The live log could not be verified";
+          body.querySelector("[data-org]").textContent = "";
+          question.textContent = "";
+          options.replaceChildren();
+          status.textContent = "Verification failed";
+          count.textContent = "—";
+          casts = [];
+          list.innerHTML = '<p class="tape-empty">The signed log did not pass browser verification.</p>';
+          refreshLabel.textContent = "Verification failed";
+          note.textContent = `Verification failed: ${message || "unexpected proof data"}.`;
+          setStep(currentStep, "bad", `Verification failed: ${message || "unexpected proof data"}.`);
+        }
+      } finally {
+        body.querySelector("[data-verify-button] button").disabled = false;
+        refreshTimer = setTimeout(refresh, 20000);
+      }
+    }
+
+    const verifyButton = FK.button(
+      body.querySelector("[data-verify-button]"),
+      "Verify in your browser",
+      () => {
+        clearTimeout(refreshTimer);
+        void refresh();
+      },
+      "solid"
+    );
+    verifyButton.setAttribute("data-verify", "");
+    search.addEventListener("input", paintCasts);
+    refresh();
+    root.addEventListener("fig:reset", () => {
+      clearTimeout(refreshTimer);
+      refresh();
+    });
   });
 })();

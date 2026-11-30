@@ -1,7 +1,7 @@
 # Cloudflare Pages response headers.
 # The site itself gets a strict policy. The research papers (/p1 to /p5) are
 # separate publications with their own needs: Google Fonts, and for the Glass
-# Ballot Box a Worker it talks to. The three old experiments keep the looser
+# Ballot Box the Proof Core log it verifies. The three old experiments keep the looser
 # policies they were written for and stay out of search.
 
 /*
@@ -60,13 +60,7 @@
 
 /p2/*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://glass-ballot-box.abhnv.workers.dev; media-src 'self'; object-src 'none'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
-
-/p2/prototype/*
-  ! Content-Security-Policy
-  ! Cross-Origin-Opener-Policy
-  ! Cross-Origin-Resource-Policy
-  Content-Security-Policy: default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; img-src 'self' https: data: blob:; connect-src 'self' https:; media-src 'self' https: blob:; worker-src 'self' blob:; object-src 'none'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://proof.driped.in; media-src 'self'; object-src 'none'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
 
 /Aether/*
   ! Permissions-Policy
