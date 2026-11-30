@@ -1,0 +1,183 @@
+/* The climb: nine months as one pinned scene. Static (no script, reduced
+   motion) it simply shows where things stand; with script the scroll steps
+   through the months and the picture floods red at the Top 20. */
+
+.climb {
+  position: relative;
+}
+.climb__pin {
+  position: relative;
+  overflow: clip;
+}
+.climb__flood {
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  clip-path: circle(0% at 94% 88%);
+}
+html:not(.js) .climb__flood,
+.reduce .climb__flood {
+  clip-path: none;
+}
+.climb__in {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  row-gap: clamp(0.75rem, 2.4vh, 1.75rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: clamp(1.25rem, 5vh, 3.5rem) clamp(1rem, 3.5vh, 2.25rem);
+}
+.climb__k {
+  color: #fff;
+}
+.climb__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(1rem, 3vw, 3rem);
+  align-items: end;
+  align-self: center;
+}
+.climb__month {
+  grid-column: 1;
+  grid-row: 1;
+  overflow: hidden;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(3rem, 2rem + 9vw, 11rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  padding: 0.04em 0.06em 0.12em 0;
+}
+.climb__note {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  overflow: hidden;
+  font-family: var(--sans);
+  font-weight: 800;
+  font-stretch: 76%;
+  font-size: clamp(1.1rem, 0.8rem + 1.5vw, 2.25rem);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  padding-block: 0.1em;
+}
+.climb__rank {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.04em;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: min(58vh, 44vw);
+  line-height: 0.74;
+  letter-spacing: -0.07em;
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+  font-variant-numeric: lining-nums;
+}
+.climb__rank b {
+  display: block;
+  overflow: hidden;
+  padding: 0.04em 0.07em 0.06em 0;
+  min-width: 1.1em;
+  text-align: right;
+}
+.climb__top {
+  font-style: italic;
+  font-weight: 300;
+  font-size: 0.2em;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-top: 0.3em;
+}
+.climb__month span,
+.climb__note span,
+.climb__rank b span {
+  display: block;
+  will-change: transform;
+}
+.climb__rail {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  border-top: 2px solid var(--paper);
+}
+.climb__rail li {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.55rem 0 0.1rem;
+  font-family: var(--sans);
+  font-size: clamp(0.62rem, 0.5rem + 0.5vw, 0.875rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(242 239 232 / 0.4);
+  transition: color 0.3s;
+}
+.climb__rail li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0.4rem;
+  top: -2px;
+  height: 6px;
+  background: var(--paper);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s var(--ease-press);
+}
+.climb__rail li.is-on {
+  color: var(--paper);
+}
+.climb__rail li.is-on::before {
+  transform: none;
+}
+.climb__rail b {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 1.9em;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  min-height: 1em;
+}
+.climb__text {
+  max-width: 44em;
+  font-size: var(--fs-lede);
+  line-height: 1.35;
+}
+.js:not(.reduce) .climb.is-pinned {
+  height: 380vh;
+}
+.climb.is-pinned .climb__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+}
+@media (max-width: 700px) {
+  .climb__stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    row-gap: 0.25rem;
+  }
+  .climb__rank {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: min(40vh, 62vw);
+    justify-content: flex-start;
+  }
+  .climb__rank b {
+    text-align: left;
+    min-width: 0;
+  }
+  .climb__note {
+    grid-row: 3;
+  }
+  .climb__text {
+    font-size: 1.0625rem;
+  }
+}

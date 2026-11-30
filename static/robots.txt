@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /Aether/
+Disallow: /Air-Blocks/
+Disallow: /Dash/
+Disallow: /api/
+
+Sitemap: https://abhnv.in/sitemap.xml

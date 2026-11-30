@@ -1,0 +1,188 @@
+/* The page turn, as a sheet. Where the browser can carry one page into the
+   next (cross-document view transitions), turning a page lays the next sheet
+   over this one: the page underneath sinks back into the dark of the desk and
+   the new one slides across it. Sections move sideways in the order of the
+   index, a story rises out of its section and drops back into it. boot.js
+   writes the direction to data-sheet before the first frame; with no script
+   at all the sheet simply comes from the right. Browsers without this keep
+   the burn (core/turn.js). Everything here runs on the compositor, so it
+   stays smooth while the arriving page is still starting up. */
+
+@view-transition {
+  navigation: auto;
+}
+
+:root {
+  --sheet-t: 0.84s;
+  --sheet-ease: cubic-bezier(0.7, 0, 0.16, 1);
+  --sheet-soft: none;
+}
+@media (max-width: 700px) {
+  :root {
+    --sheet-t: 0.62s;
+  }
+}
+/* The sheet underneath goes out of focus as it sinks. Desks only: a phone
+   keeps to transform and opacity. */
+@media (hover: hover) and (pointer: fine) {
+  :root:not(.tier-low) {
+    --sheet-soft: blur(5px);
+  }
+}
+
+/* Only the page itself is carried: no part of it is named. A sheet takes its
+   own folio bar with it. (Naming the bar also loses the outgoing page on a
+   long front page in Chrome: past 16,384px down, the root is captured empty
+   as soon as anything else has a view-transition-name.) */
+/* The lens, the pointer's label and the lifted print belong to the reader,
+   not to the page being carried off. */
+.is-swapping :is(.cursor, .cursor-lens, .peek, .stamp) {
+  visibility: hidden !important;
+}
+
+::view-transition-group(root) {
+  animation: none;
+  background: #121110;
+}
+::view-transition-image-pair(root) {
+  isolation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  transform-origin: 50% 50%;
+  animation: var(--sheet-t) var(--sheet-ease) both;
+}
+/* Forward (and the default): the new sheet comes over from the right. */
+::view-transition-old(root) {
+  --kx: -14%;
+  animation-name: sheet-under;
+}
+::view-transition-new(root) {
+  --sx: 100%;
+  animation-name: sheet-on;
+  box-shadow: 0 0 7rem rgb(0 0 0 / 0.6);
+}
+
+/* Back: this sheet is drawn off to the right and the one under it comes up. */
+html[data-sheet="back"]::view-transition-old(root),
+html[data-sheet="out"]::view-transition-old(root) {
+  z-index: 2;
+  animation-name: sheet-off;
+  box-shadow: 0 0 7rem rgb(0 0 0 / 0.6);
+}
+html[data-sheet="back"]::view-transition-new(root),
+html[data-sheet="out"]::view-transition-new(root) {
+  animation-name: sheet-up;
+  box-shadow: none;
+}
+html[data-sheet="back"]::view-transition-old(root) {
+  --sx: 100%;
+}
+html[data-sheet="back"]::view-transition-new(root) {
+  --kx: -14%;
+}
+
+/* In: a story rises over its section. Out: it drops away again. */
+html[data-sheet="in"]::view-transition-old(root) {
+  --kx: 0%;
+  --ky: -7%;
+}
+html[data-sheet="in"]::view-transition-new(root) {
+  --sx: 0%;
+  --sy: 100%;
+}
+html[data-sheet="out"]::view-transition-old(root) {
+  --sy: 100%;
+}
+html[data-sheet="out"]::view-transition-new(root) {
+  --ky: -7%;
+}
+
+@keyframes sheet-on {
+  from { transform: translate(var(--sx, 0%), var(--sy, 0%)); }
+}
+@keyframes sheet-off {
+  to { transform: translate(var(--sx, 0%), var(--sy, 0%)); }
+}
+@keyframes sheet-under {
+  to { transform: translate(var(--kx, 0%), var(--ky, 0%)) scale(0.93); opacity: 0.3; filter: var(--sheet-soft); }
+}
+@keyframes sheet-up {
+  from { transform: translate(var(--kx, 0%), var(--ky, 0%)) scale(0.93); opacity: 0.3; filter: var(--sheet-soft); }
+}
+
+/* The whip. A long jump inside a page (back to the top, a link to a part far
+   away) is cut rather than scrolled: the view is thrown off in the direction
+   of travel, stretched and softened like a fast pan, and the destination is
+   caught the same way as it arrives. core/motion.js starts it and names the
+   direction. The two views cross-fade, so the desk never shows. */
+:root {
+  --whip-t: 0.66s;
+  --whip-soft: none;
+}
+:root:not(.tier-low) {
+  --whip-soft: blur(7px);
+}
+html[data-whip]::view-transition-group(root) {
+  background: none;
+}
+html[data-whip]::view-transition-image-pair(root) {
+  isolation: isolate;
+}
+html[data-whip]::view-transition-old(root),
+html[data-whip]::view-transition-new(root) {
+  z-index: auto;
+  box-shadow: none;
+  mix-blend-mode: plus-lighter;
+}
+html[data-whip]::view-transition-old(root) {
+  --wy: -42%;
+  transform-origin: 50% 0%;
+  animation: whip-off calc(var(--whip-t) * 0.62) cubic-bezier(0.55, 0, 0.9, 0.5) both, whip-fade calc(var(--whip-t) * 0.62) linear both;
+}
+html[data-whip]::view-transition-new(root) {
+  --wy: 42%;
+  transform-origin: 50% 100%;
+  animation: whip-on var(--whip-t) cubic-bezier(0.1, 0.6, 0.16, 1) both, whip-fade calc(var(--whip-t) * 0.62) linear reverse both;
+}
+html[data-whip="up"]::view-transition-old(root) {
+  --wy: 42%;
+  transform-origin: 50% 100%;
+}
+html[data-whip="up"]::view-transition-new(root) {
+  --wy: -42%;
+  transform-origin: 50% 0%;
+}
+/* The stretch is what reads as speed; the blur only takes the edge off it.
+   Both views are stretched from their trailing edge, so between them they
+   always cover the screen. */
+@keyframes whip-off {
+  35% { filter: var(--whip-soft); }
+  to { transform: translateY(var(--wy)) scaleY(1.84); filter: var(--whip-soft); }
+}
+@keyframes whip-on {
+  from { transform: translateY(var(--wy)) scaleY(1.84); filter: var(--whip-soft); }
+  45% { filter: var(--whip-soft); }
+}
+@keyframes whip-fade {
+  to { opacity: 0; }
+}
+
+/* A story's dark room, hung by boot.js before the first frame so the sheet
+   is dark from the moment it shows. The room proper takes over once the page
+   script is up (pages/story-open.js). Above the page, under the folio bar. */
+.will-open body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 54;
+  background: var(--ink);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}

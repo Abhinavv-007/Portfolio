@@ -1,0 +1,149 @@
+/* Ink, paper and type. Everything else is built from these. */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plex Mono";
+  src: url("/fonts/plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plex Mono";
+  src: url("/fonts/plex-mono-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pen";
+  src: url("/fonts/pen.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Paper and ink */
+  --paper: #f2efe8;
+  --paper-deep: #e7e3d9;
+  --paper-bright: #fbfaf6;
+  --ink: #121110;
+  --ink-soft: #2e2c28;
+  --ink-mute: #5c5952;
+  --ink-faint: #918d84;
+  --rule: rgb(18 17 16 / 0.92);
+  --rule-soft: rgb(18 17 16 / 0.2);
+
+  /* Pencils: red finds, blue fixes, yellow reads */
+  --red: #e0301a;
+  --red-text: #c2260f;
+  --blue: #1b3fe4;
+  --yellow: #ffdc3d;
+
+  /* One ink per product */
+  --clex: #0c7a4d;
+  --clex-ai: #c9a24c;
+  --driped: #f0a31a;
+  --trgt: #e3311d;
+  --modih: #1e6fd9;
+
+  /* Surface in use; dark sections swap these */
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --fg-mute: var(--ink-mute);
+  --line: var(--rule);
+  --line-soft: var(--rule-soft);
+  --accent: var(--red);
+  --accent-text: var(--red-text);
+
+  /* Type */
+  --serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --text: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --pen: "Pen", "Bradley Hand", "Segoe Print", cursive;
+
+  --fs-label: 0.6875rem;
+  --fs-small: 0.875rem;
+  --fs-body: clamp(1.0625rem, 0.98rem + 0.3vw, 1.1875rem);
+  --fs-lede: clamp(1.1875rem, 1rem + 0.75vw, 1.5rem);
+  --fs-deck: clamp(1.25rem, 0.95rem + 1.3vw, 1.875rem);
+  --fs-h3: clamp(1.375rem, 1.1rem + 1.1vw, 2rem);
+  --fs-h2: clamp(2rem, 1.2rem + 3.4vw, 3.75rem);
+  --fs-h1: clamp(2.5rem, 1.1rem + 6.2vw, 6.25rem);
+  --fs-banner: clamp(3rem, 0.6rem + 10.4vw, 10.5rem);
+
+  /* Space and grid */
+  --gutter: clamp(1rem, 0.2rem + 3.6vw, 3.5rem);
+  --gap: clamp(1rem, 0.6rem + 1.4vw, 2rem);
+  --max: 97.5rem;
+  --bar: 3.25rem;
+  --space-1: clamp(0.75rem, 0.6rem + 0.6vw, 1.25rem);
+  --space-2: clamp(1.5rem, 1rem + 2vw, 3rem);
+  --space-3: clamp(3rem, 1.8rem + 5vw, 6.5rem);
+  --space-4: clamp(4.5rem, 2.5rem + 9vw, 11rem);
+
+  /* Motion */
+  --ease-press: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-ink: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-set: cubic-bezier(0.33, 1, 0.68, 1);
+
+  color-scheme: light;
+}
+
+/* A section printed on black. */
+.on-ink {
+  --bg: var(--ink);
+  --fg: var(--paper);
+  --fg-mute: #b3aea3;
+  --line: rgb(242 239 232 / 0.9);
+  --line-soft: rgb(242 239 232 / 0.22);
+  --accent: #ff5a3c;
+  --accent-text: #ff7a5e;
+  background: var(--bg);
+  color: var(--fg);
+}

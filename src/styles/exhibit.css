@@ -1,0 +1,360 @@
+/* Exhibit A: the annotated report. Static by default (no script, or reduced
+   motion): the whole document, fully marked up, with the five steps listed
+   beside it. With script it becomes a pinned, scrubbed sequence. */
+
+.exhibit {
+  position: relative;
+  padding-block: var(--space-3);
+}
+.exhibit__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: clamp(1.5rem, 4vw, 5rem);
+  row-gap: var(--space-2);
+  align-items: start;
+}
+.exhibit__head {
+  grid-column: 1;
+}
+.exhibit__title {
+  font-size: clamp(1.9rem, 1rem + 2.7vw, 3.5rem);
+  font-weight: 560;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  margin-top: 0.9rem;
+  max-width: 13em;
+}
+.exhibit__title .em {
+  font-weight: 320;
+  color: var(--accent-text);
+}
+.exhibit__note {
+  margin-top: 1rem;
+  max-width: 34em;
+}
+.exhibit__steps {
+  grid-column: 1;
+  display: grid;
+  gap: 1.5rem;
+  counter-reset: step;
+}
+.exhibit__k {
+  display: flex;
+  gap: 0.9em;
+  color: var(--fg-mute);
+}
+.exhibit__k span {
+  color: var(--accent-text);
+}
+.exhibit__h {
+  font-size: clamp(1.6rem, 1rem + 2.1vw, 3.1rem);
+  font-weight: 560;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin-top: 0.6rem;
+}
+.exhibit__p {
+  margin-top: 0.9rem;
+  max-width: 27em;
+  color: #d9d4c8;
+  font-size: var(--fs-lede);
+  line-height: 1.4;
+}
+.exhibit__view {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  position: relative;
+}
+.exhibit__meter {
+  display: none;
+}
+
+/* The report itself */
+
+.doc {
+  --pencil: var(--red);
+  position: relative;
+  width: min(100%, 47rem);
+  margin-inline: auto;
+  padding: clamp(1.1rem, 2vw, 1.9rem) clamp(1.1rem, 2.2vw, 2rem) clamp(1.3rem, 2.4vw, 2.2rem);
+  background-color: var(--paper-bright);
+  background-image: url("/media/paper.webp");
+  background-size: 256px 256px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: clamp(0.8rem, 0.42rem + 0.9vw, 1.1875rem);
+  line-height: 1.62;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 30px 60px -30px rgb(0 0 0 / 0.7);
+  will-change: transform;
+}
+.doc__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.65em;
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--sans);
+  font-size: 0.82em;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.doc__flag {
+  background: var(--ink);
+  color: var(--paper-bright);
+  padding: 0.25em 0.6em;
+}
+.doc__title {
+  font-family: var(--serif);
+  font-weight: 620;
+  font-size: 1.62em;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin-top: 0.75em;
+  text-wrap: balance;
+}
+.doc__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 2em;
+  margin-top: 0.8em;
+  padding-bottom: 0.7em;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.doc__meta div {
+  display: flex;
+  gap: 0.8em;
+}
+.doc__meta dt,
+.doc__k {
+  font-family: var(--sans);
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  align-self: center;
+}
+.doc__block {
+  position: relative;
+  margin-top: 1.05em;
+}
+.doc__k {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  color: var(--ink);
+}
+.doc__k::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule-soft);
+  order: 2;
+}
+.doc__k span {
+  order: 3;
+  font-weight: 500;
+  color: var(--ink-mute);
+}
+.doc__code {
+  font-family: inherit;
+  margin-top: 0.35em;
+  white-space: pre;
+}
+.doc__l {
+  display: block;
+  width: fit-content;
+}
+.doc__code b {
+  font-weight: 600;
+}
+.doc__l--new {
+  color: var(--blue);
+  font-weight: 600;
+}
+.doc .doc__pen {
+  position: absolute;
+  right: -0.3em;
+  top: 1.3em;
+  font-size: 1.95em;
+  transform: rotate(-4deg);
+  transform-origin: right center;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--red-text);
+}
+.doc .doc__block[data-block="1"] .doc__pen {
+  top: 3.2em;
+}
+.doc .doc__block[data-block="2"] .doc__pen {
+  top: 0.55em;
+}
+.doc .doc__block[data-block="2"] .doc__pen--fix {
+  color: var(--blue);
+  font-size: 1.6em;
+  line-height: 0.92;
+  top: 2.5em;
+}
+.doc__status {
+  font-weight: 600;
+  color: var(--blue);
+}
+.js:not(.reduce) .exhibit.is-pinned .doc__status {
+  color: var(--ink-faint);
+}
+.js:not(.reduce) .exhibit.is-pinned .doc__status.is-fixed {
+  color: #fff;
+  background: var(--blue);
+  padding: 0 0.5em;
+}
+.doc__block--last {
+  padding-bottom: 0.4em;
+}
+.doc__clean {
+  font-family: var(--text);
+  font-size: 1.16em;
+  line-height: 1.4;
+  margin-top: 0.3em;
+  max-width: 22em;
+}
+.doc__clean b {
+  font-weight: 600;
+}
+/* Static presentation shows the diff resolved */
+.doc__l--old {
+  opacity: 0.45;
+}
+.js:not(.reduce) .exhibit.is-pinned .doc__l--old {
+  opacity: 1;
+}
+
+/* Pinned mode */
+
+.js:not(.reduce) .exhibit.is-pinned {
+  height: 560vh;
+  padding-block: 0;
+}
+.exhibit.is-pinned .exhibit__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+}
+.exhibit.is-pinned .exhibit__stage {
+  height: 100%;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding-block: clamp(1.25rem, 5vh, 3.5rem) clamp(1rem, 3.5vh, 2.25rem);
+  row-gap: clamp(1rem, 3vh, 2.5rem);
+}
+.exhibit.is-pinned .exhibit__steps {
+  display: block;
+  position: relative;
+  align-self: center;
+  min-height: 12.5rem;
+}
+.exhibit.is-pinned .exhibit__step {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+}
+.exhibit.is-pinned .exhibit__view {
+  height: 100%;
+  overflow: clip;
+  /* fade the report out at the top and bottom of the window */
+  -webkit-mask-image: linear-gradient(#0000, #000 7%, #000 93%, #0000);
+  mask-image: linear-gradient(#0000, #000 7%, #000 93%, #0000);
+}
+.exhibit.is-pinned .exhibit__meter {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--fg-mute);
+  font-variant-numeric: tabular-nums;
+}
+.exhibit__ticks {
+  display: flex;
+  gap: 0.35rem;
+  flex: 0 1 12rem;
+}
+.exhibit__ticks i {
+  flex: 1;
+  height: 2px;
+  background: var(--line-soft);
+  transition: background-color 0.3s;
+}
+.exhibit__ticks i.is-on {
+  background: var(--accent);
+}
+
+@media (max-width: 1000px) {
+  .exhibit__stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .exhibit__head,
+  .exhibit__steps,
+  .exhibit__view {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .exhibit__view {
+    order: 2;
+  }
+  .exhibit__steps {
+    order: 3;
+  }
+  .doc {
+    font-size: clamp(0.68rem, 0.36rem + 1.55vw, 0.9rem);
+  }
+  /* No margin to write in on a narrow sheet: notes get their own line. */
+  .doc .doc__pen,
+  .doc .doc__block[data-block="1"] .doc__pen,
+  .doc .doc__block[data-block="2"] .doc__pen,
+  .doc .doc__block[data-block="2"] .doc__pen--fix {
+    position: static;
+    display: block;
+    width: fit-content;
+    margin: 0.1em 0 -0.15em auto;
+    font-size: 1.9em;
+    transform-origin: right center;
+  }
+  .doc .doc__block[data-block="2"] .doc__pen--fix {
+    font-size: 1.6em;
+  }
+
+  .exhibit.is-pinned .exhibit__stage {
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    padding-block: 1rem max(0.9rem, env(safe-area-inset-bottom));
+    row-gap: 0.75rem;
+  }
+  .exhibit.is-pinned .exhibit__title {
+    font-size: clamp(1.25rem, 0.7rem + 2.9vw, 2rem);
+    margin-top: 0.5rem;
+    max-width: none;
+  }
+  .exhibit.is-pinned .exhibit__note {
+    display: none;
+  }
+  .exhibit.is-pinned .exhibit__steps {
+    min-height: 0;
+    height: clamp(8.6rem, 22svh, 11rem);
+    align-self: end;
+  }
+  .exhibit.is-pinned .exhibit__h {
+    font-size: 1.35rem;
+    margin-top: 0.35rem;
+  }
+  .exhibit.is-pinned .exhibit__p {
+    font-size: 0.95rem;
+    line-height: 1.38;
+    margin-top: 0.4rem;
+  }
+  .exhibit.is-pinned .exhibit__meter {
+    order: 4;
+  }
+}

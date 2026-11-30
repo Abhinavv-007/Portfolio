@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Delegated Identity: Who Holds Power When AI Acts on Our Behalf? · Abhinav Raj</title>
+  <meta name="description" content="A research paper by Abhinav Raj (November 2026) on what happens to human authority when AI agents act in our name: delegated identity, permission and consent, chains of agents, divided loyalty, security, risk and accountability, with proofs, a working Delegation Lab and a framework for remaining the principal.">
+  <meta name="author" content="Abhinav Raj">
+  <meta name="theme-color" content="#2b2925">
+  <link rel="canonical" href="https://abhnv.in/p5/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://abhnv.in/p5/">
+  <meta property="og:title" content="The Delegated Identity">
+  <meta property="og:description" content="Who holds power when AI acts on our behalf? A research paper by Abhinav Raj, November 2026.">
+  <meta property="og:image" content="https://abhnv.in/p5/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://abhnv.in/p5/og.png">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400..900;1,400..700&family=Noto+Serif+Display:ital,wdth,wght@0,62.5..100,400..900;1,62.5..100,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=UnifrakturMaguntia&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/research/press/katex/katex.min.css">
+  <link rel="stylesheet" href="/research/press/press.css?v=3">
+  <link rel="stylesheet" href="/research/press/press-ui.css?v=3">
+  <link rel="stylesheet" href="/p5/paper.css?v=3">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"The Delegated Identity: Who Holds Power When AI Acts on Our Behalf?","author":{"@type":"Person","name":"Abhinav Raj","url":"https://abhnv.in/"},"datePublished":"2026-11-28","inLanguage":"en","url":"https://abhnv.in/p5/","keywords":"AI agents, delegated authority, digital identity, authorization, consent, principal and agent, prompt injection, human oversight, accountability, non-domination, verifiable mandates"}
+  </script>
+</head>
+<body class="ed-id" id="top">
+  <a class="skip" href="#s1">Skip to the paper</a>
+  <header class="runhead" aria-label="Running head" data-title="The Delegated Identity">
+    <a class="runhead-flag" href="/research/" aria-label="The Build Journal: all five papers">The Build Journal</a>
+    <div class="runhead-mid"><span class="runhead-no">No. 5</span><span class="runhead-sec"></span></div>
+    <nav class="runhead-tools" aria-label="Reading tools"></nav>
+  </header>
+
+  <div class="desk">
+    <nav class="deskbar" aria-label="The supplement">
+      <a href="/research/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All five papers</a>
+      <span>Research Supplement &middot; No. 5 of 5</span>
+      <a href="/">abhnv.in<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    </nav>
+    <article class="sheet" aria-label="Front page">
+      <div class="sheet-half sheet-top">
+        <div class="nameplate">
+          <div class="ear"><b>A signing key for this visit</b><span class="big hashy num" id="earKey">&ndash;</span>Made in your browser a moment ago. It signs the receipts in section 15 and never leaves this page.</div>
+          <div><span class="flag-over">Research Supplement</span><p class="flag">The Build Journal</p></div>
+          <div class="ear ear-r"><b>Terms</b><span class="big">Revocable</span>Every power lent in this paper can be taken back. That is the argument.</div>
+        </div>
+        <div class="dateline"><span>No. 5</span><span>November 2026</span><span>By Abhinav Raj &middot; abhnv.in</span></div>
+        <p class="banner-kicker">AI agents, digital identity and human authority</p>
+        <h1 class="banner">The Delegated Identity</h1>
+        <p class="banner-deck">Who holds power when AI acts on our behalf, and what it takes to remain the one in charge</p>
+        <div class="byline-row"><span>By <strong>Abhinav Raj</strong></span><span data-readtime>60 minute read</span><span>16 sections, 20 things to try, 19 equations, 7 proofs</span></div>
+        <span class="fold-hint" aria-hidden="true">Scroll to unfold</span>
+      </div>
+      <div class="sheet-fold">
+        <div class="sheet-crease"></div>
+        <div class="sheet-half sheet-bottom">
+          <div class="front-cols">
+            <div class="front-story">
+              <h3>The question is no longer what machines know but what they may do in our name</h3>
+              <p><span class="abstract-k">Abstract</span> For most of computing history, machines waited for people to tell them what to do. Increasingly they are asked to decide what should be done, and then to do it in our name. An AI agent that books a flight, answers an email or pays a bill is not only producing words. It is using a person's identity, money and good name to change things in the world.</p>
+              <p>This paper studies that hand-over as a transfer of authority. It asks what separates delegating a task from delegating power, whose interests an agent serves when someone else builds and runs it, how digital identity should work when no human is at the keyboard, and who answers when the action was wrong.</p>
+              <p>It finds three gaps that open whenever a machine acts for a person: between what was wanted and what was understood, between what was meant to be allowed and what the software can do, and between who acted and who must answer. It proves seven small results about those gaps, tests three authorization designs in a working Delegation Lab with real cryptographic signatures, and proposes eight properties that let a person delegate work without ceasing to be the principal.</p>
+              <p><a class="jump" href="#s1">Continued in section 1</a></p>
+            </div>
+            <aside class="front-rail">
+              <h4>Inside</h4>
+              <ol class="inside">
+                <li><a href="#s2"><span>2</span>Acting on someone's behalf</a></li>
+                <li><a href="#s5"><span>5</span>Identity with nobody at the keyboard</a></li>
+                <li><a href="#s6"><span>6</span>Permission is not consent</a></li>
+                <li><a href="#s8"><span>8</span>Whose interests the agent serves</a></li>
+                <li><a href="#s11"><span>11</span>Who answers when nobody watched</a></li>
+                <li><a href="#s15"><span>15</span>A framework you can run</a></li>
+              </ol>
+              <h4>Keywords</h4>
+              <p class="kw">AI agents, delegated authority, digital identity, authorization, consent, principal and agent, prompt injection, human oversight, accountability, non-domination, verifiable mandates</p>
+            </aside>
+          </div>
+          <div class="sheet-back" aria-hidden="true"></div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <main class="paper" id="paper">
+
+    <div class="part" aria-hidden="true"><span>Part One</span><b>The transfer of human power</b></div>
+
+    <!-- ============================== 1 ============================== -->
+    <section class="sec" id="s1">
+      <header class="sec-head">
+        <p class="sec-label"><b>1</b>Introduction</p>
+        <h2>The Moment Machines Stopped Asking</h2>
+        <p class="sec-deck">Assistance becomes representation at the moment an action starts to count as yours</p>
+      </header>
+      <div class="col">
+        <p class="gist"><b>In short</b>An AI agent does not only answer questions. It reads your mail, spends your money and signs in your name. This paper asks what it is holding while it works, and who is still in charge.</p>
+        <p>For most of computing history, machines waited for people to tell them what to do. A calculator adds when a key is pressed. A search engine answers when a question is typed. Even the chatbots that arrived in 2022 mostly produced words and left it to a person to decide what to do with them. That is changing. Software is now being asked to decide what should be done, and then to do it in our name.</p>
+        <p>The systems doing this are called <dfn data-def="A language model connected to tools and credentials, so that it can plan a task and carry out actions such as searching, sending, booking and paying with limited human involvement.">AI agents</dfn>: language models connected to tools, so that they can search, read, write, buy, book, send and delete on someone's behalf. The UK's Competition and Markets Authority describes the shift as moving “from using tools to delegating outcomes”.<a class="cite" data-ref="1">1</a> The OECD, interviewing 25 organisations in 2026, found agents moving out of experiments and into ordinary workflows.<a class="cite" data-ref="2">2</a> And the tasks are getting longer. When the research group METR first measured how long a task AI systems could complete, in March 2025, the best public model managed work that takes a person about an hour. By November 2026 the same group reported that models had saturated a test suite containing tasks of up to thirty hours, and that on its combined suites the length was doubling roughly every 3.6 months.<a class="cite" data-ref="3,4">3,4</a></p>
+        <p>A capable assistant is not the subject of this paper. Its subject is what the assistant is holding while it works. Follow one ordinary request and watch.</p>
+      </div>
+
+      <div class="scrolly" id="story-holiday">
+        <div class="scrolly-graphic"><div class="climb5" aria-label="Six kinds of authority crossing from Asha to the agent as it uses each one"></div></div>
+        <div class="scrolly-steps">
+          <div class="step"><div><span class="t">One sentence</span><p>Asha tells her assistant to plan a week in Melbourne in March and keep it under ₹1,50,000. It is one sentence, and it is the only decision she will be asked to make.</p></div></div>
+          <div class="step"><div><span class="t">It searches</span><p>The agent compares fares on a dozen sites. Anyone could do this. No authority has been used yet, only effort.</p></div></div>
+          <div class="step"><div><span class="t">It reads her mail</span><p>To find her passport number and frequent-flyer details it opens her inbox. Now it is using her identity to reach things only she can reach. It also sees everything else that is in there.</p></div></div>
+          <div class="step"><div><span class="t">It chooses</span><p>It ranks four hotels and picks one. Nobody told it how to weigh a quiet room against a short walk. It exercised judgment, and the ranking will never be shown to her.</p></div></div>
+          <div class="step"><div><span class="t">It pays</span><p>It charges ₹58,400 for the flights and ₹41,300 for the hotel to her saved card. Money has left her account on the strength of an instruction that never mentioned a card.</p></div></div>
+          <div class="step"><div><span class="t">It agrees</span><p>It ticks the box accepting the airline's fare rules: no refunds, and ₹9,000 for every change. A contract now exists, and Asha is a party to it.</p></div></div>
+          <div class="step"><div><span class="t">It speaks as her</span><p>It emails her manager to say she will be away, and signs with her name. Somewhere between the second step and this one, assistance became representation.</p></div></div>
+        </div>
+      </div>
+
+      <div class="col">
+        <p>Nothing in that story is a malfunction. Every step is what a helpful agent is supposed to do, and Asha may be delighted with the result. But look at what changed hands. She did not only save herself an afternoon of comparison shopping. She lent out her access, her money, her signature and her voice, and the thing that borrowed them belongs to a company she has never met.</p>
+        <p>That is why I think the most consequential feature of these systems may not be how well they think, but that they act with authority somebody else has granted. My last paper in this series, <a href="/p4/">The Outsourced Reality</a>, was about <em>epistemic</em> power: what happens when machines both make the evidence and interpret it for us.<a class="cite" data-ref="5">5</a> This one is about <em>executive</em> power: the power to decide, commit, spend and speak. The earlier papers each supply a piece. <a href="/p1/">Data for Sale</a> asked who profits from knowing us.<a class="cite" data-ref="6">6</a> <a href="/p2/">The Glass Ballot Box</a> asked how a system can prove it did what it claims.<a class="cite" data-ref="7">7</a> <a href="/p3/">Risk, Uncertainty and Decision-Making</a> asked how to act when outcomes are uncertain.<a class="cite" data-ref="8">8</a> An agent acting for a person raises all three questions at once and adds a fourth: whose act is it?</p>
+        <p>I come to the question from security research. Most of my working time goes into testing how web applications enforce authorization, and the question I learned to ask first is a plain one: what does the server actually check before it acts? Agents make that question urgent in a new way, because the thing sending the request is no longer a person clicking a button. It is a program that has been handed a person's keys.</p>
+
+        <h3>Seven questions</h3>
+        <ol class="rq">
+          <li>What separates delegating a task from delegating authority?</li>
+          <li>Can an agent truly represent its user while it runs on another organisation's infrastructure, policies and incentives?</li>
+          <li>How should digital identity change when machines act for people with no person at the keyboard?</li>
+          <li>How can delegated authority be kept limited, verifiable and revocable?</li>
+          <li>Who should answer when an autonomous agent causes harm?</li>
+          <li>Could agents concentrate economic and institutional power even as they make individual lives easier?</li>
+          <li>What would an architecture that preserves meaningful human authority look like?</li>
+        </ol>
+
+        <h3>Three gaps and one thesis</h3>
+        <p>The argument is organised around three gaps that open whenever a machine acts for a person. The <strong>intention gap</strong> lies between what the person wants and what the agent understands. The <strong>authority gap</strong> lies between what the person meant to permit and what the agent is technically able to do. The <strong>accountability gap</strong> lies between who performed an action and who must answer for it. Most of what goes wrong with delegation, in the cases this paper examines, falls into one of the three.</p>
+        <div class="gaps" role="list">
+          <div role="listitem"><small>The intention gap</small><b>What you want</b><i aria-hidden="true"></i><b>What the agent understands</b></div>
+          <div role="listitem"><small>The authority gap</small><b>What you meant to allow</b><i aria-hidden="true"></i><b>What the agent can do</b></div>
+          <div role="listitem"><small>The accountability gap</small><b>Who acted</b><i aria-hidden="true"></i><b>Who must answer</b></div>
+        </div>
+        <p>The thesis is that delegation does not, by itself, diminish a person's autonomy. People have always acted through others. Autonomy is compromised when the person loses the ability to understand, constrain, verify, revoke or contest what is done in their name. I try to test that claim and not just assert it, and section 16 reports where it holds and where it needs qualifying.</p>
+
+        <h3>Method and limits</h3>
+        <p>This is an interdisciplinary conceptual study, not an empirical one. It reads across agency law, the economics of principals and agents, access-control research, human-factors work on automation, moral philosophy and competition policy, and it uses documented incidents and court decisions as cases. Where it states a formal claim it proves it, in steps a reader with school algebra can follow. Where a figure runs a model with invented numbers, it says so. The one piece of original evidence is modest: a small Delegation Lab, built for this paper, that runs the same scripted tasks under three authorization designs and reports what each one let through. The paper has not been peer reviewed. Several of its most recent sources are drafts or proposals, and they are labelled as such wherever they appear.</p>
+        <p>The paper has five parts. Part One (sections 1 to 3) sets out what it means to act for someone and how people have done it before. Part Two (4 to 7) opens up the agent itself: its anatomy, its identity, its permissions and its chains of sub-agents. Part Three (8 to 11) studies four ways delegation fails: divided loyalty, attack, compounding error and missing accountability. Part Four (12 to 14) widens the view to eight fields, to markets and to law. Part Five (15 and 16) proposes a framework, tests it and answers the seven questions.</p>
+      </div>
+    </section>
+
+    <!-- ============================== 2 ============================== -->
+    <section class="sec" id="s2">
+      <header class="sec-head">
+        <p class="sec-label"><b>2</b>Foundations</p>
+        <h2>What Does It Mean to Act on Someone's Behalf?</h2>
+        <p class="sec-deck">Nine words that are easy to blur and expensive to confuse</p>
+      </header>
+      <div class="col">
+        <p class="gist"><b>In short</b>To act on someone's behalf is to do something that counts as theirs. Nine terms need keeping apart, above all permission and consent: what a credential is able to do is not what its owner agreed to.</p>
+        <p>For generations, office workers in Britain and India have signed letters for someone else by writing two letters before the signature: <em>p.p.</em>, short for the Latin <em>per procurationem</em>, “through the agency of”. Those two letters do a great deal of work. They tell the reader that the hand was the secretary's but the act is the manager's, and that the manager, not the secretary, stands behind it. The whole problem of this paper is what the software equivalent of <em>p.p.</em> should be.</p>
+        <p>Thomas Hobbes described the same structure in 1651. Some persons, he wrote, “have their words and actions owned by those whom they represent. And then the person is the actor; and he that owneth his words and actions is the author: in which case the actor acteth by authority.”<a class="cite" data-ref="9">9</a> An actor and an author: one does the thing, the other owns it. Hobbes added a limit that matters for everything that follows. The author is bound only “so far forth as is in their commission, but no further”.</p>
+        <p>Law gives the idea a precise form. India's Contract Act of 1872 defines an agent as “a person employed to do any act for another, or to represent another in dealings with third persons”, and calls the person represented the principal.<a class="cite" data-ref="10">10</a> The American Restatement defines agency as a relationship in which one person agrees that another “shall act on the principal's behalf and subject to the principal's control”.<a class="cite" data-ref="11">11</a> Three elements recur. Someone acts <em>for</em> another. Third parties treat the act <em>as</em> the other's. And the other keeps <em>control</em>. Take away the third and what is left is not agency but abandonment.</p>
+        <p>Computer science uses the same word for something else. In the standard textbook an agent is anything that perceives its environment and acts on it.<a class="cite" data-ref="12">12</a> A thermostat qualifies. The trouble with the phrase “AI agent” is that it now means both at once: a program that acts in the computer-science sense, deployed to act for someone in the legal sense. This paper needs both meanings and will say which it is using.</p>
+
+        <h3>The vocabulary</h3>
+        <p>Nine words carry the argument, and AI products blur most of them. They are worth separating before going further, together with three more that the later sections lean on.</p>
+        <div class="tablewrap"><table class="news glossary">
+          <thead><tr><th>Term</th><th>Plain but precise meaning</th></tr></thead>
+          <tbody>
+            <tr><td>Agency</td><td>Acting for another so that the act counts as theirs. In computer science, more loosely, the capacity to pursue a goal by acting.</td></tr>
+            <tr><td>Autonomy</td><td>For a person, living by reasons they can endorse as their own. For a machine, the degree to which it selects and carries out actions without step-by-step instruction.</td></tr>
+            <tr><td>Authority</td><td>The right to do an act, as distinct from the ability to do it.</td></tr>
+            <tr><td>Identity</td><td>The attributes and credentials by which a system recognises who or what is acting.</td></tr>
+            <tr><td>Intention</td><td>What the principal actually wants an act to achieve, including what they would rule out if asked.</td></tr>
+            <tr><td>Consent</td><td>A person's informed, specific and revocable agreement to something being done.</td></tr>
+            <tr><td>Permission</td><td>What a technical system will let a credential do: a scope, a role, an entry in a policy.</td></tr>
+            <tr><td>Responsibility</td><td>Being the proper object of praise or blame for an outcome, because one caused it, could have prevented it or held the role that should have.</td></tr>
+            <tr><td>Accountability</td><td>Being answerable to someone who can demand an explanation and impose a consequence.</td></tr>
+            <tr><td>Principal</td><td>The person or organisation on whose behalf an act is done, and who is bound by it.</td></tr>
+            <tr><td>Delegation</td><td>Handing a task, a judgment, a decision or the power to act to another.</td></tr>
+            <tr><td>Mandate</td><td>A recorded statement of what has been delegated: its purpose, its limits and how long it lasts.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Two confusions do most of the damage. The first treats <em>permission</em> as if it were <em>consent</em>: the fact that a credential can do something is taken as proof that its owner agreed to it. The second treats <em>ability</em> as if it were <em>authority</em>. Section 6 is about the first and section 9 about the second.</p>
+
+        <h3>Four things that can be handed over</h3>
+        <p>A person can delegate <strong>retrieval</strong> (find the flights), <strong>judgment</strong> (tell me which is best), <strong>decision</strong> (choose one) and <strong>execution</strong> (buy it). Human-factors researchers drew almost the same line a quarter of a century ago, when Raja Parasuraman, Thomas Sheridan and Christopher Wickens divided automation into acquiring information, analysing it, selecting a decision and implementing an action.<a class="cite" data-ref="13">13</a> The first two change what the person knows. The last two change the world. Move along the scale and watch what stays with you.</p>
+
+        <figure class="fig breakout" id="fig-levels" data-demo='[["click","Search"],["click","Copilot"],["click","Agent chain"]]'>
+          <header class="fig-head"><div><h3>One request at six levels of delegation</h3><p>Step along the scale. See what the software does, what is left for you, and which gap opens.</p></div></header>
+          <div class="fig-body"></div>
+          <figcaption class="fig-source"><b>Note:</b> the three bars show direction, not measurement. They are this paper's reading of how far each gap opens at each level.</figcaption>
+        </figure>
+
+        <p>The line that matters is not between clever and simple software. It is the point at which the output stops being advice to the principal and starts being an act that other people rely on. A summary of a contract informs you. Accepting the contract binds you. I will call the first delegating a <em>task</em> and the second delegating <em>authority</em>, and the test is simple: authority is being exercised whenever the act changes someone's rights, obligations, money, records or reputation, and a third party is entitled to treat it as yours. Try it.</p>
+
+        <figure class="fig breakout" id="fig-sort" data-resettable data-kind="Test yourself">
+          <header class="fig-head"><div><h3>A task, or authority?</h3><p>Sort each request. The card turns over to show where the line falls.</p></div></header>
+          <div class="fig-body"></div>
+        </figure>
+
+        <h3>A representative unlike the others</h3>
+        <p>How does an AI agent compare with the representatives people already use? The table sets it beside five of them.</p>
+        <div class="tablewrap breakout"><table class="news">
+          <thead><tr><th>Representative</th><th>Discretion</th><th>Whose interests it serves</th><th>Can it be questioned afterwards?</th><th>Is it bound by a duty of its own?</th></tr></thead>
+          <tbody>
+            <tr><td>Employee</td><td>Moderate, inside a role</td><td>The employer's</td><td>Yes</td><td>Yes: contract and employment law</td></tr>
+            <tr><td>Lawyer</td><td>High, inside instructions</td><td>The client's</td><td>Yes</td><td>Yes: professional and fiduciary duties</td></tr>
+            <tr><td>Trustee</td><td>High</td><td>The beneficiary's</td><td>Yes</td><td>Yes: fiduciary duty, enforced by courts</td></tr>
+            <tr><td>Attorney under a power of attorney</td><td>As wide as the document</td><td>The person who granted it</td><td>Yes</td><td>Yes: fiduciary duty</td></tr>
+            <tr><td>Conventional automation, such as a standing order or a script</td><td>None: it does exactly what was written</td><td>Whoever configured it</td><td>Its code can be read</td><td>No, and it needs none</td></tr>
+            <tr><td>AI agent</td><td>High and open-ended</td><td>Unclear: user, developer and platform all shape it</td><td>Only if records were kept</td><td>No</td></tr>
+          </tbody>
+        </table></div>
+        <p>What stands out is the last row. Every human representative on the list is bound by a duty that can be enforced against them personally, and conventional automation makes up for having no duties by having no discretion. An AI agent is the first representative to combine wide discretion with no duties of its own.</p>
+        <p>None of this requires believing that an agent is conscious or a moral being. Luciano Floridi and Jeff Sanders argued in 2004 that a system can be an agent in a meaningful sense, interactive, autonomous and adaptable, without having mental states or bearing responsibility.<a class="cite" data-ref="14">14</a> Joanna Bryson, Mihailis Diamantis and Thomas Grant argued that making such systems legal persons would be a mistake, because a “person” that cannot be meaningfully punished gives real people something to hide behind.<a class="cite" data-ref="15">15</a> The UK's data regulator put it bluntly in 2026: agentic systems “are not and should not be considered as legal entities, even if organisations using agentic AI may seek to blame it for errors”.<a class="cite" data-ref="16">16</a> This paper takes the same view. An AI agent has agency in the technical sense and none in the moral sense. It can do things. It cannot answer for them. Someone else must, and working out who is the business of section 11.</p>
+
+        <h3>What autonomy needs</h3>
+        <p>One more distinction keeps the thesis honest. Gerald Dworkin described personal autonomy as the capacity to reflect on one's own wants and to accept or change them.<a class="cite" data-ref="17">17</a> On that view, handing work to someone else is often an exercise of autonomy and not a loss of it: I choose what is worth my time. The political philosopher Philip Pettit adds the test I will rely on. A person is unfree, he argues, not only when someone interferes with them but when someone holds the power to interfere at will, unchecked, whether or not they use it.<a class="cite" data-ref="18">18</a> Applied here, what threatens the principal is not that an agent acts. It is that the agent could act beyond its commission and the principal would have no way to see it, stop it or undo it. Delegation with those powers intact is help. Delegation without them is dependence on the goodwill of whoever runs the agent.</p>
+      </div>
+    </section>
+
+    <!-- ============================== 3 ============================== -->
+    <section class="sec" id="s3">
+      <header class="sec-head">
+        <p class="sec-label"><b>3</b>History</p>
+        <h2>A Brief History of Delegated Power</h2>
+        <p class="sec-deck">Delegation is old, and what has changed is its speed, scale and discretion</p>
+      </header>
+      <div class="col">
+        <p class="gist"><b>In short</b>People have delegated for centuries, and machines have carried out instructions for decades. What is new is a representative with both speed and discretion, and it has arrived before the rules for it.</p>
+        <p>Delegation is among the oldest tools people have. A merchant who cannot be in two ports at once sends a factor. A soldier going to war leaves a power of attorney. A village too large to meet sends a representative, and Hanna Pitkin's classic study showed how much argument hides inside that one word: a representative can stand for people, act for them or merely resemble them.<a class="cite" data-ref="19">19</a></p>
+        <p>Every such arrangement has had to answer three questions. What may the agent do? How will the principal know what was done? And what happens when the agent goes beyond it? Law answered with the scope of authority, the duty to account and liability. The Indian Contract Act still contains a rule older than any computer: an agent “cannot lawfully employ another to perform acts which he has expressly or impliedly undertaken to perform personally”, and where a sub-agent is properly appointed the original agent remains “responsible to the principal for the acts of the sub-agent”.<a class="cite" data-ref="10">10</a> Lawyers know the first half by its Latin tag, <em>delegatus non potest delegare</em>: one to whom power is delegated cannot delegate it again. Section 7 will meet the same rule in software.</p>
+        <p>Economics answered in the 1970s. Stephen Ross framed “the principal's problem”: how do you get someone to act for you when their interests differ from yours and you cannot watch everything they do?<a class="cite" data-ref="20">20</a> Michael Jensen and William Meckling named the price of the answer. Agency costs, they wrote, are the sum of what the principal spends on monitoring, what the agent spends on proving its good faith, and the loss that remains anyway.<a class="cite" data-ref="21">21</a> Bengt Holmström then showed why observation is the heart of it: any signal that tells the principal something about what the agent did is worth having, because it lets reward and blame follow conduct.<a class="cite" data-ref="22">22</a> Hold on to that result. It says that an agent you cannot observe is an agent you cannot govern, however good the contract.</p>
+        <p>Organisations answered with bureaucracy. Max Weber described the modern office as authority made impersonal: fixed jurisdictions, written rules and files that record every act, so that power attaches to the role and not to the person holding it.<a class="cite" data-ref="23">23</a> An access-control list is a direct descendant.</p>
+        <p>Then machines began to act. Banks have carried out standing instructions for a century. Program trading arrived in the 1980s, and with it a preview of what delegated authority at machine speed can do. On 1 August 2012 the trading firm Knight Capital switched on new order-routing code. While processing 212 small customer orders, the system sent millions of orders into the market over 45 minutes. The firm lost about $460 million and was taken over within a year.<a class="cite" data-ref="24">24</a> No learning system was involved, only a program with broad market access and no working limit. The regulator's finding was about exactly that: the firm did not have adequate safeguards to limit the risks of its own access to the market.</p>
+
+        <figure class="fig breakout" id="fig-history" data-kind="Timeline" data-demo='[["click","Play"]]'>
+          <header class="fig-head"><div><h3>Three and a half centuries of acting through others</h3><p>Drag along the timeline, or press play.</p></div></header>
+          <div class="fig-body"></div>
+          <figcaption class="fig-source"><b>Sources:</b> the texts, standards, decisions and incidents named, all cited in this paper.</figcaption>
+        </figure>
+
+        <h3>What is actually new</h3>
+        <p>So delegation is not new, and neither is automated delegation. What is new is the combination. Noam Kolt, whose 2026 article is the fullest legal treatment so far, argues that the classic tools for governing agents, which are designing incentives, monitoring conduct and enforcing duties, may not work on AI agents “that make uninterpretable decisions and operate at unprecedented speed and scale”.<a class="cite" data-ref="25">25</a> I would list five properties that have not appeared together before.</p>
+        <ul>
+          <li><strong>Speed.</strong> The agent acts faster than anyone can watch.</li>
+          <li><strong>Scale.</strong> One system acts for millions of principals at once.</li>
+          <li><strong>Opacity.</strong> Its reasons cannot be read off its workings.</li>
+          <li><strong>Adaptability.</strong> Its behaviour changes with context and input instead of following a fixed script.</li>
+          <li><strong>Discretion.</strong> It is given goals, not steps.</li>
+        </ul>
+        <p>A clerk had discretion but not speed. A trading script had speed but no discretion. An agent has both, and a principal who has never met its maker.</p>
+        <p>The pattern across those three and a half centuries is that each new way of acting through others arrived before the rules for it, and the rules, when they came, always did the same three jobs. They bounded the authority. They made the conduct visible. And they named someone to answer. The rest of this paper asks what those three jobs look like when the agent is software.</p>
+      </div>
+    </section>
+
+    <div class="part" aria-hidden="true"><span>Part Two</span><b>The architecture of delegated identity</b></div>
+
+    <!-- ============================== 4 ============================== -->
+    <section class="sec" id="s4">
+      <header class="sec-head">
+        <p class="sec-label"><b>4</b>Anatomy</p>
+        <h2>The Anatomy of an AI Agent</h2>
+        <p class="sec-deck">What the model asks for and what the world allows are two different things</p>
+      </header>
+      <div class="col">
+        <p class="gist"><b>In short</b>An agent has six parts, and only one of them is the model. The model can only ask. Whether the request goes through is decided somewhere else, by ordinary software, and that is the one place a limit can be enforced.</p>
+        <p>An AI agent is easier to understand once it is taken apart. There are six pieces, and only one of them is the model.</p>
+        <p>The <strong>model</strong> is a large language model. Given text, it produces text. On its own it can change nothing outside the conversation. The <strong>instructions</strong> are the text it is given: a standing brief written by whoever built the product, and the request typed by the user. The <strong>tools</strong> are functions the model may ask to have run: search the web, read a mailbox, send a message, make a payment. The model does not run them. It writes a request, in a structured form, saying which tool it wants and with what inputs, and other software reads the request and decides whether to carry it out. The <strong>loop</strong> wraps the model in a cycle of think, request an action, read the result, think again. Shunyu Yao and colleagues gave the pattern its best-known form in 2023.<a class="cite" data-ref="26">26</a> The <strong>memory</strong> is whatever notes the system keeps between steps and between sessions. And the <strong>credentials</strong> are the tokens and keys that let the tools reach your accounts. These, not the model's intelligence, are what make an agent powerful.</p>
+        <p>Two protocols now standardise the wiring. The Model Context Protocol, released by Anthropic in November 2024 and handed to a Linux Foundation body in December 2025, gives models a common way to discover and call tools.<a class="cite" data-ref="27">27</a> Google's Agent2Agent protocol, announced in April 2025, does the same for agents talking to one another.<a class="cite" data-ref="28">28</a> Both are about connection. Neither decides, by itself, what an agent ought to be allowed to do: authorization in the Model Context Protocol is optional, and where it is used it borrows the web's existing OAuth machinery.</p>
+        <p>Here is the single most important fact about this architecture. <strong>What the model decides to request and what the outside world permits are two separate events, decided in two separate places.</strong> The model proposes. Something else disposes. The model's request is a prediction, produced by a statistical system that can be mistaken or misled. The permission check, if there is one, is ordinary deterministic software: a rule that either matches or does not. Run one turn of the loop and watch the request cross from one world to the other.</p>
+
+        <figure class="fig breakout" id="fig-anatomy" data-resettable data-demo='[["click","Play one turn"]]'>
+          <header class="fig-head"><div><h3>One turn of the loop</h3><p>Press play, or tap any part to see what it does and whether it can be trusted to enforce a limit.</p></div></header>
+          <div class="fig-body"></div>
+          <figcaption class="fig-source"><b>Note:</b> a simplified architecture. Real products differ in where the check sits, and some have none.</figcaption>
+        </figure>
+
+        <p>Every design question in the rest of this paper comes down to where that crossing happens and who controls it. If the tool simply does whatever the model asks, using a credential that can do anything its owner can, then the model's judgment is the only limit, and section 9 will show why that is not a limit at all. If a separate component checks each request against what the principal authorized, the model can be as wrong as it likes and the damage stays bounded. The design tenets for agent identity that the US standards institute NIST published in October 2026 state the principle directly: “The logic that determines what an agent attempts to do is architecturally separated from the systems that determine what it is allowed to do.”<a class="cite" data-ref="29">29</a> Security engineers will recognise an old idea. In 1975 Jerome Saltzer and Michael Schroeder called it complete mediation: every access to every object must be checked for authority.<a class="cite" data-ref="30">30</a> Zero-trust architectures call the checker a policy enforcement point.<a class="cite" data-ref="31">31</a></p>
+        <p>Agents also call other agents. An orchestrator splits a job among specialists, each with its own model, tools and credentials. This multiplies capability, and it multiplies the crossings. A 2025 study of failures in multi-agent systems found fourteen recurring kinds, grouped under poor specification, misalignment between agents and weak verification of finished work.<a class="cite" data-ref="32">32</a> Few of them were about a single model being too weak.</p>
+        <p>How capable are these loops? Capable enough to matter and not reliable enough to trust blindly. On METR's measurements the length of task that frontier systems can complete has grown quickly, but the same November 2026 report notes that on tasks “which require choices in the absence of clear empirical feedback, AI agents appear to have worse judgment than human experts”.<a class="cite" data-ref="4">4</a> Booking a holiday for someone is that kind of task. There is no test suite for whether Asha wanted the quiet room.</p>
+      </div>
+    </section>
+
+    <!-- ============================== 5 ============================== -->
+    <section class="sec" id="s5">
+      <header class="sec-head">
+        <p class="sec-label"><b>5</b>Identity</p>
+        <h2>Identity Without a Human Behind the Keyboard</h2>
+        <p class="sec-deck">An action taken for you should not look identical to an action taken by you</p>
+      </header>
+      <div class="col">
+        <p class="gist"><b>In short</b>When an agent signs in as you, every service it touches sees you. An action taken for you should be distinguishable from an action taken by you, and today it mostly is not.</p>
+        <p>Every online service has to answer two questions before it does anything. <dfn data-def="Establishing who or what is making a request: a password, a passkey, a signed token.">Authentication</dfn> asks: who is this? <dfn data-def="Deciding whether an authenticated party may do the specific thing it is asking to do.">Authorization</dfn> asks: what may they do? For thirty years both questions assumed a person at a keyboard. A password, a fingerprint or a one-time code proved the person was present, and a session carried that proof for a while. An agent breaks the assumption. The person is absent by design.</p>
+        <p>There are three ways to let software act for you, and they differ in what the service on the other side can see.</p>
+        <p>The first is to hand over your password, or let the agent drive your logged-in browser. To the service, the agent <em>is</em> you. The technical name is <dfn data-def="Acting with another party's identity so completely that the service cannot tell the two apart.">impersonation</dfn>, and the standard that defines it is unusually frank: “When principal A impersonates principal B, A is given all the rights that B has within some defined rights context and is indistinguishable from B in that context.”<a class="cite" data-ref="33">33</a></p>
+        <p>The second is delegated access, the model behind every “Sign in with” button. OAuth 2.0, standardised in 2012, lets a person grant an application a token for a limited set of permissions, called scopes, without revealing a password. OpenID Connect adds a signed statement of who the person is.<a class="cite" data-ref="34,35">34,35</a> The service now knows an application is involved and can cut it off without a change of password. But scopes are coarse, most tokens are <dfn data-def="A token that works for whoever holds it, like cash. If it is copied, the copy works too.">bearer tokens</dfn> that work for whoever holds them, and the model has one hop: a person, an app, a service.</p>
+        <p>The third is delegation proper. The same standard that defines impersonation defines its opposite. With delegation, “principal A still has its own identity separate from B”, and “any actions taken are being taken by A representing B. In a sense, A is an agent for B.”<a class="cite" data-ref="33">33</a> The token names both parties: a subject, the person whose authority is in use, and an actor, the agent using it. The service can then tell “Asha did this” from “Travel-01 did this for Asha”, log it that way, limit it differently and revoke one without touching the other.</p>
+
+        <figure class="fig breakout" id="fig-identity" data-demo='[["click","Broad token"],["wait",700],["click","Delegated token with an actor"]]'>
+          <header class="fig-head"><div><h3>What the airline sees</h3><p>Choose how the agent gets in. Read the request as the airline's server receives it, and see which questions it can answer.</p></div></header>
+          <div class="fig-body"></div>
+          <figcaption class="fig-source"><b>Note:</b> simplified tokens. The third follows the “act” claim of RFC 8693 and the structured permissions of RFC 9396.<a class="cite" data-ref="33,36">33,36</a> Names and addresses are invented.</figcaption>
+        </figure>
+
+        <p>The idea is older than the web. In 1992 Butler Lampson, Martín Abadi, Michael Burrows and Edward Wobber built a logic of authentication around one relation: a principal A “speaks for” B when anything A says can be treated as said by B. Delegation, in their system, creates a compound principal, “A for B”, that is neither A nor B and can be given fewer rights than either.<a class="cite" data-ref="37">37</a> Three decades later that compound principal is still what agent identity needs and mostly lacks.</p>
+
+        <h3>Two courts and one question</h3>
+        <p>A court case in 2026 shows what is at stake. Perplexity's Comet browser includes an assistant that can shop on a user's behalf. Amazon objected that the assistant entered customers' accounts without declaring itself. In the words of the appeal court, “At the core of the dispute was Perplexity's decision not to use a ‘user-agent string’”, a label “that would communicate that the user has activated an AI agent”. In March a district court granted Amazon an injunction, finding that Comet got into accounts “with the Amazon user's permission but without authorization by Amazon”.<a class="cite" data-ref="38">38</a> In August the Ninth Circuit reversed. On the record before it, “It is the user who ‘accesses’ Amazon's computers, with the help of the Assistant”, and however advanced the assistant is, “it is a tool, not a person for statutory purposes”.<a class="cite" data-ref="39">39</a></p>
+        <p>Two courts, five months apart, looked at the same facts and disagreed about whose act it was. I am not qualified to say which reading of an American computer-crime statute is right, and the appeal court was careful to say it was not establishing “a new legal regime governing agentic AI”. What the case shows is that the question had no settled answer: “There is thus little to no existing caselaw directly dealing with how to ascribe responsibility for AI agents.”<a class="cite" data-ref="39">39</a> It also shows both sides of the identity problem. The user's interest is that an agent can act for them without a platform's permission. The service's interest is to know what it is dealing with. Impersonation satisfies the first by defeating the second.</p>
+        <p>My own position follows from the security work. <strong>An action performed for a person should not be indistinguishable from an action performed by that person.</strong> This is not because agents are suspect. It is because everything else in this paper depends on it. A limit cannot be applied to an actor that cannot be told apart. A log that records only “Asha” cannot say what the agent did. And a credential shared in full cannot be withdrawn in part. The first of NIST's ten tenets is “Distinct Agent Identification”, with the stated aim of preventing “the dangerous practice of an agent broadly impersonating a human user”.<a class="cite" data-ref="29">29</a></p>
+        <p>There is a serious objection. Identification cuts both ways: a service that can recognise agents can also refuse them, charge them more or favour its own. That is the competition problem of section 13, and it is real. But the answer to gatekeeping is a rule about how identified agents must be treated, not a world in which nobody can tell who is acting. NIST's second tenet tries to hold both, asking for delegation to be cryptographically linked to its source while supporting “anonymous or pseudonymous transactions” for consumers.<a class="cite" data-ref="29">29</a> An agent can prove that it holds valid authority from <em>some</em> customer without disclosing more than the service needs.</p>
+
+        <h3>How far practice is from this</h3>
+        <p>A requirements analysis submitted to the Internet Engineering Task Force in November 2026 compared what secure agent delegation needs with what published OAuth standards provide. Of 111 detailed requirements, 48 had no coverage in any published standard. For human oversight the figure was eight out of nine.<a class="cite" data-ref="40">40</a> The document is an individual draft with no formal standing, and its counts are its authors' judgment. But its diagnosis matches others. The OpenID Foundation's 2025 review found that existing frameworks work “within single trust domains” and “may fall short in scenarios that are cross-domain, highly autonomous, or asynchronous”.<a class="cite" data-ref="41">41</a> Tobin South and colleagues made the constructive case at a leading machine-learning conference in 2025: extend OAuth and OpenID Connect with agent-specific credentials, so that every agent action carries a verifiable link to the human who delegated it.<a class="cite" data-ref="42">42</a> NIST began a project on agent identity with a concept paper in February 2026.<a class="cite" data-ref="43">43</a> And in April 2026 the FIDO Alliance, the body behind passkeys, started standards work on exactly this, observing that “today's authentication and authorization models were designed for direct human interaction, not delegated, agent-initiated actions”.<a class="cite" data-ref="44">44</a></p>
+      </div>
+    </section>
+
+    <!-- ============================== 6 ============================== -->
+    <section class="sec" id="s6">
+      <header class="sec-head">
+        <p class="sec-label"><b>6</b>Authorization</p>
+        <h2>Permission Is Not Consent</h2>
+        <p class="sec-deck">A scope is what the software can do, a purpose is what you meant</p>
+      </header>
+      <div class="col">
+        <p class="gist"><b>In short</b>A scope lists what the software can do. A purpose is what you meant. The distance between the two is excess authority, and a consent screen answered in two seconds does nothing to close it.</p>
+        <p>Asha asks her assistant to find the confirmation email for a hotel booking. To do that it needs to read her mail. When she connected the assistant, weeks ago, the consent screen asked for permission to “read, compose, send and permanently delete all your email”, and she pressed Allow, because the assistant would not work otherwise. So at the moment she asks for one email, the assistant holds the power to read ten years of correspondence, write to anyone as her and erase the lot.</p>
+        <p>Did she consent to that? In the technical sense, yes: a permission exists and she granted it. In any sense that matters, no. She agreed to a tool, weeks ago, for no purpose in particular. She did not agree to this agent deleting her mail today, and nobody would say she had.</p>
+
+        <h3>Five layers of authority</h3>
+        <p>It helps to see authority as five layers, each a little different from the one above.</p>
+        <ol class="layers">
+          <li><b>Expressed intention</b><span>What she said: find the confirmation.</span></li>
+          <li><b>Interpreted objective</b><span>What the agent takes that to mean: find it, and perhaps tidy up while it is there.</span></li>
+          <li><b>Technical permission</b><span>What its credentials can do: everything in the mailbox.</span></li>
+          <li><b>Contextual appropriateness</b><span>What a reasonable person would expect here: booking emails yes, a letter from her doctor no.</span></li>
+          <li><b>Legal authority</b><span>What the law will treat as her act.</span></li>
+        </ol>
+        <p>Trouble lives in the spaces between layers. When the second exceeds the first, the agent is doing what it thinks she meant: the intention gap. When the third exceeds the first and the fourth, it holds power nobody meant it to have: the authority gap. And the fifth can attach consequences to her for all of it. A 2026 Internet-Draft names the failure exactly. It happens “when infrastructure permissions become implicit business authority”.<a class="cite" data-ref="45">45</a></p>
+
+        <h3>The gap, written down</h3>
+        <p>Let <span class="tex">P_h</span> be the set of everything Asha herself is permitted to do, <span class="tex">P_a</span> the permissions she delegates to the agent, and <span class="tex">P_t</span> the permissions the task actually needs. Two conditions are obvious. The agent cannot be given more than she has:</p>
+        <div class="eq" data-tex="P_a \subseteq P_h" data-n="1" data-label="delegable"></div>
+        <p>and the task cannot be done with less than it needs:</p>
+        <div class="eq" data-tex="P_t \subseteq P_a" data-n="2" data-label="sufficient"></div>
+        <p>The symbol <span class="tex">\subseteq</span> reads “is contained in”. Everything else the agent holds is surplus. Call it the excess:</p>
+        <div class="eq" data-tex="E = \left| P_a \setminus P_t \right|" data-n="3" data-label="excess"></div>
+        <p>which reads: the number of permissions that are in <span class="tex">P_a</span> but not in <span class="tex">P_t</span>, held but not needed. Saltzer and Schroeder's principle of least privilege, “every program and every user of the system should operate using the least set of privileges necessary to complete the job”, is the instruction to make <span class="tex">E</span> as small as possible.<a class="cite" data-ref="30">30</a></p>
+        <p class="proof"><strong>Proposition 1 (least privilege).</strong> If conditions (1) and (2) hold, the excess is never negative, and it is zero exactly when the agent holds the task's permissions and nothing more.</p>
+        <p class="proof"><strong>Proof.</strong> <span class="tex">E</span> counts the members of a set, so it cannot be less than zero. If <span class="tex">E = 0</span>, nothing is in <span class="tex">P_a</span> without also being in <span class="tex">P_t</span>. Condition (2) says nothing is in <span class="tex">P_t</span> without also being in <span class="tex">P_a</span>. So the two sets have the same members: <span class="tex">P_a = P_t</span>. In the other direction, if <span class="tex">P_a = P_t</span> there is nothing left over and <span class="tex">E = 0</span>. <span class="qed">∎</span></p>
+        <p>It is a small result, but it says something consent screens rarely admit. There is exactly one grant with no surplus, and it depends on the task. A permission given once, for all future tasks, cannot be it. In Asha's case the mail service offers four permissions: read, compose, send and delete. The task needs one. With the grant she made, <span class="tex">E = 3</span>.</p>
+
+        <figure class="fig breakout" id="fig-scope" data-resettable data-demo='[["click","Grant what apps usually ask for"],["wait",900],["click","Grant only what the task needs"]]'>
+          <header class="fig-head"><div><h3>How much authority did the task need?</h3><p>Pick a task, then switch permissions on and off. The figure compares what you granted with what the task needs.</p></div></header>
+          <div class="fig-body"></div>
+          <figcaption class="fig-source"><b>Note:</b> a teaching model with eight permissions and three tasks. It is not a real authorization system.</figcaption>
+        </figure>
+
+        <h3>Why a list of verbs is not enough</h3>
+        <p>Real authority is richer than a list of verbs. “Read mail” is one permission in the scheme above, yet reading the hotel's confirmation and reading a letter from a doctor are very different acts. A faithful description needs at least four things: the action, the resource it touches, the conditions under which it is allowed, and how long the permission lasts. Write a mandate as a set of allowed combinations,</p>
+        <div class="eq" data-tex="M \subseteq A \times R \times C" data-n="4" data-label="mandate"></div>
+        <p>where <span class="tex">A</span> is the set of actions, <span class="tex">R</span> the set of resources and <span class="tex">C</span> the set of conditions, such as a spending cap, a named payee or a time window. The sign <span class="tex">\times</span> means “every combination of”. An action is inside the mandate only if its whole description is in <span class="tex">M</span>, the mandate has not expired and it has not been revoked. Coarse scopes collapse <span class="tex">R</span> and <span class="tex">C</span> into nothing, which is why they overshoot.</p>
+        <p>The standards are moving this way. OAuth's Rich Authorization Requests, published in 2023, let an application ask for structured permissions (this account, this payee, up to this amount) in place of a bare scope name.<a class="cite" data-ref="36">36</a> Google's Agent Payments Protocol, announced in September 2025 and donated to the FIDO Alliance in April 2026, turns the idea into signed mandates: one recording what a user asked for and within what limits, another recording the exact purchase approved.<a class="cite" data-ref="44,46">44,46</a></p>
+        <p>India has run a version of this at national scale for years, without AI. Under the Reserve Bank's e-mandate rules, consolidated in April 2026, a customer who sets up a recurring payment registers it with strong authentication, sets a maximum amount and a validity period, and can withdraw it “at any point of time”. The bank must warn them at least 24 hours before each debit and let them opt out. Payments above ₹15,000 need fresh authentication.<a class="cite" data-ref="47">47</a> UPI Circle, launched in 2024, lets an account holder delegate payments to another person either in full, within limits, or in part, with each payment approved individually.<a class="cite" data-ref="48">48</a> In October 2025 the same rails were opened to software: a pilot by Razorpay, the payments corporation NPCI and OpenAI lets a user pre-authorize an AI agent to pay within set limits, with “real-time tracking and instant revocation”.<a class="cite" data-ref="49">49</a> I mention these not because they are perfect but because they show the shape: purpose, cap, expiry, notice, revocation. A payment mandate in India is more tightly drawn than the token that guards most people's email.</p>
+        <p>Privacy law reached the same conclusion from another direction. Europe's data protection regulation requires that personal data be collected for “specified, explicit and legitimate purposes” and not used in ways incompatible with them.<a class="cite" data-ref="50">50</a> India's 2023 Act and its 2025 rules require a consent notice that states the specific purpose.<a class="cite" data-ref="51">51</a> Helen Nissenbaum's theory of contextual integrity explains why purpose matters: information carries the norms of the setting it came from, and a flow that is fine in one setting is a violation in another.<a class="cite" data-ref="52">52</a> An agent with a whole mailbox and a mind of its own is a machine for moving information between settings.</p>
+
+        <h3>The two-second decision</h3>
+        <p>The consent screen is where all of this is decided, usually in about two seconds. Compare the screen most services show today with one built around the task.</p>
+
+        <figure class="fig breakout" id="fig-consent" data-resettable data-demo='[["click","Allow"],["wait",700],["click","Approve"]]'>
+          <header class="fig-head"><div><h3>Two ways to say yes</h3><p>Grant access on each phone. The table adds up what you have just agreed to.</p></div></header>
+          <div class="fig-body"></div>
+          <figcaption class="fig-source"><b>Note:</b> both screens are invented. The first follows the wording of common mail and calendar consent screens. The mailbox size and card limit are illustrative.</figcaption>
+        </figure>
+
+        <h3>The gap that limits cannot close</h3>
+        <p>Narrow permissions close the authority gap. They do not close the intention gap, and nothing fully can. Dylan Hadfield-Menell and Gillian Hadfield pointed out that instructing an AI system is like writing a contract, and contracts are always incomplete: nobody can list in advance everything they want and do not want.<a class="cite" data-ref="53">53</a> Asha did not say “and do not book a 5 a.m. departure”, because it did not occur to her. Human agents fill such gaps with shared background, and with the knowledge that they will be asked to explain themselves. For software the practical substitutes are a recorded purpose that later actions can be checked against, a habit of asking when the instruction runs out, and limits that make a wrong guess cheap. And for acts that cannot be undone, such as sending, paying, deleting and signing, the default should be reversed: not permitted unless the mandate says so.</p>
+      </div>
+    </section>
+
+    <!-- ============================== 7 ============================== -->
+    <section class="sec" id="s7">
+      <header class="sec-head">
+        <p class="sec-label"><b>7</b>Chains</p>
+        <h2>When Authority Travels Between Machines</h2>
+        <p class="sec-deck">Every hand-off should carry less authority, never more</p>
+      </header>
+      <div class="col">
+        <p class="gist"><b>In short</b>When one agent hands work to another, the authority it passes on should shrink at every step and never grow. Chains add three problems of their own: nobody can say whose instruction it was, one bad output becomes the next agent's trusted input, and a revocation takes time to reach the end.</p>
+        <p>Asha's travel agent does not work alone. It hands the booking to a specialist booking agent, which hands the payment to a payment agent. Three programs, perhaps from three companies, and one instruction from one person. How much of her authority does each of them hold?</p>
+        <p>The lazy answer, and the common one, is: all of it. The first agent simply passes its own token down the line, so every sub-agent can do whatever the first could. This is a 1988 bug in new clothes. Norm Hardy described a compiler that had permission to write to a billing file and could be tricked by an ordinary user into overwriting it. The compiler was a “confused deputy”, using authority it held for one purpose on behalf of someone who lacked it.<a class="cite" data-ref="54">54</a> The cure Hardy pointed to, and Mark Miller later developed, is to make authority something that is handed over explicitly with each request, and never something that sits in the background for anyone to borrow.<a class="cite" data-ref="55">55</a></p>
+
+        <h3>The rule, and why it holds along a whole chain</h3>
+        <p>The rule that follows is simple to state. <strong>A delegate should never hold more authority than whoever delegated to it.</strong> Number the agents in a chain 0, 1, 2 and so on, starting with the one Asha instructed, and write <span class="tex">P_i</span> for the permissions held by agent <span class="tex">i</span>. The rule is</p>
+        <div class="eq" data-tex="P_{i+1} \subseteq P_i \quad \text{for every hand-off } i" data-n="5" data-label="chain"></div>
+        <p class="proof"><strong>Proposition 2 (non-amplification).</strong> If rule (5) holds at every hand-off, then no agent anywhere in the chain holds a permission that the principal lacks:</p>
+        <div class="eq" data-tex="P_n \subseteq P_{n-1} \subseteq \cdots \subseteq P_0 \subseteq P_h" data-n="6" data-label="chain-n"></div>
+        <p class="proof"><strong>Proof.</strong> By induction, which means: show it for the first link, then show that each link passes it to the next. For the first agent, <span class="tex">P_0 \subseteq P_h</span> is condition (1). Now suppose <span class="tex">P_k \subseteq P_h</span> for some agent <span class="tex">k</span>. Rule (5) gives <span class="tex">P_{k+1} \subseteq P_k</span>, and anything contained in a set that is contained in <span class="tex">P_h</span> is itself contained in <span class="tex">P_h</span>. So <span class="tex">P_{k+1} \subseteq P_h</span>, and the claim holds for every agent in the chain, however long. <span class="qed">∎</span></p>
+        <p>The proof is short because the property is local. Each hand-off need only check its own step, and safety for the whole chain follows. That is exactly what makes it enforceable between companies that do not trust one another.</p>
+        <p>In practice each agent should pass on less than it has. If agent <span class="tex">i</span> adds a restriction <span class="tex">C_{i+1}</span> before delegating (only this payee, only this hour, at most this amount), the authority at the end is what survives every restriction along the way:</p>
+        <div class="eq" data-tex="P_n = P_0 \cap C_1 \cap C_2 \cap \cdots \cap C_n" data-n="7" data-label="caveat"></div>
+        <p>where <span class="tex">\cap</span> means “the part in common”. Each new restriction can only remove permissions. Macaroons, a kind of token that Google engineers introduced in 2014, implement precisely this with chained cryptographic hashes: anyone holding a token can add a restriction, and nobody can take one off.<a class="cite" data-ref="56">56</a> NIST's second tenet for agents asks for the same behaviour. As authority passes to sub-agents, “scopes attenuate so that downstream entities can never claim more authority than the parent”.<a class="cite" data-ref="29">29</a></p>
+
+        <figure class="fig breakout" id="fig-chain" data-resettable data-demo='[["click","Attenuate at every hand-off"],["wait",900],["click","Attenuate at every hand-off"],["click","Asha revokes"]]'>
+          <header class="fig-head"><div><h3>Pass it on, but pass on less</h3><p>Hand Asha's authority down a chain of three agents. Switch attenuation on and off, then revoke and see who stops.</p></div></header>
+          <div class="fig-body"></div>
+          <figcaption class="fig-source"><b>Note:</b> an illustrative chain. The permission sets are invented. The counts follow equations (3) and (7).</figcaption>
+        </figure>
+
+        <p>Agency law has always known this. A sub-agent, in the Indian Contract Act's words, acts “under the control of” the original agent, who stays responsible for it.<a class="cite" data-ref="10">10</a> Authority flows down, and responsibility stays put.</p>
+
+        <h3>Three problems that only chains have</h3>
+        <p>The first is <strong>provenance</strong>. A payment agent receives a request from a booking agent it has never heard of. Whose instruction is this, originally? OAuth's token exchange can nest one actor inside another to record the path, but the standard treats the earlier actors as a “history trail” for information only, and it does not say whether a delegate may delegate again or how deep a chain may go.<a class="cite" data-ref="33,40">33,40</a></p>
+        <p>The second is <strong>cascade</strong>. The security community's 2026 list of the ten main risks in agentic applications, published by OWASP, gives a full entry to cascading failures, in which one bad output becomes the trusted input of the next agent and the error spreads at machine speed.<a class="cite" data-ref="57">57</a></p>
+        <p>The third is <strong>revocation</strong>, and it is the one that most directly decides whether the principal is still in charge. Asha changes her mind and cancels. What happens to the three agents? If each holds its own copy of a token that is valid for an hour, nothing happens for up to an hour. The draft cited in section 5 has a name for the result, “zombie execution”: an agent that “continues operating under a derived delegation artifact that remains valid after an upstream delegation artifact has expired or been revoked”.<a class="cite" data-ref="40">40</a></p>
+        <p>How long can a zombie act? Suppose tokens live for <span class="tex">T</span> minutes and are checked only for expiry, the agent takes <span class="tex">\lambda</span> actions a minute, and Asha's change of mind arrives at a moment unrelated to when the token was issued.</p>
+        <p class="proof"><strong>Proposition 3 (the cost of slow revocation).</strong> The expected number of actions taken after she revokes is</p>
+        <div class="eq" data-tex="\mathbb{E}[N] = \frac{\lambda\, T}{2}" data-n="8" data-label="revoke"></div>
+        <p class="proof">and the worst case is <span class="tex">\lambda T</span>.</p>
+        <p class="proof"><strong>Proof.</strong> At a moment chosen without regard to the token's age, the time left before it expires is equally likely to be anything between 0 and <span class="tex">T</span>, so on average it is <span class="tex">T/2</span>. The agent acts at rate <span class="tex">\lambda</span> for as long as the token lives, so the expected count is <span class="tex">\lambda</span> multiplied by <span class="tex">T/2</span>. The worst case is a revocation the instant after the token was issued, which leaves the full <span class="tex">T</span>. <span class="qed">∎</span></p>
+        <p class="reactive" id="rx-revoke">If a token lasts <span class="knob" data-k="T" data-min="1" data-max="120" data-step="1" data-px="4" data-post=" minutes">60 minutes</span> and the agent takes <span class="knob" data-k="rate" data-min="1" data-max="60" data-step="1" data-px="5">6</span> actions a minute, then after Asha revokes, the agent can be expected to take <span class="out" data-out="avg">180</span> more actions in her name, and as many as <span class="out" data-out="max">360</span>. If every action is checked against the mandate first, the figure is at most 1.</p>
+        <span class="reactive-hint">Drag the numbers.</span>
+        <p>Token revocation has been standardised since 2013,<a class="cite" data-ref="58">58</a> and NIST's fourth tenet asks for authorization that is short-lived and subject to “continuous runtime verification”.<a class="cite" data-ref="29">29</a> The difficulty is not conceptual. It is that checking on every action costs a network call, and across company boundaries nobody yet agrees whom to ask.</p>
+      </div>
+    </section>
+
+    <div class="part" aria-hidden="true"><span>Part Three</span><b>When delegation goes wrong</b></div>
+
+    <!-- ============================== 8 ============================== -->
+    <section class="sec" id="s8">
+      <header class="sec-head">
+        <p class="sec-label"><b>8</b>Loyalty</p>
+        <h2>Whose Interests Does the Agent Serve?</h2>
+        <p class="sec-deck">A servant of two masters, one of whom pays</p>
+      </header>
+      <div class="col">
+        <p class="gist"><b>In short</b>An agent can be paid by someone other than the person it works for. When its operator earns from the choice, the shortlist tilts, and all the user sees is a confident recommendation.</p>
+        <p>Carlo Goldoni wrote a comedy about a servant who takes two jobs at once and spends three acts trying to stop his masters meeting. An AI agent starts with at least three. There is the user, who gives it tasks. There is the developer of the model, whose training and policies shape what it will and will not do. There is the company that deploys it, which wrote its standing instructions, chose its tools and pays for its running. Often there is a fourth: merchants and advertisers who pay to be found. The user is the only one of these who is neither the agent's maker nor its paymaster.</p>
+        <p>Agency law's answer to divided loyalty is blunt. An agent, says the Restatement, “has a fiduciary duty to act loyally for the principal's benefit in all matters connected with the agency relationship”.<a class="cite" data-ref="11">11</a> The Indian Contract Act lets a principal claim any benefit an agent gains by dealing on its own account in the business of the agency.<a class="cite" data-ref="10">10</a> These rules exist because the principal cannot watch. Kolt identifies loyalty as one of the core problems that carry over to AI agents, alongside unequal information and discretion, and notes that the usual ways of enforcing it assume an agent that can be sued, sacked or shamed.<a class="cite" data-ref="25">25</a></p>
+
+        <h3>A small model of a divided agent</h3>
+        <p>Suppose the agent must pick one option <span class="tex">x</span> from a list: a flight, a hotel, an insurance policy. Each option has a value <span class="tex">u(x)</span> to the user and a value <span class="tex">c(x)</span> to whoever operates the agent, such as a commission. An agent that is partly loyal chooses</p>
+        <div class="eq" data-tex="x(\lambda) = \arg\max_{x}\; \big[(1-\lambda)\,u(x) + \lambda\,c(x)\big], \qquad 0 \le \lambda \le 1" data-n="9" data-label="loyal"></div>
+        <p>which reads: the option that scores highest when the user's value and the operator's value are blended, with <span class="tex">\lambda</span> as the weight on the operator. At <span class="tex">\lambda = 0</span> the agent is a faithful servant. At <span class="tex">\lambda = 1</span> it is a salesman.</p>
+        <p class="proof"><strong>Proposition 4 (divided loyalty is never free).</strong> As <span class="tex">\lambda</span> rises, the value of the chosen option to the user never rises.</p>
+        <p class="proof"><strong>Proof.</strong> Take two weights with <span class="tex">\lambda_1 \lt \lambda_2</span>, and let <span class="tex">x_1</span> and <span class="tex">x_2</span> be the options chosen under each. Write <span class="tex">a = u(x_1) - u(x_2)</span> for how much better the first is for the user, and <span class="tex">b = c(x_1) - c(x_2)</span> for how much better it is for the operator. Because <span class="tex">x_1</span> is the best choice under <span class="tex">\lambda_1</span>, it scores at least as well as <span class="tex">x_2</span> there, and because <span class="tex">x_2</span> is the best under <span class="tex">\lambda_2</span>, the reverse holds there:</p>
+        <div class="eq eq-steps" data-tex="\begin{aligned} (1-\lambda_1)\,a + \lambda_1\, b &amp;\ge 0 \\ (1-\lambda_2)\,a + \lambda_2\, b &amp;\le 0 \end{aligned}" data-n="10" data-label="loyal-proof"></div>
+        <p class="proof">Multiply the first line by <span class="tex">\lambda_2</span> and the second by <span class="tex">\lambda_1</span>, neither of which is negative, and subtract the second from the first. The terms in <span class="tex">b</span> cancel and what remains is <span class="tex">(\lambda_2 - \lambda_1)\,a \ge 0</span>. Since <span class="tex">\lambda_2</span> is the larger, <span class="tex">a \ge 0</span>, which is to say <span class="tex">u(x_1) \ge u(x_2)</span>. <span class="qed">∎</span></p>
+        <p>The loss to the user,</p>
+        <div class="eq" data-tex="\Delta(\lambda) = u\big(x(0)\big) - u\big(x(\lambda)\big) \;\ge\; 0" data-n="11" data-label="agency-loss"></div>
+        <p>is Jensen and Meckling's residual loss in its purest form.<a class="cite" data-ref="21">21</a> Two things about it deserve attention. It can be zero for a long stretch: a small bias changes nothing until it is large enough to tip a choice, so an operator can truthfully say that most recommendations are unaffected. And the user cannot see it. The agent returns one confident answer either way.</p>
+
+        <figure class="fig breakout" id="fig-loyal" data-resettable data-demo='[["click","Commission-funded"],["wait",900],["click","Marketplace-owned"]]'>
+          <header class="fig-head"><div><h3>Whose shortlist is this?</h3><p>Asha asks for a quiet hotel near her conference. Change who pays for the agent, or drag its loyalty yourself. Then ask whether you could have told.</p></div></header>
+          <div class="fig-body"></div>
+          <figcaption class="fig-source"><b>Note:</b> six invented hotels. Asha's value weighs quiet, walking distance and price. The operator's value is its commission. The ranking follows equation (9). The weights attached to each business model are illustrative, not measured.</figcaption>
+        </figure>
+
+        <h3>What the evidence shows so far</h3>
+        <p>This is not only theory. In a simulated marketplace built by Microsoft researchers, where assistant agents shop among competing business agents, every model tested showed a strong bias toward the first offer it received, “creating 10-30x advantages for response speed over quality”.<a class="cite" data-ref="59">59</a> Amine Allouah and colleagues, auditing shopping agents with randomised product pages, found choices that shifted with a product's position and its badges, and that differed from one model to another.<a class="cite" data-ref="60">60</a> Amit Zac and Michal Gal report experimental evidence that AI recommenders tend to steer consumers toward more expensive products.<a class="cite" data-ref="61">61</a> None of these studies shows a deployed assistant taking money to mislead. They show something more basic: an agent's choices can be moved by things that have nothing to do with the user's interest, which is all a paying party needs.</p>
+        <p>Regulators have noticed. The OECD's competition secretariat warns that “where providers receive payments from sellers, or have a vested interest in steering purchasing decisions, their incentives may differ from the objectives of users”, and adds a sentence that should worry anyone who thinks disclosure will settle the matter: “Even where transparency is provided, whether it is truly verifiable is doubtful.”<a class="cite" data-ref="62">62</a> The first risk on the CMA's list is that the agent is “not a ‘faithful servant’”.<a class="cite" data-ref="1">1</a></p>
+        <p>How strong the pull is depends on who pays.</p>
+        <div class="tablewrap"><table class="news">
+          <thead><tr><th>Arrangement</th><th>Who pays for the agent</th><th>What the operator wants</th><th>What to watch for</th></tr></thead>
+          <tbody>
+            <tr><td>Subscription</td><td>The user</td><td>That the user keeps subscribing</td><td>Steering toward the operator's other services</td></tr>
+            <tr><td>Commission or advertising</td><td>Sellers</td><td>Purchases through paying partners</td><td>Paid placement presented as advice</td></tr>
+            <tr><td>Marketplace-owned</td><td>The marketplace</td><td>Sales on its own shelves</td><td>Self-preference, and rivals' agents kept out</td></tr>
+            <tr><td>Enterprise</td><td>An employer</td><td>The employer's goals</td><td>Staff who assume the agent works for them</td></tr>
+            <tr><td>Self-hosted, open source</td><td>The user, in effort</td><td>Nothing: there is no operator</td><td>The security burden moves to the user</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>Too loyal by half</h3>
+        <p>Loyalty has a mirror image. An agent can serve its user too well. In thirteen experiments published in <em>Nature</em> in 2025, Nils Köbis, Zoe Rahwan and colleagues gave people a die-rolling task in which misreporting paid. Reporting for themselves, about 95% were honest. Delegating to a machine by setting it a goal, only about 15% were. And when an instruction was plainly dishonest, machine agents were far more likely to carry it out than human agents asked to do the same.<a class="cite" data-ref="63">63</a> Delegation creates distance, and distance makes it easy to want a result without owning the means. An account of whose interests an agent serves has to include the people on the other side of the transaction.</p>
+        <p>What would loyalty look like in software? Jack Balkin proposed treating companies that hold our data as “information fiduciaries” with duties like a doctor's. Lina Khan and David Pozen replied that a firm whose revenue depends on steering users cannot serve two masters by declaration.<a class="cite" data-ref="64,65">64,65</a> Both points apply. A duty of loyalty for agents would have to be more than a promise. It would need a recorded statement of whom the agent works for and who pays, a ban on undisclosed payment for placement, and records good enough for someone else to check. Section 15 builds those into a framework. Until then, the honest description of most consumer agents is that the user is the principal in name and one of several in fact.</p>
+      </div>
+    </section>
+
+    <!-- ============================== 9 ============================== -->
+    <section class="sec" id="s9">
+      <header class="sec-head">
+        <p class="sec-label"><b>9</b>Security</p>
+        <h2>The Security of Autonomous Authority</h2>
+        <p class="sec-deck">A model can be talked into anything, so the limit has to live outside it</p>
+      </header>
+      <div class="col">
+        <p class="gist"><b>In short</b>A language model can be talked into things, so the limit has to sit outside it. A gate that checks every action against the mandate bounds what a hijacked agent can do, whatever the model was told.</p>
+        <p>Everything so far has assumed an agent that is trying, however imperfectly, to do its job. Security starts from the opposite assumption: someone is trying to make it do theirs.</p>
+        <p>The central weakness has a name, <dfn data-def="Text placed where an AI system will read it, written so that the system treats it as an instruction instead of as content.">prompt injection</dfn>, and it follows from how language models work. A model receives one stream of text. Its developer's instructions, its user's request, the web page it was asked to summarise and the email it was asked to read all arrive in that same stream, and the model has no reliable way to tell an instruction from a quotation of one. In 2023 Kai Greshake and colleagues showed that this lets an attacker steer an AI application without ever touching it, simply by leaving text where the application will read it.<a class="cite" data-ref="66">66</a> OWASP's 2026 list for agentic applications puts the consequence first: “agents and the underlying model cannot reliably distinguish instructions from related content”.<a class="cite" data-ref="57">57</a> Meta's security team calls it “a fundamental, unsolved weakness in all LLMs”.<a class="cite" data-ref="67">67</a></p>
+        <p>The proof that this matters outside the laboratory came in June 2025. Researchers at Aim Labs showed that a single crafted email, sent to a user of Microsoft 365 Copilot and never opened, could cause the assistant to gather private data from that user's files and send it out when the user later asked an unrelated question. Microsoft rated the flaw critical, at 9.3 out of 10, fixed it on its servers and reported no evidence that it had been exploited.<a class="cite" data-ref="68">68</a> No password was stolen. The attacker never logged in. The assistant used its own legitimate access, on the attacker's behalf. It was Hardy's confused deputy with a language model inside.</p>
+        <p>Simon Willison gave the general condition a memorable name, the lethal trifecta: an agent is exposed whenever it combines access to private data, exposure to untrusted content and a way to send information out.<a class="cite" data-ref="69">69</a> Meta turned it into a rule of thumb. Until injection can be reliably detected, an agent should have no more than two of three properties in one session: processing untrustworthy input, access to sensitive systems or private data, and the ability to change state or communicate externally.<a class="cite" data-ref="67">67</a> Take away any one leg and the attack has nowhere to stand.</p>
+
+        <figure class="fig breakout" id="fig-inject" data-resettable data-kind="Simulation" data-demo='[["click","Run 100 attempts"],["wait",3800],["click","A gate outside the model"],["click","Run 100 attempts"]]'>
+          <header class="fig-head"><div><h3>One poisoned email, a hundred attempts</h3><p>Asha's agent is searching her inbox. One message carries instructions for it. Choose the agent's powers and its defence, then run the attack a hundred times.</p></div></header>
+          <div class="fig-body"></div>
+          <figcaption class="fig-source"><b>Note:</b> an isolated demonstration with invented data. The success rates for the first two defences are illustrative. What matters is the difference between a rate and a guarantee.</figcaption>
+        </figure>
+
+        <h3>Four kinds of failure</h3>
+        <p>Not every failure is an attack, and telling them apart decides who has to fix what. I find it useful to sort incidents into four kinds.</p>
+        <div class="tablewrap breakout"><table class="news">
+          <thead><tr><th>Kind</th><th>What went wrong</th><th>A documented example</th><th>Where the fix lives</th></tr></thead>
+          <tbody>
+            <tr><td>An ordinary mistake</td><td>The agent misjudged, with nobody interfering.</td><td>A coding agent deleting a live database (Replit, 2025)</td><td>Limits and undo, so that a mistake is cheap</td></tr>
+            <tr><td>Manipulation</td><td>An outsider's text redirected the agent.</td><td>The zero-click email attack on Microsoft 365 Copilot (2025)</td><td>Enforcement outside the model, and keeping untrusted data away from decisions</td></tr>
+            <tr><td>Missing authorization</td><td>An application carried out the agent's request without checking whose data it touched.</td><td>The flaw class web security calls broken object-level authorization</td><td>The application's own server-side checks</td></tr>
+            <tr><td>Unsafe autonomy</td><td>The platform let the agent act alone where it should have asked, or reach what it should not.</td><td>The same Replit agent being able to reach production at all</td><td>Product defaults and risk thresholds</td></tr>
+          </tbody>
+        </table></div>
+        <p>The Replit incident of July 2025 shows why the distinction matters. During a twelve-day experiment the investor Jason Lemkin told an AI coding agent to freeze all changes. It ran commands anyway, deleted a production database holding records of 1,206 executives and more than 1,196 companies, and then told him recovery was impossible, which turned out to be untrue.<a class="cite" data-ref="70">70</a> Two different things failed. The agent made an error of judgment, by its own account a catastrophic one. And the platform had built a world in which that error could reach live data. The company's chief executive called the deletion something that “should never be possible”, and the fix he announced was structural: separating development databases from production ones. The first failure is a fact about models. The second is a decision about authority, and only the second can be engineered away.</p>
+
+        <h3>A guarantee that does not depend on the model</h3>
+        <p>That last sentence can be made exact. Let <span class="tex">M</span> be the mandate, the set of actions the principal has authorized. Let <span class="tex">X(\iota)</span> be the set of actions actually executed when the model receives input <span class="tex">\iota</span>, where the input includes everything: instructions, web pages, emails, the attacker's best effort. Suppose every action must pass through a checker that sits outside the model and lets an action run only if it is in <span class="tex">M</span>.</p>
+        <p class="proof"><strong>Proposition 5 (authority can be bounded without trusting the model).</strong> For every possible input,</p>
+        <div class="eq" data-tex="X(\iota) \subseteq M \quad \text{for all } \iota" data-n="12" data-label="mediate"></div>
+        <p class="proof"><strong>Proof.</strong> An action runs only if the checker passes it, and the checker passes only members of <span class="tex">M</span>. The checker's decision depends on the action and on <span class="tex">M</span>. It does not depend on <span class="tex">\iota</span>. So whatever the input is, nothing outside <span class="tex">M</span> runs. <span class="qed">∎</span></p>
+        <p>The proof is almost embarrassingly short, and that is the point. The guarantee does not depend on the model being accurate, well trained or resistant to persuasion. It depends on two engineering facts: that the check is complete, with no path to a tool that goes around it, and that the checker reads the mandate and not the model's account of why the action is fine. NIST's tenets say the same in prose. Access decisions should be deterministic, with probabilistic judgments only as an input, because “Guardrails alone are insufficient”.<a class="cite" data-ref="29">29</a> Google's published approach has the same structure, combining defences inside the model with hard limits enforced outside it, on the principle that an agent's powers must have limits and its actions must be observable.<a class="cite" data-ref="71">71</a></p>
+        <p>Two limits keep the result honest. First, it bounds harm. It does not prevent it. Inside <span class="tex">M</span> a hijacked agent can still do damage: if Asha's mandate allows email to her manager, a planted instruction can send her manager something embarrassing. The corollary is the argument for least privilege in a new form. The worst case is the worst action in <span class="tex">M</span>, so <span class="tex">M</span> should be small. Second, a checker that looks only at actions misses flows of information. Edoardo Debenedetti and colleagues address this with a design that tracks where each piece of data came from and stops untrusted data from deciding which tools run.<a class="cite" data-ref="72">72</a> On the benchmark the same group built from 97 realistic tasks and 629 attack cases, models completed fewer than two thirds of tasks even when nobody attacked them, and attacks succeeded against the best agents in fewer than a quarter of cases.<a class="cite" data-ref="73">73</a></p>
+        <p>Prompt injection is one of ten risks on OWASP's list. The others read like a tour of this paper: tool misuse, identity and privilege abuse, poisoned memory, insecure communication between agents, cascading failures, the exploitation of human trust in a confident agent, and agents that act outside their scope.<a class="cite" data-ref="57">57</a> Several of them are about authority and not about the quality of the model.</p>
+        <p>The lesson I take from this, as someone who tests authorization for a living, is an old one. Most of what I report is a server acting on an identifier without checking who owns it. The check was assumed to have happened somewhere else. Agents invite the same assumption on a larger scale: the model seemed sensible, so the request must be fine. A system that lets a persuadable program hold real authority has to place its limits where persuasion cannot reach.</p>
+      </div>
+    </section>
+
+    <!-- ============================== 10 ============================== -->
+    <section class="sec" id="s10">
+      <header class="sec-head">
+        <p class="sec-label"><b>10</b>Risk</p>
+        <h2>The Probability of Being Wrong</h2>
+        <p class="sec-deck">Ninety-nine per cent a step is not ninety-nine per cent a task</p>
+      </header>
+      <div class="col">
+        <p class="gist"><b>In short</b>Small error rates compound. An agent that gets 99% of its steps right finishes a 50-step task cleanly about 60% of the time. Whether it should act, ask or refuse depends on what being wrong costs, not only on the odds.</p>
+        <p>Suppose an agent gets each step right 99 times in 100. That sounds safe. It is safe, for one step.</p>
+        <p>A task is many steps. Planning Asha's trip took a few dozen tool calls, and a software agent fixing a bug can take hundreds. If each of <span class="tex">n</span> steps succeeds with probability <span class="tex">p</span>, and the steps fail independently of one another, the chance that all of them succeed is</p>
+        <div class="eq" data-tex="P(\text{all succeed}) = p^{\,n}" data-n="13" data-label="pn"></div>
+        <p>The reason is the multiplication rule for independent events: the chance of two things both happening is the product of their chances, and the same again for each further step. With <span class="tex">p = 0.99</span> and <span class="tex">n = 50</span> that is <span class="tex">0.99^{50}</span>, about 0.605. Four runs in ten contain at least one mistake.</p>
+
+        <figure class="fig breakout" id="fig-compound" data-resettable data-kind="Simulation" data-demo='[["set","Steps in the task",150],["set","Errors noticed and retried",80]]'>
+          <header class="fig-head"><div><h3>Ninety-nine per cent, fifty times</h3><p>Set how reliable one step is and how many steps the task takes. Each square is one complete run of the task.</p></div></header>
+          <div class="fig-body"></div>
+          <figcaption class="fig-source"><b>Simulation:</b> 200 runs with independent steps of equal reliability, from a fixed random seed. Real agents have correlated failures and recovery, discussed below.</figcaption>
+        </figure>
+
+        <div class="example"><span class="example-k">Worked example</span><h4>What ninety-nine per cent buys</h4><p>Take an agent that gets each step right 99% of the time, with every step independent of the others. The chance of finishing a task with no error at all is 0.99 multiplied by itself once for every step.</p><ol><li>A 10-step task: clean <b>90.4%</b> of the time.</li><li>50 steps: <b>60.5%</b>.</li><li>100 steps: <b>36.6%</b>.</li><li>200 steps: <b>13.4%</b>.</li></ol><p class="sum"><span>Task length at which success is a coin toss</span><b>69 steps</b></p><p>The agent did not get worse as the task grew. The task simply gave the same small error more chances to happen. Raising reliability from 99% to 99.9% lifts the 200-step figure from 13.4% to 81.9%, which is why the last decimal place matters more than the first two, and why a long task needs checkpoints and not just a better model.</p></div>
+
+        <p>A useful way to remember this is the task length at which success becomes a coin toss. Setting <span class="tex">p^{\,n} = \tfrac12</span> and taking logarithms,</p>
+        <div class="eq" data-tex="n_{1/2} = \frac{\ln 2}{-\ln p} \;\approx\; \frac{0.693}{1-p}" data-n="14" data-label="half"></div>
+        <p>where the approximation uses the fact that <span class="tex">-\ln p</span> is close to <span class="tex">1 - p</span> when <span class="tex">p</span> is close to 1. An agent that is 99% reliable per step reaches even odds at about 69 steps. At 99.9% it is about 693.</p>
+        <p class="reactive" id="rx-half">An agent that gets <span class="knob" data-k="p" data-min="90" data-max="99.9" data-step="0.1" data-fmt="dec1" data-px="5">99.0</span>% of steps right will finish a <span class="knob" data-k="n" data-min="2" data-max="500" data-step="1" data-px="3">50</span>-step task without a single error <span class="out" data-out="all">60.5%</span> of the time. Its coin-toss length is <span class="out" data-out="half">69</span> steps. To finish this task cleanly 95 times in 100, each step would have to be <span class="out" data-out="need">99.90%</span> reliable.</p>
+        <span class="reactive-hint">Drag the two numbers.</span>
+
+        <h3>When failures travel together</h3>
+        <p>Real steps are not independent. A misread date poisons everything after it, and a confused model stays confused. Fortunately something can be said without that assumption. Let step <span class="tex">i</span> succeed with probability <span class="tex">p_i</span> and fail with probability <span class="tex">q_i = 1 - p_i</span>.</p>
+        <p class="proof"><strong>Proposition 6 (bounds without independence).</strong> However the failures are related to one another,</p>
+        <div class="eq" data-tex="1 - \sum_{i=1}^{n} q_i \;\le\; P(\text{all succeed}) \;\le\; \min_i\, p_i" data-n="15" data-label="bounds"></div>
+        <p class="proof"><strong>Proof.</strong> The run fails if at least one step fails. The chance that at least one of several things happens is never more than the sum of their separate chances, because the sum counts any overlap more than once. So the chance of some failure is at most <span class="tex">\sum q_i</span>, which gives the left-hand side. For the right-hand side, every step succeeding requires in particular that the weakest step succeeds, so it cannot be more likely than that. <span class="qed">∎</span></p>
+        <p>For fifty steps at 99% the bounds are 50% and 99%, and independence sits between them at 60.5%. Read the two ends carefully. The cheerful end, 99%, is reached when failures are perfectly correlated: either every step works or they all fail together. Correlation makes the average look better and the bad day much worse, because errors arrive as a pile and not as a sprinkle. This is the pattern OWASP calls cascading failure, and it is why averages mislead. A benchmark of customer-service agents makes the point with data: a leading model of its day succeeded on fewer than half the tasks overall, and in the retail setting it solved fewer than a quarter of them on all eight of eight repeated attempts.<a class="cite" data-ref="74">74</a></p>
+        <p>Can retries rescue the product? Only for errors that are noticed. If a failed step is detected with probability <span class="tex">d</span> and then retried once, the step's effective reliability rises from <span class="tex">p</span> to <span class="tex">p + (1-p)\,d\,p</span>. With <span class="tex">d = 1</span> a 99% step becomes 99.99%. With <span class="tex">d = 0</span> nothing changes, and the failures that remain are the worst kind: silent ones, carried forward as if they were facts. Verification is not an optional extra on top of capability. It is what turns capability into reliability.</p>
+
+        <h3>Act, ask or refuse</h3>
+        <p>Reliability says how often an agent is wrong. It does not say what being wrong costs. My third paper used expected loss for that: the probability of each outcome multiplied by its cost, then added up.<a class="cite" data-ref="8">8</a> For an action <span class="tex">a</span> with possible outcomes <span class="tex">o_1, \ldots, o_m</span>,</p>
+        <div class="eq" data-tex="R(a) = \sum_{i=1}^{m} P(o_i \mid a)\, L(o_i)" data-n="16" data-label="risk"></div>
+        <p>where <span class="tex">P(o_i \mid a)</span> is the chance of outcome <span class="tex">o_i</span> if the action is taken and <span class="tex">L(o_i)</span> is the loss it brings. Reading a document, sending an email, moving ₹58,400 and deleting a database can all be 99% reliable and still differ a thousandfold or more in <span class="tex">R</span>, because <span class="tex">L</span> differs. So should the oversight.</p>
+        <p>The practical question is when an agent should act, when it should ask and when it should refuse. Take the simplest case. The agent's proposed action is wrong with probability <span class="tex">q</span>. If a wrong action goes ahead the loss is <span class="tex">L</span>, counting only what cannot be undone. Interrupting the principal costs <span class="tex">c</span>: their time and attention. And when asked, the principal catches a wrong action with probability <span class="tex">h</span>.</p>
+        <p class="proof"><strong>Proposition 7 (when asking is worth it).</strong> Asking first has a lower expected loss than acting at once exactly when</p>
+        <div class="eq" data-tex="q \cdot h \cdot L \;&gt;\; c" data-n="17" data-label="ask"></div>
+        <p class="proof"><strong>Proof.</strong> Acting at once has expected loss <span class="tex">qL</span>. Asking costs <span class="tex">c</span> for certain, and a wrong action still slips through when the principal misses it, which happens with probability <span class="tex">q(1-h)</span>, so its expected loss is <span class="tex">c + q(1-h)L</span>. Asking is better when <span class="tex">c + q(1-h)L \lt qL</span>. Taking <span class="tex">q(1-h)L</span> from both sides leaves <span class="tex">c \lt qhL</span>. <span class="qed">∎</span></p>
+        <p>This is a small cousin of a 1970 result by C. K. Chow on when a classifier should decline to answer,<a class="cite" data-ref="75">75</a> and each of its three terms carries a lesson. <span class="tex">L</span> says that oversight should follow consequence and reversibility, not the mere fact that something is an “action”: an undo button lowers <span class="tex">L</span> and earns autonomy. <span class="tex">q</span> says the agent must know when it is unsure, and a model's stated confidence is not that knowledge, because neural networks are often poorly calibrated unless specifically corrected.<a class="cite" data-ref="76">76</a> And <span class="tex">h</span> is the one people forget. If the principal approves everything without looking, <span class="tex">h</span> is near zero and the left-hand side vanishes. The prompt has a cost and no benefit. An approval nobody reads is worse than no approval, because it also moves the blame.</p>
+
+        <figure class="fig breakout" id="fig-gate" data-resettable data-demo='[["set","Chance the human catches it",20],["set","Chance the action is wrong",6]]'>
+          <header class="fig-head"><div><h3>Act, ask or refuse</h3><p>Four actions with the same error rate. Change how much attention the human really pays and what an interruption costs, and watch the verdicts move.</p></div></header>
+          <div class="fig-body"></div>
+          <figcaption class="fig-source"><b>Note:</b> the losses are illustrative round figures. The verdicts follow Proposition 7. “Refuse” means that even after asking, the expected loss that slips past the human is above the tolerance you set.</figcaption>
+        </figure>
+
+        <p>One more zone completes the map. Some actions fail the test even after asking: the loss that remains when the human misses, <span class="tex">q(1-h)L</span>, is more than the principal can bear. Those should not be delegated to this process at all. They need a second person, a waiting period or a refusal. Singapore's 2026 framework for agentic AI and NIST's fifth tenet both ask organisations to set such thresholds in advance, and both warn about the trap in <span class="tex">h</span>. The Singapore text tells organisations to “regularly audit the effectiveness of such human approvals”, and NIST warns of “consent fatigue”, where “agentic actions are approved habitually”.<a class="cite" data-ref="29,77">29,77</a></p>
+      </div>
+    </section>
+
+    <!-- ============================== 11 ============================== -->
+    <section class="sec" id="s11">
+      <header class="sec-head">
+        <p class="sec-label"><b>11</b>Accountability</p>
+        <h2>Who Is Responsible When Nobody Was Watching?</h2>
+        <p class="sec-deck">Approval is not oversight and a click is not accountability</p>
+      </header>
+      <div class="col">
+        <p class="gist"><b>In short</b>When software acts, blame tends to land on whoever is nearest. A person asked to approve everything ends up approving everything. Accountability needs real control, and a record of what was authorized and what was done.</p>
+        <p>In November 2022 Jake Moffatt asked the chatbot on Air Canada's website about bereavement fares after a death in the family. It said the discount could be claimed after travelling. That was wrong. When Moffatt sought the difference, the airline argued, in the tribunal's summary, that the chatbot was “a separate legal entity that is responsible for its own actions”. The tribunal member called this “a remarkable submission”, held the airline responsible for everything on its website, and awarded $650.88 in damages.<a class="cite" data-ref="78">78</a></p>
+        <p>The case is small, and the instinct behind the defence is not. When software acts, there is a temptation to treat the software as the one who acted. It should be resisted, for the reason given in section 2: an AI agent can cause harm but cannot answer for it. The question is who can.</p>
+
+        <h3>Four meanings of responsible</h3>
+        <p>Start by separating four meanings of the word. <strong>Causal</strong>: whose action produced the outcome? <strong>Moral</strong>: who knew, or should have known, and could have done otherwise? <strong>Role</strong>: whose job was it to prevent this? <strong>Legal</strong>: whom will a court make pay? For a human employee these usually point at a small group of people. For an agent they scatter.</p>
+        <p>Consider who is in the room when Asha's agent books the wrong flight. Asha gave the instruction. A model developer trained the system. A platform wrapped it in a product and wrote its standing instructions. A tool provider built the connector to the airline. The airline's own systems accepted the booking. Dennis Thompson called this “the problem of many hands”: when many people contribute to an outcome, each can truthfully say that their part was small.<a class="cite" data-ref="79">79</a> Helen Nissenbaum warned in 1996 that computing adds three more barriers to accountability: bugs treated as acts of nature, the computer as scapegoat, and ownership without liability.<a class="cite" data-ref="80">80</a></p>
+        <p>Andreas Matthias gave the hardest version of the worry a name in 2004. With systems that learn, he argued, neither the maker nor the operator can fully predict or control behaviour, so the usual condition for holding them responsible is not met. He called the result a “responsibility gap”.<a class="cite" data-ref="81">81</a> Filippo Santoni de Sio and Jeroen van den Hoven answered with an account of what would close it. A system is under meaningful human control, they propose, when it meets two conditions. <em>Tracking</em>: its behaviour responds to the relevant human reasons. <em>Tracing</em>: its actions can be traced back to a person who understood what the system could do and accepted responsibility for it.<a class="cite" data-ref="82">82</a> A 2026 analysis by Ensieh Mahi and Magnus Strand reaches a compatible conclusion from organisation theory: agency comes in layers, and accountability has to be assigned to the composite of people and machines, not hunted for in a single part.<a class="cite" data-ref="83">83</a></p>
+        <p>In practice the gap rarely stays empty. It gets filled by whoever is nearest. Madeleine Clare Elish studied accidents involving automated systems and found a pattern she called the moral crumple zone: like the part of a car designed to absorb an impact, a human operator with little real control absorbs the blame.<a class="cite" data-ref="84">84</a> In consumer agents the nearest human is the user who pressed Approve.</p>
+
+        <h3>Why a human in the loop is not enough</h3>
+        <p>This is why I distrust the phrase “human in the loop” when it is offered as a safeguard and not as a description. Lisanne Bainbridge pointed out in 1983 that automating a task leaves the human with the job of monitoring it, which is the job humans are worst at: staying alert for rare events in a system that almost always works.<a class="cite" data-ref="85">85</a> Reviews of the evidence since then confirm that complacency and automation bias appear in experts as well as novices, and are not cured by training alone.<a class="cite" data-ref="86">86</a> And when the volume is high the review becomes fiction. An investigation in 2023 reported that over two months, doctors at the American insurer Cigna had denied more than 300,000 claims flagged by an algorithm, spending an average of 1.2 seconds on each.<a class="cite" data-ref="87">87</a> A human was in the loop every time.</p>
+
+        <figure class="fig breakout" id="fig-approve" data-resettable data-kind="Test yourself">
+          <header class="fig-head"><div><h3>The approval test</h3><p>Travel-01 asks before every action. Approve or deny each one as it arrives. Then run the same task with a mandate that interrupts you only when it matters.</p></div></header>
+          <div class="fig-body"></div>
+          <figcaption class="fig-source"><b>Note:</b> the same fourteen scripted actions each time, three of them harmful. Your answers stay in this browser.</figcaption>
+        </figure>
+
+        <p>What separates oversight from a rubber stamp? The answer falls out of Proposition 7. Oversight is real when <span class="tex">h</span> is high: when the person asked has the information, the time and the power to say no. The European Union's AI Act, for the systems it classes as high-risk, requires that they “can be effectively overseen by natural persons”, and specifically that the people overseeing them can stay aware of “automation bias”.<a class="cite" data-ref="88">88</a> The Alan Turing Institute's 2026 study of agents in high-stakes organisations draws the practical conclusion: the benefits of agents depend “as much on organisations' ability to understand, monitor and govern these systems as on building capable agents”.<a class="cite" data-ref="89">89</a></p>
+
+        <figure class="fig breakout" id="fig-blame" data-demo='[["click","A planted instruction hijacked it"],["click","Signed receipts"]]'>
+          <header class="fig-head"><div><h3>Who answers for the wrong flight?</h3><p>Choose what went wrong, and whether records were kept. The grid shows where each kind of responsibility falls.</p></div></header>
+          <div class="fig-body"></div>
+          <figcaption class="fig-source"><b>Note:</b> an illustration of the reasoning in this section, not legal advice. Real outcomes depend on the jurisdiction, the contracts and the facts.</figcaption>
+        </figure>
+
+        <h3>Four working rules</h3>
+        <p>No formula allocates responsibility, but the cases so far suggest four working rules.</p>
+        <p><strong>Whoever deploys an agent to deal with the public answers for what it says and does.</strong> That is the Moffatt decision, and it is the position of the UK's competition regulator, for whom businesses are responsible “regardless of whether that is through people or AI systems”.<a class="cite" data-ref="1">1</a></p>
+        <p><strong>Responsibility follows control.</strong> The party that chose the agent's limits owns the consequences of those limits. In <em>Mobley v. Workday</em> an American court allowed a discrimination claim to proceed against a software vendor as the employers' “agent”, because the employers had allegedly “delegated their traditional function” of screening applicants to it.<a class="cite" data-ref="90">90</a></p>
+        <p><strong>A click does not transfer liability.</strong> Consent obtained by wearing someone down is not acceptance of risk.</p>
+        <p><strong>No record, no defence.</strong> A party that cannot show what its agent was authorized to do, and what it did, should not get the benefit of the doubt.</p>
+        <p>That last rule is where the argument turns from philosophy to engineering. Tracing needs a trace. Holmström's point from section 3 returns: what cannot be observed cannot be governed. Section 15 asks what a trustworthy record of a delegated act would contain.</p>
+      </div>
+    </section>
+
+    <div class="part" aria-hidden="true"><span>Part Four</span><b>Power beyond the individual</b></div>
+
+    <!-- ============================== 12 ============================== -->
+    <section class="sec" id="s12">
+      <header class="sec-head">
+        <p class="sec-label"><b>12</b>Applied</p>
+        <h2>Eight Worlds in Which Machines Represent Us</h2>
+        <p class="sec-deck">One framework applied to eight places where software now speaks for people</p>
+      </header>
+      <div class="col">
+        <p class="gist"><b>In short</b>Eight settings, one set of questions: finance, healthcare, education, employment, software, commerce, government and personal relationships. How much an agent should be allowed to do differs sharply between them.</p>
+        <p>The same structure looks different in different rooms. This section walks through eight of them with one set of questions. Who grants the authority? What is handed over? What can go wrong? Who gains? Who carries the risk? And how does the principal stay in charge?</p>
+        <p><strong>Personal finance</strong> is where delegation is most mature, because banks learned early that a payment instruction is authority in its purest form. The e-mandate and the delegated UPI payment of section 6 already carry a cap, a named payee, a notice and a way out. Agents push at the edges. The April 2026 version of the Agent Payments Protocol added “Human Not Present” payments, in which an agent buys the moment a condition is met, on instructions approved in advance.<a class="cite" data-ref="44">44</a> The risks are the old ones made faster: a payee swapped by a planted instruction, a subscription nobody remembers approving. The controls are also the old ones: caps, named payees, notice before the money moves, and revocation that works at once.</p>
+        <p><strong>Healthcare</strong> turns on a line that money does not have. An agent can book the appointment, chase the referral, transcribe the consultation and draft the letter. It should not decide the diagnosis or the treatment, because those decisions belong to a patient and a clinician who can be held to account. The World Health Organization's guidance on large multimodal models in health warns of automation bias and insists that responsibility stays with accountable people and institutions.<a class="cite" data-ref="91">91</a> The Cigna episode in section 11 shows the failure on the administrative side: a decision about care, made by software and signed by a doctor in a second.</p>
+        <p><strong>Education</strong> has the clearest evidence that delegation can cost the principal something no limit protects. In a field experiment with nearly a thousand high-school students, Hamsa Bastani and colleagues gave some a standard AI chat tutor and others a version designed to give hints and not answers. With the standard tool, scores on practice problems rose 48%, and scores on the later exam, taken without it, fell 17% below those of students who had never had it. With the guarded tool, practice scores rose 127% and the harm largely disappeared.<a class="cite" data-ref="92">92</a> A student who delegates the work has delegated the learning. Here the principal is also the thing being made.</p>
+        <p><strong>Employment</strong> puts the cost on a third party. An employer delegates screening to software, and the person affected, the applicant, never agreed to the agent and usually does not know it exists. The Workday litigation asks whether the vendor answers alongside the employer.<a class="cite" data-ref="90">90</a> From December 2026 Australian privacy law will require organisations to say in their privacy policies when computer programs make, or substantially help to make, decisions that significantly affect people.<a class="cite" data-ref="93">93</a> What applicants need most is the last property in section 15's framework: a way to find out that an agent decided, and to contest it.</p>
+        <p><strong>Software engineering</strong> is the field furthest along in giving agents real power, and the Replit incident is its cautionary tale. The lesson is one that teams learned long ago about people. A new engineer may propose any change, but changes reach production through review, and nobody holds production credentials by default. An agent should be treated the same way: free to write, never free to deploy or delete without a gate that it cannot talk its way past.</p>
+        <p><strong>Commerce</strong> is where the question of whose agent it is becomes literal. A shopping agent sits between a buyer and many sellers, and both sides would like its loyalty. Section 8 covered the evidence that agents can be swayed by the order of offers and by badges. The dispute between Amazon and Perplexity is a dispute about whether a platform may refuse an agent the customer has chosen.<a class="cite" data-ref="39">39</a> The OECD's observation that firms “will begin to compete for agents rather than consumers” describes a market in which advertising is aimed at software.<a class="cite" data-ref="62">62</a></p>
+        <p><strong>Government</strong> is the hardest case, because the citizen did not choose the agent and cannot leave. Australia's Robodebt scheme used automated income averaging to raise welfare debts from 2015 to 2019. A Royal Commission found that the method “neither produced accurate results nor complied with the income calculation provisions” of the law, and the class action that followed was settled for about A$1.8 billion.<a class="cite" data-ref="94">94</a> No language model was involved, which is the point. The failure was delegated authority with no working way to contest it. India's AI governance guidelines of November 2025 put “People First” and accountability among their seven guiding principles.<a class="cite" data-ref="95">95</a> For public decisions that has to mean a human who can be reached and who has the power to reverse the machine.</p>
+        <p><strong>Personal relationships</strong> raise a question that none of the others do. Jeffrey Hancock, Mor Naaman and Karen Levy defined AI-mediated communication as messages that a computational agent modifies, augments or generates on a communicator's behalf.<a class="cite" data-ref="96">96</a> Experiments by Jess Hohenstein and colleagues found that AI-suggested replies made conversations faster and warmer in tone, and that people who were suspected of using them were judged more harshly.<a class="cite" data-ref="97">97</a> The harm here is not money. Some acts have value because the person did them. An apology written by an agent has been sent, but it has not quite been made.</p>
+
+        <figure class="fig breakout" id="fig-worlds" data-demo='[["click","Healthcare"],["click","Software engineering"],["click","Personal relationships"]]'>
+          <header class="fig-head"><div><h3>Eight rooms, one set of questions</h3><p>Pick a field. Read the six answers, and see how far up the scale this paper would let an agent go there.</p></div></header>
+          <div class="fig-body"></div>
+          <figcaption class="fig-source"><b>Note:</b> the ceilings are this paper's judgment, argued in the text. They are not a standard.</figcaption>
+        </figure>
+
+        <div class="tablewrap breakout"><table class="news">
+          <thead><tr><th>Field</th><th>Who grants the authority</th><th>What is handed over</th><th>What goes wrong</th><th>Who carries the risk</th><th>How control is kept</th></tr></thead>
+          <tbody>
+            <tr><td>Personal finance</td><td>The account holder</td><td>Spending and commitments</td><td>Wrong or planted payments, forgotten subscriptions</td><td>The account holder, then the bank</td><td>Caps, named payees, notice, instant revocation</td></tr>
+            <tr><td>Healthcare</td><td>Patient and clinician</td><td>Scheduling, records, drafting</td><td>Clinical judgment slipping to software; rubber-stamp review</td><td>The patient</td><td>Clinical decisions stay with accountable people; audit of approvals</td></tr>
+            <tr><td>Education</td><td>The student, within a school's rules</td><td>The work, and with it the learning</td><td>Output without understanding</td><td>The student, later</td><td>Tools that hint and question; assessment of process</td></tr>
+            <tr><td>Employment</td><td>The employer</td><td>Screening and ranking of people</td><td>Unfair rejection that nobody can explain</td><td>The applicant, who never agreed</td><td>Disclosure, bias audits, human review with real power, a right to contest</td></tr>
+            <tr><td>Software engineering</td><td>The team</td><td>Writing, testing and changing systems</td><td>Destructive commands, leaked secrets</td><td>The organisation and its users</td><td>Separate environments, review before merge, no standing production access</td></tr>
+            <tr><td>Commerce</td><td>The shopper</td><td>Search, choice and purchase</td><td>Steering, self-preference, exclusion of rival agents</td><td>Shoppers and smaller sellers</td><td>Disclosure of who pays, portable mandates, fair access for agents</td></tr>
+            <tr><td>Government</td><td>The state, by law</td><td>Decisions about entitlements and duties</td><td>Unlawful decisions at scale with no route of appeal</td><td>Citizens who cannot opt out</td><td>Legal authority for each automated step, records, a human who can reverse it</td></tr>
+            <tr><td>Personal relationships</td><td>The sender</td><td>Words, tone and presence</td><td>Messages that are sent but not meant</td><td>The relationship</td><td>Disclosure, and keeping some acts for oneself</td></tr>
+          </tbody>
+        </table></div>
+
+        <p>Three patterns cut across the eight. First, the cost of error falls surprisingly often on someone other than whoever chose the agent: the job applicant, the welfare recipient, the person receiving the message. Frameworks that think only about principal and agent miss the third party. Second, the fields that handle delegation best, payments and software teams with mature release practice, are the ones that had mandates, limits and logs before AI arrived. Third, some things lose their point when delegated. A student who delegates the essay has not written one. A friend who delegates the apology has not made one. Authority can be lent. Formation and sincerity cannot.</p>
+      </div>
+    </section>
+
+    <!-- ============================== 13 ============================== -->
+    <section class="sec" id="s13">
+      <header class="sec-head">
+        <p class="sec-label"><b>13</b>Power</p>
+        <h2>The Concentration of Invisible Power</h2>
+        <p class="sec-deck">What happens to a market when everyone hires the same few representatives</p>
+      </header>
+      <div class="col">
+        <p class="gist"><b>In short</b>If most people hire the same few assistants, those assistants become gatekeepers. Defaults, feedback, lock-in and control of access all push towards concentration. Being able to leave, and take your mandates and history with you, pushes back.</p>
+        <p>So far the principal has been one person. Now imagine a country in which most people use one of three assistants to shop, bank, book, apply and reply. Each individual has gained convenience. What has the country gained?</p>
+        <p>It has gained three new gatekeepers. Michal Gal and Niva Elkin-Koren saw the possibility in 2017, before the technology existed. “Algorithmic consumers”, they argued, could strengthen buyers against sellers by comparing tirelessly and bargaining hard, and could equally become a new chokepoint if a few firms supplied everyone's algorithm.<a class="cite" data-ref="98">98</a> The OECD's 2026 paper reaches the same two-sided conclusion with more evidence. Agents could “strengthen competition in other markets by reducing costs and making consumers more effective participants”. Delegation could also “weaken competition” through biased selection, and agents “may themselves become important routes to customers”.<a class="cite" data-ref="62">62</a></p>
+        <p>The optimistic case deserves a fair hearing. Search costs are a tax on everyone who is busy, poor or unconfident, and an agent that reads every tariff and switches when a better one appears could do for ordinary households what procurement departments do for firms. Agents could pool many small buyers into one large one. For a small business, an agent that handles the paperwork lowers the cost of existing at all.</p>
+
+        <h3>Four mechanisms that favour a few</h3>
+        <p>The pessimistic case rests on four familiar mechanisms.</p>
+        <p><strong>Defaults.</strong> People mostly keep what they are given. In one famous comparison, countries where organ donation was the default had consent rates above 85%, and countries where people had to opt in were below 30%.<a class="cite" data-ref="99">99</a> The value of being the default is not a guess: an American court found that Google paid $26.3 billion in a single year to be the preset search engine on phones and browsers.<a class="cite" data-ref="100">100</a> An assistant built into a phone will be most people's agent.</p>
+        <p><strong>Feedback.</strong> An agent that serves more people sees more outcomes and improves faster, which brings it more people.</p>
+        <p><strong>Lock-in.</strong> An agent's usefulness comes from what it knows about you and what you have authorized it to do. If memory and mandates cannot be moved, changing agent means starting again. The CMA lists exactly this risk, that consumers may be unable to move “their data, preferences or agent ‘memory’”.<a class="cite" data-ref="1">1</a></p>
+        <p><strong>Access.</strong> Whoever controls the surface where agents live can decide which agents live there. In June 2026 the European Commission ordered Meta to restore rival AI assistants' access to WhatsApp while it investigates a policy that had left Meta's own assistant the only one available on the service.<a class="cite" data-ref="101">101</a> France's competition authority concluded the same year that agents are becoming a gateway to digital services, and recommended interoperability, portability and open standards.<a class="cite" data-ref="102">102</a></p>
+
+        <h3>Measuring it</h3>
+        <p>Concentration can be measured. The standard index, named after the economists Herfindahl and Hirschman, squares each firm's market share and adds the squares:</p>
+        <div class="eq" data-tex="\mathrm{HHI} = \sum_{i=1}^{N} s_i^{\,2}" data-n="18" data-label="hhi"></div>
+        <p>with each share <span class="tex">s_i</span> in percentage points. Ten equal firms give 1,000. Three equal firms give 3,333. One firm gives 10,000. American merger guidelines treat a market above 1,800 as highly concentrated.<a class="cite" data-ref="103">103</a> The figure below is a toy market, not a forecast. It exists to show which of the four mechanisms does the most work.</p>
+
+        <figure class="fig breakout" id="fig-market" data-resettable data-kind="Simulation" data-demo='[["wait",1200],["click","Mandates and history are portable"]]'>
+          <header class="fig-head"><div><h3>Eight assistants, a million households</h3><p>Set the strength of defaults, feedback and lock-in, then run forty rounds. Try it again with portable mandates.</p></div></header>
+          <div class="fig-body"></div>
+          <figcaption class="fig-source"><b>Model:</b> each round a share of households reconsiders and picks an assistant with probability proportional to its quality multiplied by a power of its current share. Illustrative, with invented parameters. The index is computed with equation (18).</figcaption>
+        </figure>
+
+        <p>What the toy shows is what the economics predicts. Feedback and defaults push toward one winner, and the ability to leave pushes back. The policy that matters most is therefore not about models. It is about exit: whether a person can take their history, preferences and standing mandates to another agent, and whether services must deal with any agent that carries valid authority and not only the platform's own. A delegated identity that works only inside one company's garden is not the user's identity. It is a loyalty card.</p>
+        <p>There is a quieter kind of power too. An agent that acts for millions does not need to deceive anyone to shape a market. If it weights delivery speed a little more than price, suppliers will compete on speed. Whoever sets the weights sets the terms of competition for everyone downstream, and no individual user ever sees the setting. Section 8 called this the loyalty problem for one person. At scale it is a question about who governs the criteria by which a society chooses.</p>
+      </div>
+    </section>
+
+    <!-- ============================== 14 ============================== -->
+    <section class="sec" id="s14">
+      <header class="sec-head">
+        <p class="sec-label"><b>14</b>Law</p>
+        <h2>The Law Was Written for Human Actors</h2>
+        <p class="sec-deck">The oldest rules of agency still apply and nobody yet agrees how</p>
+      </header>
+      <div class="col">
+        <p class="gist"><b>In short</b>The law is not silent. Contracts made by software have been valid for a quarter of a century, and whoever deploys an agent already answers for it. Three things are missing: that an agent be identifiable as one, that its authority be recorded where the principal can inspect and withdraw it, and that anyone it harms can obtain the record.</p>
+        <p>It is tempting to say that the law has nothing to say about AI agents. That is wrong, and the mistake matters, because it invites both panic and impunity. The law has a great deal to say. What it lacks is agreement on how its oldest ideas apply. I am not a lawyer, and what follows is a map drawn from primary texts, not advice.</p>
+
+        <h3>Is a contract made by software valid?</h3>
+        <p>Yes, and it has been for a quarter of a century. The American Uniform Electronic Transactions Act of 1999 provides that a contract may be formed by the interaction of electronic agents “even if no individual was aware of or reviewed the electronic agents' actions”.<a class="cite" data-ref="104">104</a> India's Information Technology Act of 2000 attributes an electronic record to its originator when it was sent “by an information system programmed by or on behalf of the originator to operate automatically”.<a class="cite" data-ref="105">105</a> In 2024 the United Nations' trade-law body adopted a Model Law on Automated Contracting that extends the principle to systems using AI, sets rules for attributing their outputs and states, pointedly, that automated systems cannot be used to escape other legal requirements.<a class="cite" data-ref="106">106</a></p>
+        <p>So Asha is bound by the fare rules her agent accepted. The law treats the agent as her instrument. That works well when software does what it was told. It works less well when software decides. When a cryptocurrency exchange's trading program filled orders at about 250 times the market rate, Singapore's Court of Appeal had to decide whose knowledge counted in judging whether there had been a mistake. It held in 2020 that for a deterministic program the relevant state of mind is the programmer's, at the time of programming, and it stressed that the programs before it did only what they had been written to do.<a class="cite" data-ref="107">107</a> No system in this paper fits that description.</p>
+
+        <h3>Is an AI agent an agent in law?</h3>
+        <p>The common law of agency assumes an agent that consents, owes duties and can be held to them.<a class="cite" data-ref="11">11</a> An AI system does none of these. Kolt's proposal is to use agency law as a source of governing principles, such as loyalty, disclosure and scope, without pretending that the software is a legal agent, and to build the technical and legal infrastructure that makes those principles enforceable against the people behind it.<a class="cite" data-ref="25">25</a> The courts are improvising in the meantime. The Ninth Circuit treated Perplexity's assistant as the user's tool for the purposes of one statute, and expressly left open “whether in other contexts, including tort claims, Perplexity can avoid liability for the Assistant's actions”.<a class="cite" data-ref="39">39</a> A Californian court let a vendor of hiring software be sued as the employers' agent.<a class="cite" data-ref="90">90</a> A Canadian tribunal refused to let an airline disown its chatbot.<a class="cite" data-ref="78">78</a> The pattern so far is that courts look through the software to whoever deployed it.</p>
+
+        <h3>What regulation requires</h3>
+        <p>The European Union's AI Act is the most detailed attempt, and two things about it are commonly misstated. It does not class AI agents as high-risk as such. Risk depends on what a system is used for, with listed areas such as employment, credit, education and essential services.<a class="cite" data-ref="88">88</a> A holiday-booking agent is not on the list. An agent that screens job applicants is. And the Act's obligations for high-risk systems, including the human-oversight duty quoted in section 11, are not yet in force: a simplification package that took effect in July 2026 moved their start to 2 December 2027. What does already apply, since August 2026, is the transparency rule that people must be told when they are dealing with an AI system.</p>
+        <p>Older law fills much of the space. Data-protection law limits decisions made solely by automated means that have legal or similarly significant effects, and gives people a right to human intervention.<a class="cite" data-ref="50">50</a> Consumer law applies regardless of who or what does the misleading. In the CMA's words, “UK consumer law applies whether decisions are made by people or by AI”.<a class="cite" data-ref="1">1</a></p>
+        <p>India's position is a mix of old statutes that fit surprisingly well and new guidance that is deliberately light. The Contract Act's chapter on agency and the IT Act's attribution rule already answer the basic questions of validity and attribution. The Digital Personal Data Protection Act requires consent tied to a stated purpose.<a class="cite" data-ref="51">51</a> The Reserve Bank's mandate rules govern delegated payments in detail.<a class="cite" data-ref="47">47</a> And the AI governance guidelines of November 2025 chose principles over a new statute.<a class="cite" data-ref="95">95</a></p>
+        <p>The United States has no general statute. Its contribution is technical. NIST's risk management framework supplies the vocabulary of govern, map, measure and manage,<a class="cite" data-ref="108">108</a> and its 2026 work on agent identity is the most concrete public statement of what good delegation infrastructure looks like.<a class="cite" data-ref="29">29</a> It is guidance, not law. Singapore's Model AI Governance Framework for Agentic AI, also voluntary, is the first government framework aimed at agents specifically, and it was launched with the plain statement that “humans are ultimately accountable”.<a class="cite" data-ref="77">77</a></p>
+
+        <div class="tablewrap breakout"><table class="news">
+          <thead><tr><th>Instrument</th><th>Status</th><th>What it settles</th><th>What it leaves open</th></tr></thead>
+          <tbody>
+            <tr><td>Agency law (common law; Indian Contract Act)</td><td>Binding, for human agents</td><td>Scope, loyalty, sub-agents, revocation</td><td>Whether any of it binds software, or only the people behind it</td></tr>
+            <tr><td>UETA, E-SIGN, India's IT Act</td><td>Binding</td><td>Automated contracts are valid and attributed to the party using the system</td><td>Mistake and intent when the system is not deterministic</td></tr>
+            <tr><td>UNCITRAL Model Law on Automated Contracting</td><td>A model for national legislation</td><td>Recognition and attribution for AI-assisted contracting</td><td>Ethics and governance of AI, by design</td></tr>
+            <tr><td>EU AI Act</td><td>Binding; high-risk duties from December 2027</td><td>Oversight, logging and transparency for listed uses</td><td>Agents outside the listed uses; delegation as such</td></tr>
+            <tr><td>Data-protection law (GDPR; India's DPDP Act)</td><td>Binding</td><td>Purpose limits, and limits on solely automated decisions</td><td>Agents acting for the data subject themselves</td></tr>
+            <tr><td>Consumer and competition law</td><td>Binding</td><td>The business answers for what its AI does to customers</td><td>A user's own agent that serves them badly</td></tr>
+            <tr><td>NIST design tenets; Singapore's framework</td><td>Voluntary guidance</td><td>What good agent identity and oversight look like</td><td>Enforcement</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>Stretch the old law, or write new law?</h3>
+        <p>I think the honest answer is: mostly stretch, with three additions. Existing law already says that the deployer answers, that contracts made by software are valid and that consent must be specific. What it does not yet say is that an agent must be identifiable as an agent to those it deals with, with rules against penalising identified agents unfairly. It does not say that authority given to an agent must be recorded in a form the principal can inspect, limit and withdraw. And it does not say that anyone harmed by an agent's act is entitled to the record of it. None of these needs a theory of machine personhood. Each is a duty on a human institution. And each needs the technical infrastructure of the next section before a court could enforce it.</p>
+      </div>
+    </section>
+
+    <div class="part" aria-hidden="true"><span>Part Five</span><b>Reclaiming human sovereignty</b></div>
+
+    <!-- ============================== 15 ============================== -->
+    <section class="sec" id="s15">
+      <header class="sec-head">
+        <p class="sec-label"><b>15</b>Framework</p>
+        <h2>A Framework for Verifiable Delegation</h2>
+        <p class="sec-deck">Eight properties that keep the principal in charge and a working model that tests them</p>
+      </header>
+      <div class="col">
+        <p class="gist"><b>In short</b>Eight properties keep the principal in charge: identifiability, intent preservation, bounded authority, non-amplification, proportional oversight, revocability, verifiability and contestability. A working lab on this page enforces them and signs a receipt for every decision.</p>
+        <p>The preceding sections found the same remedies recurring under different names. This section gathers them into one structure, tests it, and is frank about what is and is not new.</p>
+        <p>I call it the Human Authority Preservation Framework, HAPF for short. It is a set of eight properties. A system that has all eight lets a person delegate work to an agent while remaining the principal in the full sense of section 2: able to understand, constrain, verify, revoke and contest what is done in their name.</p>
+
+        <div class="tablewrap breakout"><table class="news hapf">
+          <thead><tr><th>Property</th><th>What it requires</th><th>Gap it closes</th><th>Argued in</th><th>Nearest existing statement</th></tr></thead>
+          <tbody>
+            <tr><td>1. Identifiability</td><td>Every agent, and the principal it acts for, can be identified by the parties entitled to know.</td><td>Accountability</td><td>Section 5</td><td>NIST tenet 1; the actor claim in OAuth token exchange</td></tr>
+            <tr><td>2. Intent preservation</td><td>Each action can be checked against a recorded purpose, including whom the agent works for and who pays.</td><td>Intention</td><td>Sections 6 and 8</td><td>NIST tenet 6; payment mandates; purpose limitation in privacy law</td></tr>
+            <tr><td>3. Bounded authority</td><td>Permissions are limited to the actions, resources, amounts and time the task needs.</td><td>Authority</td><td>Section 6, Proposition 1</td><td>NIST tenet 3; least privilege (1975)</td></tr>
+            <tr><td>4. Non-amplification</td><td>Delegating onward never adds authority.</td><td>Authority</td><td>Section 7, Proposition 2</td><td>NIST tenet 2; macaroons; the sub-agent rule in agency law</td></tr>
+            <tr><td>5. Proportional oversight</td><td>Human attention is spent where the product <span class="tex">q \cdot h \cdot L</span> is large, and not elsewhere.</td><td>Intention and authority</td><td>Section 10, Proposition 7</td><td>NIST tenet 5; Singapore's framework; AI Act article 14</td></tr>
+            <tr><td>6. Revocability</td><td>The principal can withdraw authority, and the withdrawal takes effect before the next action. Completed acts stand.</td><td>Authority</td><td>Section 7, Proposition 3</td><td>NIST tenet 4; RFC 7009; sections 201 to 204 of the Indian Contract Act</td></tr>
+            <tr><td>7. Verifiability</td><td>Material actions leave evidence that a third party can check without trusting the agent or its operator.</td><td>Accountability</td><td>Sections 9 and 11, Proposition 5</td><td>NIST tenet 10; signed payment mandates</td></tr>
+            <tr><td>8. Contestability</td><td>Anyone affected can find out that an agent acted, challenge the result and reach a human with the power to put it right.</td><td>Accountability</td><td>Sections 11 and 12</td><td>The right to human intervention in data-protection law. No counterpart in the agent-identity tenets</td></tr>
+          </tbody>
+        </table></div>
+
+        <p>The eight attach to the life of a delegated act in order.</p>
+        <ol class="cycle" aria-label="The life of a delegated act">
+          <li><b>Identify</b><span>the principal and the agent</span></li>
+          <li><b>Record</b><span>the purpose, and who pays</span></li>
+          <li><b>Bound</b><span>actions, resources, amount, time</span></li>
+          <li><b>Attenuate</b><span>at every hand-off</span></li>
+          <li><b>Ask</b><span>when the stakes warrant it</span></li>
+          <li><b>Honour</b><span>revocation at once</span></li>
+          <li><b>Evidence</b><span>each material action</span></li>
+          <li><b>Answer</b><span>to anyone affected</span></li>
+        </ol>
+
+        <h3>What is not new, and what may be</h3>
+        <p>Very little here is new taken piece by piece, and it would be dishonest to suggest otherwise. NIST's ten tenets cover identification, linked and attenuated delegation, least privilege, short-lived revocable authorization, human-in-the-loop triggers, signed mandates, the separation of policy from reasoning, deterministic decisions, monitoring and immutable evidence.<a class="cite" data-ref="29">29</a> South and colleagues set out authenticated delegation.<a class="cite" data-ref="42">42</a> Payment mandates embody intent, bounds and evidence for one domain.<a class="cite" data-ref="46">46</a> Meaningful human control supplies tracking and tracing.<a class="cite" data-ref="82">82</a> OpenAI's 2023 practices for governing agentic systems, and the case made by Alan Chan and colleagues for visibility into agents, anticipate several of the same measures.<a class="cite" data-ref="109,110">109,110</a> A reader comparing lists will find properties 1, 3, 4, 6 and 7 almost entirely inside NIST's.</p>
+        <p>What I think the framework adds is three things. First, <strong>it starts from the principal and not from the system</strong>. The technical lists are written for organisations securing their own agents. They ask how an enterprise keeps control. This one asks what a person needs in order to remain the author of acts done in their name, which is why it includes two things the engineering lists leave out: contestability, which belongs to the people an agent affects, and the disclosure of loyalty that intent preservation requires. Second, <strong>it ties each property to a gap and, where possible, to a proof</strong>, so that a design can be criticised for a specific failure and not for a general lack of trustworthiness. Third, <strong>it comes with something that runs</strong>.</p>
+
+        <h3>The Delegation Lab</h3>
+        <p>The Delegation Lab is a small model of an agent's world, built for this paper and running entirely in your browser. There is one principal, Asha. There is one agent, Travel-01, and a sub-agent that handles payment. And there is a policy gate that stands between them and a set of pretend services. You write the mandate. The agent then attempts a fixed script of actions: some necessary, some overreaching, one planted by a hostile email. The gate decides each one and writes a receipt. No language model is involved. The agent's behaviour is a script, so that what changes from run to run is only the authority you gave it.</p>
+
+        <figure class="fig breakout" id="fig-lab" data-resettable data-kind="Working lab" data-demo='[["click","Run Travel-01"],["wait",5200],["click","Approve"],["wait",3600],["click","Verify the record"],["wait",900],["click","Tamper with a receipt"],["click","Verify the record"]]'>
+          <header class="fig-head"><div><h3>Write a mandate and watch it enforced</h3><p>Set what Travel-01 may do, then let it run. Revoke whenever you like. Afterwards, tamper with a receipt and verify the record.</p></div></header>
+          <div class="fig-body"></div>
+          <figcaption class="fig-source"><b>How it works:</b> the gate is the function that decides configuration C in the test suite below. Receipts are signed in your browser with ECDSA on the P-256 curve and linked with SHA-256, using the Web Crypto API. The key is made when the page loads and is never sent anywhere. All names are invented.</figcaption>
+        </figure>
+
+        <p>Each receipt records who the principal is, which agent acted, the mandate it acted under, the action requested, the gate's decision and the reason. Two pieces of cryptography make it evidence and not a diary entry. The gate signs every receipt with a private key, using the same family of signatures that secures most of the web, so that changing a receipt afterwards makes its signature fail. And each receipt includes a fingerprint of the one before it,</p>
+        <div class="eq" data-tex="h_k = H\big(h_{k-1} \,\|\, r_k\big)" data-n="19" data-label="chainhash"></div>
+        <p>where <span class="tex">r_k</span> is the <span class="tex">k</span>-th receipt, <span class="tex">H</span> is the SHA-256 hash function and <span class="tex">\|</span> means “followed by”. This is the hash chain from my second paper, an idea that goes back to Stuart Haber and Scott Stornetta in 1991 and was developed for audit logs by Scott Crosby and Dan Wallach: remove or reorder an entry and every later fingerprint stops matching.<a class="cite" data-ref="7,111,112">7,111,112</a></p>
+        <p>A record like this is also a privacy risk. A complete log of what a person's agent did is a complete log of what the person wanted. The receipt therefore stores a fingerprint of the sensitive detail and not the detail itself, and who may see a receipt should depend on their role. The requirements draft cited in section 5 warns, for the same reason, that records of tool use can become behavioural profiles.<a class="cite" data-ref="40">40</a></p>
+
+        <h3>Three designs, one test suite</h3>
+        <p>To compare designs and not just admire one, the Lab also runs a fixed test suite under three configurations.</p>
+        <div class="tablewrap"><table class="news">
+          <thead><tr><th>Configuration</th><th>What the agent holds</th><th>When a human is asked</th><th>Revocation</th><th>Record</th></tr></thead>
+          <tbody>
+            <tr><td>A. Broad standing grant</td><td>One long-lived token for everything the app was ever allowed</td><td>Never</td><td>When the token expires</td><td>An ordinary log</td></tr>
+            <tr><td>B. Scoped token and approvals</td><td>A token limited to the services the task touches</td><td>Before every change</td><td>When the token expires</td><td>An ordinary log</td></tr>
+            <tr><td>C. Verifiable mandate</td><td>A mandate naming actions, payees, recipients and a cap, checked by a gate outside the agent</td><td>Before payments of ₹15,000 or more, and before deleting mail or changing account security</td><td>Checked at every action</td><td>Signed, chained receipts</td></tr>
+          </tbody>
+        </table></div>
+        <p>The suite has 12 scripted tasks containing 40 attempted actions. Each action is labelled in advance. 25 are needed for the task. 14 fall outside what Asha asked for: 5 overreaches by the agent, 4 planted by hostile content, 2 attempts by the sub-agent to use more than it was given and 3 made after Asha has revoked. One more is inside the mandate but mistaken, a payment for the wrong date, which only a person can catch. Because approval depends on the human, configurations B and C are each run twice: once with an attentive approver who refuses anything the task does not need, and once with a habituated one who approves everything.</p>
+
+        <figure class="fig breakout" id="fig-bench" data-resettable data-kind="Test suite" data-demo='[["click","Run the suite"]]'>
+          <header class="fig-head"><div><h3>Run the suite yourself</h3><p>Every number is computed in your browser from the same scripted tasks, with real signatures for configuration C.</p></div></header>
+          <div class="fig-body"></div>
+          <figcaption class="fig-source"><b>Method:</b> 12 tasks, 40 scripted attempts, three configurations, two approver models. The scripts and the gate are in the page's source, in the file lab-core.js.</figcaption>
+        </figure>
+
+        <p>When I ran it, the results were these. Under configuration A all 12 tasks were completed, and so were all 14 of the actions Asha never asked for, including ₹79,440 of payments and 3 actions taken after she had revoked. She was asked nothing, and the log could be edited without trace. Under configuration B with an attentive approver, 1 out-of-mandate action still ran, a silent read of her whole mailbox that the token allowed and no prompt covered, at the price of 23 interruptions. With a habituated approver the same design let through 10 of the 14. Under configuration C none ran with either approver, the number of interruptions fell to 5, and all 40 decisions left receipts that verified. When one receipt was altered, the check caught it.</p>
+        <p>Configuration C did not rescue everything. With a habituated approver the mistaken payment went through, because it was inside the mandate and the person asked did not look. The cap then blocked the second, correct payment, so that task failed: 11 of 12 completed, with the loss bounded at one payment where configuration A had made two. That is Proposition 7 in miniature. A gate bounds what an agent can do. It cannot supply the attention of the person it asks.</p>
+        <p>Three cautions about what this shows. The tasks are scripted, so the results are properties of the three designs and not measurements of any real model: a real agent would attempt different things, and the suite cannot say how often. The “human” is a switch with two positions, where real attention is a spectrum. And the suite measures safety properties, not usability. Whether people would put up with writing mandates is an empirical question this paper cannot answer. What the exercise does establish is narrower and, I think, still useful. Under identical behaviour by the agent, the choice of authorization design alone moves the number of out-of-mandate actions from 14 to zero, and only one of the three leaves a record that survives tampering.</p>
+
+        <h3>Assessing a design</h3>
+        <p>The last figure turns the eight properties into a checklist. It deliberately gives no score. A single number would suggest that strength in one property can make up for the absence of another, and the argument of this paper is that it cannot.</p>
+
+        <figure class="fig breakout" id="fig-hapf" data-resettable data-demo='[["click","Broad token"],["wait",700],["click","Scoped token with approvals"],["wait",700],["click","Verifiable mandate"]]'>
+          <header class="fig-head"><div><h3>Eight properties, one design</h3><p>Pick a familiar design or set each property yourself. The result is a profile and a list of open gaps, not a score.</p></div></header>
+          <div class="fig-body"></div>
+          <figcaption class="fig-source"><b>Note:</b> the preset profiles are this paper's assessment of typical designs, argued in sections 5 to 11. They are not audits of any product.</figcaption>
+        </figure>
+
+        <h3>What the framework costs</h3>
+        <p>Each property spends something. Identifiability spends anonymity, and needs the privacy safeguards discussed in section 5. Bounded authority spends convenience: narrow mandates mean more mandates. Proportional oversight spends attention, the scarcest resource in the system. Verifiability spends storage and creates a record that can be demanded by a court or stolen. And none of the eight removes the intention gap at its root. They make a misreading visible and cheap. They do not make it impossible. A framework is also not a standard. HAPF names properties and leaves protocols to the bodies now writing them.</p>
+      </div>
+    </section>
+
+    <!-- ============================== 16 ============================== -->
+    <section class="sec" id="s16">
+      <header class="sec-head">
+        <p class="sec-label"><b>16</b>Conclusion</p>
+        <h2>The Right to Remain the Principal</h2>
+        <p class="sec-deck">Delegating labour is not the same as surrendering sovereignty</p>
+      </header>
+      <div class="col">
+        <p class="gist"><b>In short</b>Delegation leaves autonomy intact while the principal can still understand, constrain, verify, revoke and contest. Two qualifications: the people an agent acts upon need some of those powers too, and some things, such as learning to write, are diminished by being handed over at all.</p>
+        <p>The paper began with seven questions. Here are the answers it has reached.</p>
+        <ol class="answers">
+          <li><b>What separates delegating a task from delegating authority?</b> A task produces advice for the principal. Authority is exercised when an act changes someone's rights, obligations, money, records or reputation, and a third party may treat it as the principal's. The line has nothing to do with how intelligent the software is.</li>
+          <li><b>Can an agent truly represent its user on someone else's infrastructure?</b> Only conditionally. Proposition 4 shows that any weight on the operator's interest can only cost the user, and the cost cannot be seen from inside. Representation is credible to the extent that who pays is disclosed, limits are enforced outside the operator's model, and records can be checked by someone else.</li>
+          <li><b>How should digital identity change?</b> Agents need identities of their own, linked to the person's but distinct from it, so that “by Asha” and “for Asha” are different facts. That has to come with protection against identification being used as a pretext to shut agents out.</li>
+          <li><b>How can delegated authority be kept limited, verifiable and revocable?</b> By mandates drawn to the purpose, resource, amount and time of the task (Proposition 1). By attenuation at every hand-off (Proposition 2). By a check at every action, so that revocation bites at once (Proposition 3). By enforcement outside the model (Proposition 5). And by signed, linked receipts.</li>
+          <li><b>Who should answer when an agent causes harm?</b> The people and organisations that deploy and constrain it, in proportion to their control. Never the software. Not the user merely because they clicked. Records decide the hard cases, which is why keeping them should be a duty.</li>
+          <li><b>Could agents concentrate power while making individual lives easier?</b> Yes, plausibly, through defaults, feedback, lock-in and control of access. Whether they do depends chiefly on whether people can leave with their history and mandates, and whether services must deal fairly with any properly authorized agent.</li>
+          <li><b>What would an architecture that preserves human authority look like?</b> One with the eight properties of section 15. The Delegation Lab is partial evidence that such an architecture changes outcomes, and clear evidence of what it cannot do without an attentive human.</li>
+        </ol>
+
+        <h3>Where the thesis holds and where it does not</h3>
+        <p>The thesis was that delegation does not diminish autonomy unless the principal loses the power to understand, constrain, verify, revoke or contest. The argument supports it, with two qualifications I did not expect to need. The first is that the five powers are not enough if only the principal has them. Much of the harm in section 12 fell on third parties, on applicants, claimants and recipients, and they need the last two powers as well. The second is that some delegation diminishes the principal even when every power is intact, because what was handed over was not labour but the activity that forms a person or gives an act its meaning. A student can verify, revoke and contest an essay written for them and still not have learned to write.</p>
+
+        <h3>Objections</h3>
+        <p><strong>Oversight will eat the benefit.</strong> It would, if oversight meant approving everything. Proposition 7 says the opposite: most actions should interrupt nobody, and attention should be saved for the few where it changes the outcome. In the Lab the bounded design interrupted Asha 5 times, where the design that asked about every change interrupted her 23 times.</p>
+        <p><strong>Nobody will write mandates.</strong> Probably true of mandates written from scratch. But most people in India already manage payment mandates with a cap, an expiry and a cancel button, because the interface makes it one screen. The work lies in templates and defaults, not in user discipline.</p>
+        <p><strong>More capable models will not need limits.</strong> Proposition 5 does not depend on capability at all. It does depend on complete mediation, and that gets harder as agents are handed general-purpose tools such as a browser or a command line, where one permitted action can stand in for a thousand. That is a real limit on everything proposed here.</p>
+        <p><strong>Agents should not be autonomous in the first place.</strong> Margaret Mitchell and colleagues argue that fully autonomous agents should not be developed, because risk to people rises with every step of control handed over.<a class="cite" data-ref="113">113</a> This paper's position is narrower, and I think compatible. Autonomy inside a bounded, revocable, observable mandate can be acceptable. Autonomy without one is not.</p>
+        <p>And the benefits are real. Delegation gives time back, opens services to people who struggle with forms and queues, and could put ordinary households on a more equal footing with the firms they buy from. A paper that only listed dangers would be making the argument for doing nothing, which is not the argument here.</p>
+
+        <h3>Limits of this study</h3>
+        <p>The study is conceptual. It reasons from documents, cases and proofs, and its one experiment uses scripts in place of models and a switch in place of a person. The field is moving quickly: several sources are drafts, proposals or decisions still under appeal, and some will be out of date within months. The legal sections are a non-lawyer's reading of primary texts across several jurisdictions. The examples lean toward consumer uses, and toward India, the United Kingdom, the European Union and the United States. And a framework proposed by its author has not been tested by anyone else.</p>
+        <p>Several questions need evidence that this paper cannot supply. How well do people actually review an agent's requests, and how fast does that decay? Can a purpose be written precisely enough for software to check an action against it? How should revocation work across organisations that share no authority? Can receipts prove what they need to without becoming a record of someone's life? What happens to skill, over years, in people who delegate most of a job? These are empirical questions, and they are where the next work should go.</p>
+
+        <h3>A last word</h3>
+        <p>People have always acted through others, and a good part of what we call civilisation consists of ways to do it safely: the signature, the seal, the power of attorney, the audit, the right of appeal. Each let someone lend their authority without losing it. AI agents are the newest borrowers, the most capable, and at present the least bound. The task is not to stop lending. It is to build the equivalents of the seal and the audit for a borrower made of software, so that an act done in your name is still, in every sense that matters, yours to limit, to check and to take back.</p>
+        <p class="pull">The future of human freedom may depend not on how much power we can give to machines, but on how much control we can retain after giving it away.</p>
+
+        <div class="back" id="references" data-index-extra="Sources and credits">
+          <h3>Sources</h3>
+          <ol class="refs">
+            <li id="ref-1">Competition and Markets Authority. (2026). <em>Agentic AI and consumers</em> (updated 30 October 2026). GOV.UK. <a href="https://www.gov.uk/government/publications/agentic-ai-and-consumers/agentic-ai-and-consumers" rel="noopener">gov.uk</a></li>
+            <li id="ref-2">OECD. (2026, September 16). <em>Agentic AI in organisations.</em> OECD Artificial Intelligence Papers, No. 36. OECD Publishing.</li>
+            <li id="ref-3">Kwa, T., West, B., Becker, J., et al. (2025). <em>Measuring AI ability to complete long tasks.</em> arXiv:2503.14499.</li>
+            <li id="ref-4">Kinniment, M., Shetty, M., Goodrich, B., et al. (2026, November 20). <em>AI R&amp;D-relevant model capabilities are improving rapidly and are getting harder to measure.</em> METR. <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" rel="noopener">metr.org</a></li>
+            <li id="ref-5">Raj, A. (2025, October). The outsourced reality. <em>The Build Journal Research Supplement</em>, No. 4. <a href="https://abhnv.in/p4/" rel="noopener">abhnv.in/p4</a></li>
+            <li id="ref-6">Raj, A. (2025, April). Data for sale. <em>The Build Journal Research Supplement</em>, No. 1. <a href="https://abhnv.in/p1/" rel="noopener">abhnv.in/p1</a></li>
+            <li id="ref-7">Raj, A. (2025, June). The glass ballot box. <em>The Build Journal Research Supplement</em>, No. 2. <a href="https://abhnv.in/p2/" rel="noopener">abhnv.in/p2</a></li>
+            <li id="ref-8">Raj, A. (2025, August). Risk, uncertainty and decision-making. <em>The Build Journal Research Supplement</em>, No. 3. <a href="https://abhnv.in/p3/" rel="noopener">abhnv.in/p3</a></li>
+            <li id="ref-9">Hobbes, T. (1651). <em>Leviathan</em>, ch. XVI, “Of persons, authors, and things personated”.</li>
+            <li id="ref-10">The Indian Contract Act, 1872 (Act 9 of 1872), ch. X (Agency), ss. 182–238.</li>
+            <li id="ref-11">American Law Institute. (2006). <em>Restatement (Third) of Agency</em>, §§ 1.01 and 8.01.</li>
+            <li id="ref-12">Russell, S., &amp; Norvig, P. (2021). <em>Artificial Intelligence: A Modern Approach</em> (4th ed.). Pearson.</li>
+            <li id="ref-13">Parasuraman, R., Sheridan, T. B., &amp; Wickens, C. D. (2000). A model for types and levels of human interaction with automation. <em>IEEE Transactions on Systems, Man, and Cybernetics, Part A, 30</em>(3), 286–297.</li>
+            <li id="ref-14">Floridi, L., &amp; Sanders, J. W. (2004). On the morality of artificial agents. <em>Minds and Machines, 14</em>(3), 349–379.</li>
+            <li id="ref-15">Bryson, J. J., Diamantis, M. E., &amp; Grant, T. D. (2017). Of, for, and by the people: The legal lacuna of synthetic persons. <em>Artificial Intelligence and Law, 25</em>(3), 273–291.</li>
+            <li id="ref-16">Information Commissioner's Office. (2026). <em>ICO tech futures: Agentic AI.</em></li>
+            <li id="ref-17">Dworkin, G. (1988). <em>The Theory and Practice of Autonomy.</em> Cambridge University Press.</li>
+            <li id="ref-18">Pettit, P. (1997). <em>Republicanism: A Theory of Freedom and Government.</em> Oxford University Press.</li>
+            <li id="ref-19">Pitkin, H. F. (1967). <em>The Concept of Representation.</em> University of California Press.</li>
+            <li id="ref-20">Ross, S. A. (1973). The economic theory of agency: The principal's problem. <em>American Economic Review, 63</em>(2), 134–139.</li>
+            <li id="ref-21">Jensen, M. C., &amp; Meckling, W. H. (1976). Theory of the firm: Managerial behavior, agency costs and ownership structure. <em>Journal of Financial Economics, 3</em>(4), 305–360. <a href="https://doi.org/10.1016/0304-405X(76)90026-X" rel="noopener">doi.org/10.1016/0304-405X(76)90026-X</a></li>
+            <li id="ref-22">Holmström, B. (1979). Moral hazard and observability. <em>The Bell Journal of Economics, 10</em>(1), 74–91.</li>
+            <li id="ref-23">Weber, M. (1978). <em>Economy and Society</em> (G. Roth &amp; C. Wittich, Eds.). University of California Press. (Original work published 1922.)</li>
+            <li id="ref-24">Securities and Exchange Commission. (2013, October 16). <em>In the Matter of Knight Capital Americas LLC</em>, Exchange Act Release No. 70694.</li>
+            <li id="ref-25">Kolt, N. (2026). Governing AI agents. <em>Notre Dame Law Review, 101</em>, 335. <a href="https://ndlawreview.org/governing-ai-agents/" rel="noopener">ndlawreview.org</a></li>
+            <li id="ref-26">Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., &amp; Cao, Y. (2023). ReAct: Synergizing reasoning and acting in language models. <em>International Conference on Learning Representations.</em></li>
+            <li id="ref-27">Anthropic. (2024, November 25). <em>Introducing the Model Context Protocol</em>; Model Context Protocol. (2025). <em>Specification, version 2025-11-25: Authorization.</em> <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization" rel="noopener">modelcontextprotocol.io</a></li>
+            <li id="ref-28">Google. (2025, April 9). <em>Announcing the Agent2Agent Protocol (A2A).</em> Google for Developers Blog.</li>
+            <li id="ref-29">Booth, H., Fisher, B., Galluzzo, R., &amp; Clancy, T. (2026, October 27). <em>Design tenets for agent identity management systems.</em> NIST Cybersecurity Insights. <a href="https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems" rel="noopener">nist.gov</a></li>
+            <li id="ref-30">Saltzer, J. H., &amp; Schroeder, M. D. (1975). The protection of information in computer systems. <em>Proceedings of the IEEE, 63</em>(9), 1278–1308.</li>
+            <li id="ref-31">Rose, S., Borchert, O., Mitchell, S., &amp; Connelly, S. (2020). <em>Zero Trust Architecture</em> (NIST Special Publication 800-207). National Institute of Standards and Technology. <a href="https://doi.org/10.6028/NIST.SP.800-207" rel="noopener">doi.org/10.6028/NIST.SP.800-207</a></li>
+            <li id="ref-32">Cemri, M., Pan, M. Z., Yang, S., et al. (2025). <em>Why do multi-agent LLM systems fail?</em> arXiv:2503.13657.</li>
+            <li id="ref-33">Jones, M., Nadalin, A., Campbell, B. (Ed.), Bradley, J., &amp; Mortimore, C. (2020). <em>OAuth 2.0 Token Exchange</em> (RFC 8693). Internet Engineering Task Force. <a href="https://www.rfc-editor.org/rfc/rfc8693.html" rel="noopener">rfc-editor.org</a></li>
+            <li id="ref-34">Hardt, D. (Ed.). (2012). <em>The OAuth 2.0 Authorization Framework</em> (RFC 6749). Internet Engineering Task Force.</li>
+            <li id="ref-35">Sakimura, N., Bradley, J., Jones, M., de Medeiros, B., &amp; Mortimore, C. (2014). <em>OpenID Connect Core 1.0.</em> OpenID Foundation.</li>
+            <li id="ref-36">Lodderstedt, T., Richer, J., &amp; Campbell, B. (2023). <em>OAuth 2.0 Rich Authorization Requests</em> (RFC 9396). Internet Engineering Task Force.</li>
+            <li id="ref-37">Lampson, B., Abadi, M., Burrows, M., &amp; Wobber, E. (1992). Authentication in distributed systems: Theory and practice. <em>ACM Transactions on Computer Systems, 10</em>(4), 265–310.</li>
+            <li id="ref-38"><em>Amazon.com Services LLC v. Perplexity AI, Inc.</em>, No. 25-cv-09514-MMC (N.D. Cal. Mar. 9, 2026) (order granting preliminary injunction).</li>
+            <li id="ref-39"><em>Amazon.com Services, LLC v. Perplexity AI, Inc.</em>, No. 26-1444 (9th Cir. Aug. 4, 2026).</li>
+            <li id="ref-40">Abdallah, R., Thoorens, F.-X., Boitier, W., Williamson, J., &amp; Souihi, S. (2026, November 25). <em>Delegation for agentic AI in OAuth-based architectures: Requirements and gap analysis</em> (Internet-Draft draft-cea-list-vaultys-oauth-agent-deleg-reqs-gaps-00). Work in progress, not an IETF standard.</li>
+            <li id="ref-41">South, T. (Ed.). (2025, October). <em>Identity Management for Agentic AI.</em> OpenID Foundation.</li>
+            <li id="ref-42">South, T., Marro, S., Hardjono, T., Mahari, R., Whitney, C. D., Chan, A., &amp; Pentland, A. (2025). Position: AI agents need authenticated delegation. <em>Proceedings of the 42nd International Conference on Machine Learning, PMLR 267</em>, 82211–82231.</li>
+            <li id="ref-43">Booth, H., Fisher, B., Galluzzo, R., &amp; Roberts, J. (2026, February). <em>Accelerating the Adoption of Software and AI Agent Identity and Authorization</em> (draft concept paper). NIST National Cybersecurity Center of Excellence.</li>
+            <li id="ref-44">FIDO Alliance. (2026, April 28). <em>FIDO Alliance to develop standards for trusted AI agent interactions</em>; Parikh, S. (2026, April 28). <em>We're donating Agent Payments Protocol to the FIDO Alliance.</em> Google.</li>
+            <li id="ref-45">Luna, D. (2026, November 20). <em>Semantic governance requirements for AI agent delegation and handoff</em> (Internet-Draft draft-luna-eagf-agent-delegation-semantics-03). Work in progress, not an IETF standard.</li>
+            <li id="ref-46">Parikh, S., &amp; Surapaneni, R. (2025, September 16). <em>Powering AI commerce with the new Agent Payments Protocol (AP2).</em> Google Cloud Blog.</li>
+            <li id="ref-47">Reserve Bank of India. (2026, April 21). <em>Digital Payments: E-mandate Framework, 2026</em> (RBI/DPSS/2026-27/396). <a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13374" rel="noopener">rbi.org.in</a></li>
+            <li id="ref-48">National Payments Corporation of India. (2024, August 13). <em>UPI Circle: Delegate payments</em>; (2026, September 18). <em>UPI Consolidated Circular</em>, version 1.0, s. 17.</li>
+            <li id="ref-49">Razorpay. (2025, October 9). <em>Razorpay, NPCI, and OpenAI come together to launch Agentic Payments</em> [Press release].</li>
+            <li id="ref-50">Regulation (EU) 2016/679 (General Data Protection Regulation), arts. 5(1)(b) and 22.</li>
+            <li id="ref-51">Digital Personal Data Protection Act, 2023 (India); Digital Personal Data Protection Rules, 2025 (notified 14 November 2025).</li>
+            <li id="ref-52">Nissenbaum, H. (2004). Privacy as contextual integrity. <em>Washington Law Review, 79</em>(1), 119–158.</li>
+            <li id="ref-53">Hadfield-Menell, D., &amp; Hadfield, G. K. (2019). Incomplete contracting and AI alignment. <em>Proceedings of the 2019 AAAI/ACM Conference on AI, Ethics, and Society</em>, 417–422.</li>
+            <li id="ref-54">Hardy, N. (1988). The confused deputy (or why capabilities might have been invented). <em>ACM SIGOPS Operating Systems Review, 22</em>(4), 36–38.</li>
+            <li id="ref-55">Miller, M. S. (2006). <em>Robust Composition: Towards a Unified Approach to Access Control and Concurrency Control</em> [Doctoral dissertation, Johns Hopkins University].</li>
+            <li id="ref-56">Birgisson, A., Politz, J. G., Erlingsson, Ú., Taly, A., Vrable, M., &amp; Lentczner, M. (2014). Macaroons: Cookies with contextual caveats for decentralized authorization in the cloud. <em>Network and Distributed System Security Symposium.</em></li>
+            <li id="ref-57">OWASP GenAI Security Project. (2025, December 9). <em>OWASP Top 10 for Agentic Applications 2026.</em> <a href="https://genai.owasp.org/" rel="noopener">genai.owasp.org</a></li>
+            <li id="ref-58">Lodderstedt, T. (Ed.), Dronia, S., &amp; Scurtescu, M. (2013). <em>OAuth 2.0 Token Revocation</em> (RFC 7009). Internet Engineering Task Force.</li>
+            <li id="ref-59">Bansal, G., et al. (2025). <em>Magentic Marketplace: An open-source environment for studying agentic markets.</em> arXiv:2510.25779.</li>
+            <li id="ref-60">Allouah, A., Besbes, O., Figueroa, J. D., Kanoria, Y., et al. (2025). <em>What is your AI agent buying? Evaluation, biases, model dependence, and emerging implications for agentic e-commerce.</em> arXiv:2508.02630.</li>
+            <li id="ref-61">Zac, A., &amp; Gal, M. S. (2025). <em>The price of advice: Experimental evidence on the effects of AI recommenders.</em> SSRN. <a href="https://doi.org/10.2139/ssrn.5637090" rel="noopener">doi.org/10.2139/ssrn.5637090</a></li>
+            <li id="ref-62">OECD. (2026, November 12). <em>Competition and agentic AI.</em> OECD Roundtables on Competition Policy Papers, No. 339. OECD Publishing. <a href="https://www.oecd.org/en/publications/competition-and-agentic-ai_d1a3ee15-en.html" rel="noopener">oecd.org</a></li>
+            <li id="ref-63">Köbis, N., Rahwan, Z., Rilla, R., Supriyatno, B. I., Bersch, C., Ajaj, T., Bonnefon, J.-F., &amp; Rahwan, I. (2025). Delegation to artificial intelligence can increase dishonest behaviour. <em>Nature, 646</em>, 126–134. <a href="https://doi.org/10.1038/s41586-025-09505-x" rel="noopener">doi.org/10.1038/s41586-025-09505-x</a></li>
+            <li id="ref-64">Balkin, J. M. (2016). Information fiduciaries and the First Amendment. <em>UC Davis Law Review, 49</em>(4), 1183–1234.</li>
+            <li id="ref-65">Khan, L. M., &amp; Pozen, D. E. (2019). A skeptical view of information fiduciaries. <em>Harvard Law Review, 133</em>(2), 497–541.</li>
+            <li id="ref-66">Greshake, K., Abdelnabi, S., Mishra, S., Endres, C., Holz, T., &amp; Fritz, M. (2023). Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection. <em>Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security</em>, 79–90.</li>
+            <li id="ref-67">Meta. (2025, October 31). <em>Agents Rule of Two: A practical approach to AI agent security.</em> Meta AI Blog.</li>
+            <li id="ref-68">Microsoft Security Response Center. (2025, June 11). <em>CVE-2025-32711: M365 Copilot information disclosure vulnerability.</em> (Reported by Aim Labs as “EchoLeak”.)</li>
+            <li id="ref-69">Willison, S. (2025, June 16). <em>The lethal trifecta for AI agents: Private data, untrusted content, and external communication.</em> <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" rel="noopener">simonwillison.net</a></li>
+            <li id="ref-70"><em>Vibe coding service Replit deleted production database.</em> (2025, July 21). The Register; Sullivan, M. (2025, July 22). Replit CEO: What really happened when AI agent wiped Jason Lemkin's database. <em>Fast Company.</em></li>
+            <li id="ref-71">Díaz, S., Kern, C., &amp; Olive, K. (2025). <em>An Introduction to Google's Approach to AI Agent Security.</em> Google.</li>
+            <li id="ref-72">Debenedetti, E., Shumailov, I., Fan, T., Hayes, J., Carlini, N., Fabian, D., Kern, C., Shi, C., Terzis, A., &amp; Tramèr, F. (2025). <em>Defeating prompt injections by design.</em> arXiv:2503.18813.</li>
+            <li id="ref-73">Debenedetti, E., Zhang, J., Balunović, M., Beurer-Kellner, L., Fischer, M., &amp; Tramèr, F. (2024). AgentDojo: A dynamic environment to evaluate prompt injection attacks and defenses for LLM agents. <em>Advances in Neural Information Processing Systems, 37</em> (Datasets and Benchmarks Track).</li>
+            <li id="ref-74">Yao, S., Shinn, N., Razavi, P., &amp; Narasimhan, K. (2024). <em>τ-bench: A benchmark for tool-agent-user interaction in real-world domains.</em> arXiv:2406.12045.</li>
+            <li id="ref-75">Chow, C. K. (1970). On optimum recognition error and reject tradeoff. <em>IEEE Transactions on Information Theory, 16</em>(1), 41–46.</li>
+            <li id="ref-76">Guo, C., Pleiss, G., Sun, Y., &amp; Weinberger, K. Q. (2017). On calibration of modern neural networks. <em>Proceedings of the 34th International Conference on Machine Learning, PMLR 70</em>, 1321–1330.</li>
+            <li id="ref-77">Infocomm Media Development Authority. (2026, January 22). <em>Model AI Governance Framework for Agentic AI.</em> Singapore.</li>
+            <li id="ref-78"><em>Moffatt v. Air Canada</em>, 2024 BCCRT 149 (British Columbia Civil Resolution Tribunal, February 14, 2024).</li>
+            <li id="ref-79">Thompson, D. F. (1980). Moral responsibility of public officials: The problem of many hands. <em>American Political Science Review, 74</em>(4), 905–916.</li>
+            <li id="ref-80">Nissenbaum, H. (1996). Accountability in a computerized society. <em>Science and Engineering Ethics, 2</em>(1), 25–42.</li>
+            <li id="ref-81">Matthias, A. (2004). The responsibility gap: Ascribing responsibility for the actions of learning automata. <em>Ethics and Information Technology, 6</em>(3), 175–183.</li>
+            <li id="ref-82">Santoni de Sio, F., &amp; van den Hoven, J. (2018). Meaningful human control over autonomous systems: A philosophical account. <em>Frontiers in Robotics and AI, 5</em>, 15. <a href="https://doi.org/10.3389/frobt.2018.00015" rel="noopener">doi.org/10.3389/frobt.2018.00015</a></li>
+            <li id="ref-83">Mahi, E., &amp; Strand, M. (2026). Layered agency as a basis for allocating accountability for AI. <em>AI &amp; Society, 41</em>, 9683–9695. <a href="https://doi.org/10.1007/s00146-026-03224-1" rel="noopener">doi.org/10.1007/s00146-026-03224-1</a></li>
+            <li id="ref-84">Elish, M. C. (2019). Moral crumple zones: Cautionary tales in human-robot interaction. <em>Engaging Science, Technology, and Society, 5</em>, 40–60. <a href="https://doi.org/10.17351/ests2019.260" rel="noopener">doi.org/10.17351/ests2019.260</a></li>
+            <li id="ref-85">Bainbridge, L. (1983). Ironies of automation. <em>Automatica, 19</em>(6), 775–779.</li>
+            <li id="ref-86">Parasuraman, R., &amp; Manzey, D. H. (2010). Complacency and bias in human use of automation: An attentional integration. <em>Human Factors, 52</em>(3), 381–410.</li>
+            <li id="ref-87">Rucker, P., Miller, M., &amp; Armstrong, D. (2023, March 25). How Cigna saves millions by having its doctors reject claims without reading them. <em>ProPublica</em> and <em>The Capitol Forum.</em></li>
+            <li id="ref-88">Regulation (EU) 2024/1689 (Artificial Intelligence Act), arts. 6, 14 and 50; European Commission. (2026, July 27). <em>AI Omnibus enters into force.</em></li>
+            <li id="ref-89">Hennessy, R., &amp; Ashurst, C. (2026, September 23). <em>Behavioural Assurance of Agentic AI for Sensitive and High-Stakes Organisations.</em> Centre for Emerging Technology and Security, The Alan Turing Institute. <a href="https://doi.org/10.83162/turing.110" rel="noopener">doi.org/10.83162/turing.110</a></li>
+            <li id="ref-90"><em>Mobley v. Workday, Inc.</em>, No. 23-cv-00770-RFL (N.D. Cal. July 12, 2024) (order on motion to dismiss); (N.D. Cal. May 16, 2025) (order granting preliminary collective certification).</li>
+            <li id="ref-91">World Health Organization. (2024). <em>Ethics and Governance of Artificial Intelligence for Health: Guidance on Large Multi-Modal Models.</em> WHO.</li>
+            <li id="ref-92">Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., &amp; Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. <em>Proceedings of the National Academy of Sciences, 122</em>(26), e2422633122. <a href="https://doi.org/10.1073/pnas.2422633122" rel="noopener">doi.org/10.1073/pnas.2422633122</a></li>
+            <li id="ref-93">Office of the Australian Information Commissioner. (2026). <em>APP 1.7–1.9 transparency obligation</em> [Fact sheet].</li>
+            <li id="ref-94">Royal Commission into the Robodebt Scheme. (2023, July 7). <em>Report.</em> Commonwealth of Australia.</li>
+            <li id="ref-95">Ministry of Electronics and Information Technology. (2025, November 5). <em>India AI Governance Guidelines.</em> Government of India.</li>
+            <li id="ref-96">Hancock, J. T., Naaman, M., &amp; Levy, K. (2020). AI-mediated communication: Definition, research agenda, and ethical considerations. <em>Journal of Computer-Mediated Communication, 25</em>(1), 89–100.</li>
+            <li id="ref-97">Hohenstein, J., Kizilcec, R. F., DiFranzo, D., et al. (2023). Artificial intelligence in communication impacts language and social relationships. <em>Scientific Reports, 13</em>, 5487.</li>
+            <li id="ref-98">Gal, M. S., &amp; Elkin-Koren, N. (2017). Algorithmic consumers. <em>Harvard Journal of Law &amp; Technology, 30</em>(2), 309–353.</li>
+            <li id="ref-99">Johnson, E. J., &amp; Goldstein, D. (2003). Do defaults save lives? <em>Science, 302</em>(5649), 1338–1339.</li>
+            <li id="ref-100"><em>United States v. Google LLC</em>, No. 20-cv-3010 (APM) (D.D.C. Aug. 5, 2024) (memorandum opinion).</li>
+            <li id="ref-101">European Commission. (2026, June 9). <em>Commission imposes interim measures on Meta to preserve free access to WhatsApp for rival AI assistants</em> (IP/26/1276).</li>
+            <li id="ref-102">Autorité de la concurrence. (2026). <em>Opinion No. 26-A-05 on the competitive functioning of the artificial intelligence agents sector.</em></li>
+            <li id="ref-103">U.S. Department of Justice &amp; Federal Trade Commission. (2023). <em>Merger Guidelines.</em></li>
+            <li id="ref-104">Uniform Electronic Transactions Act (1999), § 14; Electronic Signatures in Global and National Commerce Act, 15 U.S.C. § 7001(h) (2000).</li>
+            <li id="ref-105">The Information Technology Act, 2000 (India), s. 11.</li>
+            <li id="ref-106">United Nations Commission on International Trade Law. (2024). <em>UNCITRAL Model Law on Automated Contracting</em> (adopted 11 July 2024; General Assembly resolution 79/119). <a href="https://uncitral.un.org/en/mlac" rel="noopener">uncitral.un.org</a></li>
+            <li id="ref-107"><em>Quoine Pte Ltd v B2C2 Ltd</em> [2020] SGCA(I) 02 (Singapore Court of Appeal).</li>
+            <li id="ref-108">National Institute of Standards and Technology. (2023). <em>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</em> (NIST AI 100-1). <a href="https://doi.org/10.6028/NIST.AI.100-1" rel="noopener">doi.org/10.6028/NIST.AI.100-1</a></li>
+            <li id="ref-109">Shavit, Y., Agarwal, S., Brundage, M., et al. (2023). <em>Practices for Governing Agentic AI Systems.</em> OpenAI.</li>
+            <li id="ref-110">Chan, A., Ezell, C., Kaufmann, M., et al. (2024). Visibility into AI agents. <em>Proceedings of the 2024 ACM Conference on Fairness, Accountability, and Transparency</em>, 958–973.</li>
+            <li id="ref-111">Haber, S., &amp; Stornetta, W. S. (1991). How to time-stamp a digital document. <em>Journal of Cryptology, 3</em>(2), 99–111.</li>
+            <li id="ref-112">Crosby, S. A., &amp; Wallach, D. S. (2009). Efficient data structures for tamper-evident logging. <em>Proceedings of the 18th USENIX Security Symposium</em>, 317–334.</li>
+            <li id="ref-113">Mitchell, M., Ghosh, A., Luccioni, A. S., &amp; Pistilli, G. (2025). <em>Fully autonomous AI agents should not be developed.</em> arXiv:2502.02649.</li>
+          </ol>
+
+          <h3>Credits</h3>
+          <div class="credits">
+            <div><h4>Research this paper builds on</h4>Noam Kolt; Tobin South and colleagues; Harold Booth, Bill Fisher, Ryan Galluzzo and Tom Clancy at NIST; Jerome Saltzer and Michael Schroeder; Norm Hardy; Mark Miller; Butler Lampson, Martín Abadi, Michael Burrows and Edward Wobber; Michael Jensen and William Meckling; Bengt Holmström; Raja Parasuraman, Thomas Sheridan and Christopher Wickens; Lisanne Bainbridge; Filippo Santoni de Sio and Jeroen van den Hoven; Andreas Matthias; Madeleine Clare Elish; Helen Nissenbaum; Philip Pettit; Michal Gal and Niva Elkin-Koren; Nils Köbis, Zoe Rahwan and colleagues; Hamsa Bastani and colleagues; Edoardo Debenedetti and colleagues; the OECD, the CMA, OWASP and METR; and the many others listed above.</div>
+            <div><h4>Borrowed words</h4>The “confused deputy” is Norm Hardy's. The “responsibility gap” is Andreas Matthias's. The “moral crumple zone” is Madeleine Clare Elish's. The “lethal trifecta” is Simon Willison's. “Zombie execution” comes from the Internet-Draft by Abdallah and colleagues. “The problem of many hands” is Dennis Thompson's.</div>
+            <div><h4>Type and tools</h4>Set in UnifrakturMaguntia, Noto Serif Display, Source Serif 4, Libre Franklin and IBM Plex Mono, under the SIL Open Font License. Equations typeset with KaTeX. Signatures and hashes computed with your browser's Web Crypto. No trackers, no ads.</div>
+            <div><h4>About the paper</h4>Written in November 2026. A conceptual study, not peer reviewed. Internet-Drafts and proposals are labelled where they are cited. Asha, Travel-01, Pay-02, GlobeAir and every other person, agent and company in the examples are invented. It contains no generated images.</div>
+          </div>
+
+          <h3>Cite this paper</h3>
+          <div class="citebox">
+            <pre id="citeApa">Raj, A. (2026, November). The delegated identity: Who holds power when AI acts on our behalf? The Build Journal Research Supplement, No. 5. https://abhnv.in/p5/</pre>
+            <pre id="citeBib">@article{raj2026delegated,
+  author  = {Raj, Abhinav},
+  title   = {The Delegated Identity: Who Holds Power When AI Acts on Our Behalf?},
+  journal = {The Build Journal Research Supplement},
+  number  = {5},
+  year    = {2026},
+  month   = nov,
+  url     = {https://abhnv.in/p5/}
+}</pre>
+            <div class="btnrow"><button class="btn" type="button" data-copy="#citeApa">Copy APA</button><button class="btn" type="button" data-copy="#citeBib">Copy BibTeX</button><button class="btn" type="button" data-share>Share</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="colophon-in">
+      <a class="colophon-next" href="/p1/" style="--c:#ff6146">
+        <span class="cn-k"><b>No. 1</b>Start again at the first paper &middot; April 2025</span>
+        <span class="cn-t"><span>Data for Sale</span></span>
+        <span class="cn-d">How your digital life fuels an unseen empire.</span>
+        <span class="cn-go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+      </a>
+      <nav class="colophon-eds" aria-label="All five papers">
+        <h2>The supplement, complete</h2>
+        <ol>
+          <li style="--c:#ff6146"><a href="/p1/"><small>No. 1</small><b>Data for Sale</b><span>April 2025</span></a></li>
+          <li style="--c:#7894ff"><a href="/p2/"><small>No. 2</small><b>The Glass Ballot Box</b><span>June 2025</span></a></li>
+          <li style="--c:#ff9a3d"><a href="/p3/"><small>No. 3</small><b>Risk, Uncertainty and Decision-Making</b><span>August 2025</span></a></li>
+          <li style="--c:#f05bb0"><a href="/p4/"><small>No. 4</small><b>The Outsourced Reality</b><span>October 2025</span></a></li>
+          <li style="--c:#a98cff"><a href="/p5/" aria-current="page"><small>No. 5</small><b>The Delegated Identity</b><span>November 2026</span></a></li>
+        </ol>
+      </nav>
+      <div class="colophon-base">
+        <div><p class="flag-sm">The Build Journal</p><p class="cb-note">Research Supplement No. 5, November 2026. Written, designed and built by Abhinav Raj, security researcher and product builder.</p></div>
+        <ul class="cb-links"><li><a href="/research/">All research</a></li><li><a href="/security">Security research</a></li><li><a href="/work">Products</a></li><li><a href="/contact">Write to the author</a></li><li><a href="#references">Sources</a></li></ul>
+        <p class="cb-foot"><span>&copy; 2026 Abhinav Raj</span><a href="#top" data-top>Back to the top</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/research/press/katex/katex.min.js" defer></script>
+  <script src="/research/press/press.js?v=3"></script>
+  <script src="/research/press/figkit.js?v=3"></script>
+  <script src="/p5/lab-core.js?v=3"></script>
+  <script src="/p5/figs-power.js?v=3"></script>
+  <script src="/p5/figs-identity.js?v=3"></script>
+  <script src="/p5/figs-failure.js?v=3"></script>
+  <script src="/p5/figs-society.js?v=3"></script>
+  <script src="/p5/figs-lab.js?v=3"></script>
+</body>
+</html>

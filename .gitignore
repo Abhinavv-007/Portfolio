@@ -1,9 +1,11 @@
+node_modules/
+dist/
 .DS_Store
 .dev.vars*
 .env*
-.codex/
 .wrangler/
 .playwright-mcp/
-
-# Mascot pack PNG masters: kept locally, the site ships the WebP files
-mascot/assets/*/source/
+scripts/films/.frames/
+qa-out/
+scripts/films/.dist/
+scripts/qa/.dist/

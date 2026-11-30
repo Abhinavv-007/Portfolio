@@ -1,0 +1,161 @@
+/* Cinema: the film laid over the paper. Grain, the lens
+   that trails the pointer, letters that give under it. All of it is added by
+   script and none of it takes a click: the page reads the same without it. */
+
+/* Film grain. A tile of noise jumps a few frames a second, like a gate. */
+.grain {
+  position: fixed;
+  inset: -12rem;
+  z-index: 185;
+  pointer-events: none;
+  opacity: 0.085;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+  animation: grain 1.2s steps(1) infinite;
+  will-change: transform;
+}
+@keyframes grain {
+  0% { transform: translate3d(0, 0, 0); }
+  12% { transform: translate3d(-5rem, 3rem, 0); }
+  25% { transform: translate3d(3rem, -6rem, 0); }
+  37% { transform: translate3d(-8rem, -2rem, 0); }
+  50% { transform: translate3d(6rem, 5rem, 0); }
+  62% { transform: translate3d(-2rem, 8rem, 0); }
+  75% { transform: translate3d(8rem, -4rem, 0); }
+  87% { transform: translate3d(-6rem, 6rem, 0); }
+}
+
+/* The lens. Moved by script from a zero-size anchor; the disc is drawn by
+   the pseudo-element so CSS can swell it without touching the position. */
+.cursor-lens {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 145;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+.cursor-lens::before {
+  content: "";
+  position: absolute;
+  left: -1.6rem;
+  top: -1.6rem;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  background: #fff;
+  transform: scale(0);
+  transition: transform 0.5s var(--ease-press);
+}
+.cursor-lens.is-on::before {
+  transform: scale(0.2);
+}
+.cursor-lens.is-on[data-mode="press"]::before {
+  transform: scale(1);
+}
+.cursor-lens.is-on.is-down::before {
+  transform: scale(0.14);
+}
+.cursor-lens.is-on[data-mode="press"].is-down::before {
+  transform: scale(0.78);
+}
+.cursor-lens.is-on[data-mode="off"]::before {
+  transform: scale(0);
+  transition-duration: 0.25s;
+}
+@media (hover: none), (pointer: coarse) {
+  .cursor-lens,
+  .grain {
+    display: none;
+  }
+}
+
+/* A press. A ring of ink goes out from the point that was pressed
+   (core/press.js moves the anchor there). With a mouse it grows out of the
+   lens; under a finger there is no lens, so a small blot lands first. */
+.stamp {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 146;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+.stamp::before,
+.stamp::after {
+  content: "";
+  position: absolute;
+  left: -2.75rem;
+  top: -2.75rem;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  opacity: 0;
+}
+.stamp::before {
+  border: 1.5px solid #fff;
+}
+.stamp::after {
+  background: #fff;
+}
+.stamp.is-on::before {
+  animation: stamp-ring 0.62s var(--ease-press) both;
+}
+.stamp.is-on::after {
+  animation: stamp-blot 0.42s var(--ease-set) both;
+}
+.is-fine .stamp::before {
+  --from: 0.58;
+}
+.is-fine .stamp::after {
+  display: none;
+}
+@keyframes stamp-ring {
+  from { transform: scale(var(--from, 0.12)); opacity: 0.9; }
+  to { transform: scale(1); opacity: 0; }
+}
+@keyframes stamp-blot {
+  from { transform: scale(0.08); opacity: 0.55; }
+  to { transform: scale(0.4); opacity: 0; }
+}
+/* Under a finger the control itself gives while it is held. */
+@media (hover: none) {
+  .is-pressed {
+    opacity: 0.62 !important;
+    transition: opacity 0.12s linear;
+  }
+}
+
+/* Letters that give under the pointer. */
+.nameplate__ch {
+  font-variation-settings: "SOFT" var(--soft, 0), "WONK" 0;
+  translate: 0 calc(var(--lift, 0) * -1px);
+}
+/* Story names keep their own variation settings; their letters only move. */
+.story__name .ch {
+  display: inline-block;
+  translate: 0 calc(var(--lift, 0) * -1px);
+}
+.colophon__name.is-pressing .ch {
+  font-weight: var(--w, 900);
+  font-variation-settings: "SOFT" var(--soft, 0), "WONK" 0;
+}
+
+/* Section letters ink in: outline first, then the colour floods it. */
+.flag__letter.is-inking {
+  display: inline-block;
+  color: color-mix(in srgb, var(--accent-text) calc(var(--ink-fill, 1) * 100%), transparent);
+  -webkit-text-stroke: calc((1 - var(--ink-fill, 1)) * 1.5px) var(--accent-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain,
+  .cursor-lens,
+  .stamp {
+    display: none;
+  }
+}
