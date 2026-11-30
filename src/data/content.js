@@ -775,7 +775,7 @@ export const products = [
       "Web and Android",
       "Model fallback only when confidence is low"
     ],
-    "liveUrl": "https://driped.in",
+    "liveUrl": "https://github.com/Abhinavv-007/DRIPED-Web",
     "repoUrl": "https://github.com/Abhinavv-007/DRIPED-Web",
     "caseLabel": "The subscription leak",
     "headline": "Your inbox already knows what you pay for",

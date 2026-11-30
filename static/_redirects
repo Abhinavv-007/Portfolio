@@ -1,5 +1,12 @@
 # Cloudflare Pages redirects. Clean URLs are handled by Pages itself
 # (/work.html is served at /work). These keep older addresses working.
+/glass-ballot/organize  /glass-ballot/index.html  200
+/glass-ballot/trustee/*  /glass-ballot/index.html  200
+/glass-ballot/e/*  /glass-ballot/index.html  200
+/p2/prototype           /p2/#prototype-retired 302
+/p2/prototype/*         /p2/#prototype-retired 302
+/research/paper3/prototype  /p2/#prototype-retired 302
+/research/paper3/prototype/*  /p2/#prototype-retired 302
 /about                  /                          301
 /about.html             /                          301
 /certifications         /credentials               301
@@ -20,9 +27,6 @@
 /research/paper         /p1/                       301
 /research/paper/*       /p1/                       301
 /research/paper3        /p2/                       301
-/p2/prototype           https://vote.driped.in/e/reader-ledger-2026 302
-/p2/prototype/*         https://vote.driped.in/e/reader-ledger-2026 302
-/research/paper3/prototype/*  https://vote.driped.in/e/reader-ledger-2026 302
 /research/paper3/*      /p2/                       301
 /research/risk          /p3/                       301
 /research/risk/*        /p3/                       301

@@ -2,10 +2,10 @@
 (function () {
   "use strict";
   const { el, svg, button, tabs, fmt, lerp, clamp, icon, sha256, randomHex, wait, loop } = FK;
-  const ORIGIN = "proof.driped.in/ballot/reader-ledger-2026";
-  const LOG_PATH = "/ballot/reader-ledger-2026";
+  const ORIGIN = "proof.abhnv.in/ballot/reader-ledger-abhnv";
+  const LOG_PATH = "/ballot/reader-ledger-abhnv";
   const BALLOT_KEY =
-    "proof.driped.in/ballot/reader-ledger-2026+5638e708+AUSx5CpTNpUmomDZU/VbSetTYI2QlRom88Z7Cv59ROT8";
+    "proof.abhnv.in/ballot/reader-ledger-abhnv+63f4b61f+AebRrYywnh5yeGj7+7fheV8tJwZEOSXfi+kEI6hPr0rt";
   window.GB = {};
 
   /* ---------- Ear: ballots on the reader ledger ---------- */
@@ -14,7 +14,7 @@
     async function countVerifiedCasts() {
       const P = window.DripedProof;
       if (!P) throw new Error("proof verifier unavailable");
-      const base = "https://proof.driped.in";
+      const base = "https://proof.abhnv.in";
       const checkpointResponse = await fetch(`${base}${LOG_PATH}/checkpoint`, {
         cache: "no-store",
         signal: AbortSignal.timeout(10000)
