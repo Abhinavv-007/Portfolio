@@ -1,0 +1,405 @@
+/* The reel. Static (no script, reduced motion) it is a row of stills, each a
+   link to its story. With script it pins: the house lights go down, the
+   window in the headline grows into a screen and the scroll cuts the films. */
+
+.showreel {
+  position: relative;
+  padding-block: var(--space-3) 0;
+}
+.showreel__title {
+  font-size: var(--fs-h2);
+  font-weight: 580;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  margin-top: 0.8rem;
+}
+.showreel__title .em {
+  font-weight: 320;
+}
+.showreel__gap,
+.showreel__cue,
+.showreel__hud,
+.showreel__wipe,
+.showreel__vignette,
+.showreel__crop,
+.showreel__video {
+  display: none;
+}
+
+/* Stills */
+.showreel__clips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--gap);
+  max-width: var(--max);
+  margin: clamp(1.25rem, 2.4vw, 2rem) auto 0;
+  padding-inline: var(--gutter);
+}
+.showreel__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--tone, var(--ink));
+  border: 1px solid var(--rule);
+}
+.showreel__img {
+  height: 100%;
+}
+.showreel__poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.showreel__credit {
+  display: grid;
+  gap: 0.25rem;
+  padding-top: 0.8rem;
+  text-decoration: none;
+}
+.showreel__name.pname {
+  font-size: clamp(1.9rem, 1.4rem + 1.4vw, 2.6rem);
+  margin-top: 0.2rem;
+}
+.showreel__line {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 380;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+.showreel__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-top: 0.3rem;
+}
+
+/* ---- Pinned ---- */
+
+.js:not(.reduce) .showreel.is-pinned {
+  height: 600vh;
+  padding: 0;
+}
+.showreel.is-pinned + .spread {
+  margin-top: 0;
+}
+.showreel.is-pinned .showreel__pin {
+  --dim: 0;
+  --fw: min(100cqw - 2 * var(--gutter), (100cqh - 10.5rem) * 16 / 9);
+  --fh: calc(var(--fw) * 9 / 16);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+  container-type: size;
+  isolation: isolate;
+}
+/* The house lights: a sheet of ink faded in over the paper. */
+.showreel.is-pinned .showreel__pin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--ink);
+  opacity: var(--dim);
+}
+.showreel.is-pinned .showreel__k {
+  position: absolute;
+  top: clamp(1.25rem, 6vh, 3.5rem);
+  left: 0;
+  right: 0;
+  z-index: 1;
+  text-align: center;
+}
+.showreel.is-pinned .showreel__title {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2em;
+  margin: 0;
+  max-width: none;
+  white-space: nowrap;
+  font-size: clamp(2.4rem, 0.6rem + 6.6vw, 9.5rem);
+  line-height: 1;
+}
+.showreel.is-pinned .showreel__half {
+  display: block;
+  will-change: transform;
+}
+.showreel.is-pinned .showreel__gap {
+  display: block;
+  flex: none;
+  height: 0.72em;
+  width: calc(0.72em * 16 / 9);
+  background: var(--ink);
+}
+.showreel.is-pinned .showreel__cue {
+  display: flex;
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: clamp(1.5rem, 7vh, 4rem);
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--ink-mute);
+}
+.showreel.is-pinned .showreel__cue i {
+  display: block;
+  width: 1px;
+  height: 2.6rem;
+  background: currentColor;
+  transform-origin: 50% 0;
+  animation: showreel-cue 1.8s var(--ease-ink) infinite;
+}
+@keyframes showreel-cue {
+  0% { transform: scaleY(0); }
+  50% { transform: scaleY(1); transform-origin: 50% 0; }
+  51% { transform-origin: 50% 100%; }
+  100% { transform: scaleY(0); transform-origin: 50% 100%; }
+}
+
+/* The screen */
+.showreel.is-pinned .showreel__frame {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  margin: auto;
+  width: var(--fw);
+  height: var(--fh);
+  background: #000;
+  box-shadow: 0 2.5rem 6rem -1rem rgb(0 0 0 / 0.55);
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+/* Clips stack on the screen. Each film is clipped to the screen by its own
+   box, so the credit under it can hang outside. */
+.showreel.is-pinned .showreel__clips {
+  --zoom: 1;
+  position: absolute;
+  inset: 0;
+  display: block;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.showreel.is-pinned .showreel__clip {
+  position: static;
+}
+.showreel.is-pinned .showreel__media {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  border: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+.showreel.is-pinned .showreel__img {
+  position: absolute;
+  inset: 0;
+  scale: var(--zoom);
+  will-change: transform;
+}
+.showreel.is-pinned .showreel__video,
+.showreel.is-pinned .showreel__poster,
+.showreel.is-pinned .showreel__poster img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.showreel.is-pinned .showreel__video {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.showreel.is-pinned .showreel__clip.is-rolling .showreel__video {
+  opacity: 1;
+}
+
+/* Lower third: the credit sits under the screen, one at a time. */
+.showreel.is-pinned .showreel__credit {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + clamp(0.6rem, 2.2vh, 1.25rem));
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  padding: 0;
+  color: var(--paper);
+  opacity: 0;
+  transform: translateY(0.6rem);
+  transition: opacity 0.4s var(--ease-set), transform 0.6s var(--ease-press);
+  pointer-events: none;
+}
+.showreel.is-pinned.is-screening .showreel__clip.is-on .showreel__credit,
+.showreel.is-pinned .showreel__credit:focus-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.showreel.is-pinned .showreel__take {
+  color: #b3aea3;
+}
+.showreel.is-pinned .showreel__name.pname {
+  font-size: clamp(1.5rem, 1rem + 1.4vw, 2.4rem);
+  line-height: 0.9;
+  margin: 0;
+  padding: 0;
+}
+.showreel.is-pinned .showreel__line {
+  flex: 1;
+  min-width: 12em;
+  color: #d9d4c8;
+}
+.showreel.is-pinned .showreel__go {
+  margin: 0;
+  color: var(--paper);
+}
+@media (hover: hover) {
+  .showreel__credit:hover .showreel__go .arrow {
+    transform: translateX(0.4em);
+  }
+}
+.showreel__go .arrow {
+  transition: transform 0.5s var(--ease-press);
+}
+
+/* The cut: a red line rides the edge of each wipe. */
+.showreel.is-pinned .showreel__wipe {
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+  width: 3px;
+  margin-left: -1px;
+  background: var(--red);
+  box-shadow: 0 0 18px 2px rgb(224 48 26 / 0.65);
+  opacity: 0;
+  pointer-events: none;
+}
+.showreel.is-pinned .showreel__vignette {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, transparent 58%, rgb(0 0 0 / 0.38) 100%);
+}
+.showreel.is-pinned .showreel__crop {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 0 solid rgb(242 239 232 / 0.7);
+  pointer-events: none;
+}
+.showreel__crop--tl { left: -0.7rem; top: -0.7rem; border-left-width: 1px !important; border-top-width: 1px !important; }
+.showreel__crop--tr { right: -0.7rem; top: -0.7rem; border-right-width: 1px !important; border-top-width: 1px !important; }
+.showreel__crop--bl { left: -0.7rem; bottom: -0.7rem; border-left-width: 1px !important; border-bottom-width: 1px !important; }
+.showreel__crop--br { right: -0.7rem; bottom: -0.7rem; border-right-width: 1px !important; border-bottom-width: 1px !important; }
+
+/* HUD: a row over the screen. Rec and the timecode, the takes, the count. */
+.showreel.is-pinned .showreel__hud {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 2rem);
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: var(--fw);
+  top: max(0.75rem, (100cqh - var(--fh)) / 2 - 2.4rem);
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.showreel__rec {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  white-space: nowrap;
+}
+.showreel__rec i {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 10px var(--red);
+  animation: showreel-rec 1.1s steps(1) infinite;
+}
+@keyframes showreel-rec {
+  50% { opacity: 0.15; }
+}
+.showreel__slate {
+  white-space: nowrap;
+}
+.showreel__ticks {
+  flex: 1;
+  display: flex;
+  gap: 0.35rem;
+  max-width: 26rem;
+  margin-inline: auto;
+}
+.showreel__ticks li {
+  flex: 1;
+  height: 2px;
+  background: rgb(242 239 232 / 0.22);
+}
+.showreel__ticks i {
+  display: block;
+  height: 100%;
+  background: var(--paper);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* Phones: the tall cut, a portrait screen, the headline stacked round it. */
+@media (max-width: 700px) {
+  .showreel.is-pinned .showreel__pin {
+    --fw: min(100cqw - 2 * var(--gutter), (100cqh - 13rem) * 4 / 5);
+    --fh: calc(var(--fw) * 5 / 4);
+  }
+  .showreel.is-pinned .showreel__title {
+    flex-direction: column;
+    gap: 0.14em;
+    font-size: clamp(2.3rem, 12vw, 4rem);
+  }
+  .showreel.is-pinned .showreel__gap {
+    height: 1.6em;
+    width: calc(1.6em * 4 / 5);
+  }
+  .showreel.is-pinned .showreel__line {
+    flex-basis: 100%;
+    font-size: 0.95rem;
+  }
+  .showreel.is-pinned .showreel__hud {
+    flex-wrap: wrap;
+  }
+  .showreel.is-pinned .showreel__ticks {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .showreel.is-pinned .showreel__hud {
+    top: max(0.75rem, (100cqh - var(--fh)) / 2 - 3.6rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showreel__rec i,
+  .showreel__cue i {
+    animation: none;
+  }
+}

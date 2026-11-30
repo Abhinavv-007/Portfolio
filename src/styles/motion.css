@@ -1,0 +1,192 @@
+/* States that exist only for motion. Without JavaScript, with reduced motion,
+   or if the script never arrives (.failsafe), everything simply shows.
+   Hidden means transparent, not invisible: a link inside a block that has
+   not been revealed yet must still take keyboard focus (which scrolls it
+   into view, which reveals it). */
+
+.js:not(.reduce):not(.failsafe) :is([data-reveal], [data-split], [data-read], [data-stagger] > *, [data-assemble] > *, [data-hero], [data-wipe], .kicker:not([data-hero])) {
+  opacity: 0;
+}
+
+/* SplitText line masks need room for descenders */
+.split-line {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+/* Editorial marks: highlighter plate, rule under, rule through.
+   --m runs 0 to 1 and is set by script; without script they are simply on. */
+
+[data-mark] {
+  --m: 0;
+  position: relative;
+  white-space: nowrap;
+  isolation: isolate;
+  transition: color 0.25s;
+}
+html:not(.js) [data-mark],
+.failsafe [data-mark] {
+  --m: 1;
+}
+[data-mark]::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+[data-mark="hl"]::before {
+  inset: 0.1em -0.14em 0.04em -0.12em;
+  background: var(--yellow);
+  clip-path: inset(0 calc((1 - var(--m)) * 100%) 0 0);
+  transform: skewX(-8deg) rotate(-0.8deg);
+}
+[data-mark="hl"][data-mark-ink="blue"]::before {
+  background: #c9d4ff;
+}
+[data-mark="hl"][data-mark-ink="red"]::before {
+  background: #ffcabf;
+}
+/* On ink the phrase flips to dark type as the plate passes under it. */
+.on-ink [data-mark="hl"].is-marked,
+.titles [data-mark="hl"].is-marked,
+.reel__say [data-mark="hl"].is-marked {
+  color: var(--ink);
+}
+.doc [data-mark="hl"].is-marked,
+.sheet [data-mark="hl"].is-marked {
+  color: inherit;
+}
+[data-mark="underline"]::before {
+  left: 0;
+  right: 0;
+  bottom: -0.02em;
+  height: max(2px, 0.075em);
+  background: var(--red);
+  transform: scaleX(var(--m));
+  transform-origin: left center;
+  z-index: 1;
+}
+[data-mark="underline"][data-mark-ink="blue"]::before,
+[data-mark="strike"][data-mark-ink="blue"]::before {
+  background: var(--blue);
+}
+[data-mark="strike"]::before {
+  left: -0.06em;
+  right: -0.06em;
+  top: 54%;
+  height: max(2px, 0.075em);
+  background: var(--red);
+  transform: scaleX(var(--m));
+  transform-origin: left center;
+  z-index: 1;
+}
+
+.pen {
+  font-family: var(--pen);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0;
+  color: var(--red-text);
+  text-transform: none;
+}
+.on-ink .pen {
+  color: #ff6a4d;
+}
+
+/* Opening titles */
+
+.titles {
+  display: none;
+}
+.is-intro .titles {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  overflow: hidden;
+  will-change: transform;
+}
+.is-intro body {
+  overflow: hidden;
+}
+.titles__stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.titles__card {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  white-space: nowrap;
+  line-height: 0.8;
+  font-size: 20vw;
+  position: relative;
+}
+.titles__card.is-on {
+  visibility: visible;
+}
+.titles__card span {
+  display: block;
+  padding: 0.08em 0.04em 0.14em;
+}
+.titles__card--sans span,
+.titles__card--sans-s span {
+  font-family: var(--sans);
+  font-weight: 900;
+  font-stretch: 62%;
+  text-transform: uppercase;
+  letter-spacing: -0.012em;
+}
+.titles__card--serif span {
+  font-family: var(--serif);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+}
+.titles__card--serif-i span {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+.titles__card--end {
+  color: var(--paper);
+}
+.titles__slug {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 1.4rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  color: rgb(242 239 232 / 0.6);
+  font-variant-numeric: tabular-nums;
+}
+.titles__skip {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 3.6rem;
+  padding: 0.9rem 0 0.9rem 1rem;
+  color: rgb(242 239 232 / 0.6);
+}
+
+/* Reading light: words wait in grey, then take ink */
+.read-w {
+  opacity: 0.16;
+}
+.reduce .read-w,
+.failsafe .read-w {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titles { display: none !important; }
+}
+
+/* The titles must sit above the folio bar while they run. */
+.is-intro main {
+  z-index: 190;
+}
