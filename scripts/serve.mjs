@@ -96,6 +96,7 @@ export function createServer({ port = 4321, live = false, quiet = false } = {}) 
     try {
       const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
       let pathname = decodeURIComponent(url.pathname);
+      let rewritten = false;
 
       if (live && pathname === '/__live') {
         res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', connection: 'keep-alive' });
@@ -129,11 +130,20 @@ export function createServer({ port = 4321, live = false, quiet = false } = {}) 
 
       for (const r of redirects) {
         const m = r.match.exec(pathname);
-        if (m) { res.writeHead(r.status, { location: r.to.replace(':splat', m[1] || '') }); return res.end(); }
+        if (!m) continue;
+        const target = r.to.replace(':splat', m[1] || '');
+        if (r.status === 200) {
+          pathname = new URL(target, url).pathname;
+          rewritten = true;
+          break;
+        }
+        res.writeHead(r.status, { location: target });
+        return res.end();
       }
 
       const base = path.join(dist, pathname);
       if (!base.startsWith(dist)) { res.writeHead(403); return res.end(); }
+      if (rewritten && isFile(base)) return send(req, res, base);
 
       if (pathname.endsWith('/')) {
         if (isFile(path.join(base, 'index.html'))) return send(req, res, path.join(base, 'index.html'));

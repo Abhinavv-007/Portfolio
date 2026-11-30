@@ -37,7 +37,7 @@ export const productArt = {
     figure: { title: 'Same request. Choose who answers.' }
   },
   driped: {
-    ink: 'driped', folio: 'C4', domain: 'driped.in',
+    ink: 'driped', folio: 'C4', domain: 'DRIPED-Web',
     quote: 'The privacy line is drawn at what content leaves the device, not at where the model runs.',
     film: { caption: 'Receipts are read where they already live. Merchant, amount and cycle come out; the bank never comes in.' },
     figure: { title: 'Feed the receipts through.' }
@@ -58,7 +58,7 @@ export const productArt = {
 
 export const paperArt = {
   'data-for-sale': { folio: 'D2', path: '/p1/', figure: 'auction', fact: 'Sixteen figures you can operate' },
-  'glass-ballot': { folio: 'D3', path: '/p2/', figure: 'ballot', fact: 'A live board of sealed commitments, verified in your browser', extra: { label: 'Vote in the booth', href: 'https://vote.driped.in/e/reader-ledger-2026' } },
+  'glass-ballot': { folio: 'D3', path: '/p2/', figure: 'ballot', fact: 'A live board of sealed commitments, verified in your browser', extra: { label: 'Vote in the booth', href: '/glass-ballot/e/reader-ledger-abhnv' } },
   'risk-uncertainty-decision-making': { folio: 'D4', path: '/p3/', figure: 'risk', fact: '41 equations, explained and proved' },
   'outsourced-reality': { folio: 'D5', path: '/p4/', figure: 'reality', fact: 'Provenance, watermarking and the liar’s dividend' },
   'delegated-identity': { folio: 'D6', path: '/p5/', figure: 'proxy', fact: 'Seven proofs and a lab that signs real receipts' }

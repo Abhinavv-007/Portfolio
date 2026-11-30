@@ -11,7 +11,7 @@ import { papers } from '../src/data/content.js';
 import { paperArt } from '../src/data/editorial.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const VERSION = 5;
+const VERSION = 6;
 // The spot colours as they print on the dark colophon.
 const ON_INK = { 1: '#ff6146', 2: '#7894ff', 3: '#ff9a3d', 4: '#f05bb0', 5: '#a98cff' };
 const check = process.argv.includes('--check');
@@ -76,7 +76,10 @@ for (const p of papers) {
   html = html.replace(/(<div class="desk">)\s*(?:<nav class="deskbar"[\s\S]*?<\/nav>\s*)?/, `$1\n    ${deskbar(p)}\n    `);
   html = html.replace(/\s*<h3>More from the supplement<\/h3>\s*<nav class="more-papers"[\s\S]*?<\/nav>/, '');
   html = html.replace(/<footer class="colophon">[\s\S]*?<\/footer>/, colophon(p));
-  html = html.replace(/(\/research\/press\/(?:press|press-ui|figkit)\.(?:css|js)|\/p\d\/[a-z-]+\.(?:css|js))\?v=\d+/g, `$1?v=${VERSION}`);
+  html = html.replace(
+    /(\/research\/press\/(?:press|press-ui|figkit)\.(?:css|js)|\/research\/press\/katex\/katex\.min\.js|\/p\d\/[a-z-]+\.(?:css|js))(?:\?v=\d+)?/g,
+    `$1?v=${VERSION}`
+  );
 
   if (html === before) continue;
   stale++;

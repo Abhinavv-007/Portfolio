@@ -85,7 +85,7 @@ function colophon() {
           <ul>
             <li><a href="https://clex.in" rel="noopener" target="_blank">clex.in${arrowOut}</a></li>
             <li><a href="https://ai.clex.in" rel="noopener" target="_blank">ai.clex.in${arrowOut}</a></li>
-            <li><a href="https://driped.in" rel="noopener" target="_blank">driped.in${arrowOut}</a></li>
+            <li><a href="https://github.com/Abhinavv-007/DRIPED-Web" rel="noopener" target="_blank">DRIPED-Web${arrowOut}</a></li>
             <li><a href="https://trgt.in" rel="noopener" target="_blank">trgt.in${arrowOut}</a></li>
             <li><a href="https://modih.in" rel="noopener" target="_blank">modih.in${arrowOut}</a></li>
           </ul>

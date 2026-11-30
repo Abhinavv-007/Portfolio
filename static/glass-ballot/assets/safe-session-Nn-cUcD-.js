@@ -1,0 +1,1 @@
+function i(n,u){let o=!1;const c=()=>{if(!o){o=!0;try{const e=()=>{try{u()}catch{return}};typeof queueMicrotask=="function"?queueMicrotask(e):Promise.resolve().then(e)}catch{return}}},r=(e,t)=>{try{return e(n())}catch{return c(),t}};return{getItem:e=>r(t=>t.getItem(e),null),setItem:(e,t)=>r(s=>s.setItem(e,t),void 0),removeItem:e=>r(t=>t.removeItem(e),void 0)}}export{i as c};

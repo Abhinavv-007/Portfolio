@@ -3,24 +3,24 @@
   "use strict";
 
   const P = window.DripedProof;
-  const BASE = "https://proof.driped.in";
-  const ORIGIN = "proof.driped.in/ballot/reader-ledger-2026";
-  const BALLOT_PATH = "/ballot/reader-ledger-2026";
-  const ROOT_ORIGIN = "proof.driped.in/root";
+  const BASE = "https://proof.abhnv.in";
+  const ORIGIN = "proof.abhnv.in/ballot/reader-ledger-abhnv";
+  const BALLOT_PATH = "/ballot/reader-ledger-abhnv";
+  const ROOT_ORIGIN = "proof.abhnv.in/root";
   const ROOT_PATH = "/root";
   const BALLOT_KEY =
-    "proof.driped.in/ballot/reader-ledger-2026+5638e708+AUSx5CpTNpUmomDZU/VbSetTYI2QlRom88Z7Cv59ROT8";
-  const ROOT_KEY = "proof.driped.in/root+e3f43915+AYMNhi4qs8lX4fsTrKF7sFR9m2SkJfiRlEm3F5tJHYCq";
+    "proof.abhnv.in/ballot/reader-ledger-abhnv+63f4b61f+AebRrYywnh5yeGj7+7fheV8tJwZEOSXfi+kEI6hPr0rt";
+  const ROOT_KEY =
+    "proof.abhnv.in/root+85b8e1f2+Ac4AFI6NEIQIlEsS5iSxYV5j5EJUVCg4R88POAU8fOSY";
   const WITNESS_KEYS = [
-    "witness-1.driped.in+eacd9a5f+BO2cqQUAk7PQLn7fCrdkujw6wD5yRG2nxRxWTqNUIbvk",
-    "witness-2.driped.in+a9103a64+BFSgYdsVtDrElEXzf+RmGbl7ClVBgh7aEt8TeT+P5Tp2",
-    "witness-3.driped.in+94b78947+BJLwxtjPpzU+huckJpYW5qy+5+WhWpbVB/FRBg7/zRk0"
+    "witness-1.abhnv.in+6950346b+BO2cqQUAk7PQLn7fCrdkujw6wD5yRG2nxRxWTqNUIbvk",
+    "witness-2.abhnv.in+43288bd5+BFSgYdsVtDrElEXzf+RmGbl7ClVBgh7aEt8TeT+P5Tp2",
+    "witness-3.abhnv.in+50bf7adc+BJLwxtjPpzU+huckJpYW5qy+5+WhWpbVB/FRBg7/zRk0"
   ];
   const MANIFEST = {
-    clientBundleHash: "755774cbecb17f16cbdc1eff2fd5bf7eb2782ee6e01840236d74d863d1c87fe2",
-    closes: 1827560455,
-    id: "reader-ledger-2026",
-    opens: 1796024455,
+    v: 1,
+    id: "reader-ledger-abhnv",
+    title: "The reader ledger",
     org: "Driped Proof",
     questions: [
       {
@@ -35,11 +35,12 @@
         title: "What should an election you can trust protect first?"
       }
     ],
-    title: "The reader ledger",
-    trusteeNames: ["Trustee 1", "Trustee 2"],
+    opens: 1796040211,
+    closes: 1827576211,
     trustees: { k: 2, n: 2 },
-    v: 1,
-    voters: 24
+    trusteeNames: ["Trustee 1", "Trustee 2"],
+    voters: 24,
+    clientBundleHash: "921f414fa2dff51cc31266b622cb82b39be9ef026e4e6d4ae416805e52e7b063"
   };
 
   function compareBytes(left, right) {
@@ -168,7 +169,7 @@
             <p><span>Cast entries</span><b data-count>—</b></p>
           </div>
           <p class="ledger-count-note">Counts every <code>ballot.cast</code> entry, including revotes. The tally uses the latest accepted cast per credential.</p>
-          <a class="ledger-booth" href="https://vote.driped.in/e/reader-ledger-2026" rel="noopener">Vote in the booth <span aria-hidden="true">↗</span></a>
+          <a class="ledger-booth" href="/glass-ballot/e/reader-ledger-abhnv" rel="noopener">Vote in the booth <span aria-hidden="true">↗</span></a>
           <p class="ledger-credential">Voting needs a one-time credential from the organiser.</p>
         </section>
         <section class="tape" aria-label="Sealed ballot commitments">
@@ -213,7 +214,7 @@
     let lastBallot = null;
     let lastRoot = null;
     let lastInclusion = null;
-    const autoStopAt = Date.now() + 15 * 60 * 1000;
+    const autoStopAt = performance.timeOrigin + 15 * 60 * 1000;
 
     function checkpointKey(checkpoint) {
       return `${checkpoint.size}:${P.encodeHex(checkpoint.root)}`;
@@ -443,7 +444,9 @@
         showManifest();
         paintCasts();
         note.textContent =
-          "Verified from Proof Core. This board shows sealed commitments, not ballot contents.";
+          lastInclusion?.state === "ok"
+            ? "Verified from Proof Core. This board shows sealed commitments, not ballot contents."
+            : "Ballot log verified; root inclusion is pending. This board shows sealed commitments, not ballot contents.";
         refreshLabel.textContent = "Checks every 60 seconds while visible";
       } catch (error) {
         const message = error instanceof Error ? error.message : "";

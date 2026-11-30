@@ -122,7 +122,7 @@
     const A = {
       black: [["The machines were tested before the election. You will have to take our word for it.", 0], ["Our records show no additions. The records are internal.", 0], ["The software is certified, but its code is a trade secret.", 0]],
       paper: [["We hand-checked a random sample of paper ballots in a risk-limiting audit. They match the machine count.", 1], ["Ballot totals match the signed poll books at every station. Gaps would show.", 0.5], ["The paper sample independently confirms the software's totals.", 1]],
-      glass: [["Voters' challenges and receipt checks found no flips, and the paper audit agrees.", 1], ["A signed checkpoint commits to the election's Merkle root. Readers can check that the root is included in the witnessed log.", 1], ["Threshold trustees publish a result with proofs that anyone can verify against the sealed commitments.", 1]]
+      glass: [["Voters' challenges and receipt checks found no flips, and the paper audit agrees.", 1], ["The election.closed entry sets the cutoff. The first witnessed checkpoint that includes it lets anyone verify that later ballots were not accepted.", 1], ["Threshold trustees publish a result with proofs that anyone can verify against the sealed commitments.", 1]]
     };
     let sys = "black", answered = new Set();
     body.innerHTML = `<div class="dispute"><div data-t></div><div class="claims"></div><p class="verdict-line" aria-live="polite"></p></div>`;
