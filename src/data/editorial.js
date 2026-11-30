@@ -58,7 +58,7 @@ export const productArt = {
 
 export const paperArt = {
   'data-for-sale': { folio: 'D2', path: '/p1/', figure: 'auction', fact: 'Sixteen figures you can operate' },
-  'glass-ballot-box': { folio: 'D3', path: '/p2/', figure: 'ballot', fact: 'A live ledger and a working prototype', extra: { label: 'Open the prototype', href: '/p2/prototype/' } },
+  'glass-ballot': { folio: 'D3', path: '/p2/', figure: 'ballot', fact: 'A live board of sealed commitments, verified in your browser', extra: { label: 'Vote in the booth', href: 'https://vote.driped.in/e/reader-ledger-2026' } },
   'risk-uncertainty-decision-making': { folio: 'D4', path: '/p3/', figure: 'risk', fact: '41 equations, explained and proved' },
   'outsourced-reality': { folio: 'D5', path: '/p4/', figure: 'reality', fact: 'Provenance, watermarking and the liar’s dividend' },
   'delegated-identity': { folio: 'D6', path: '/p5/', figure: 'proxy', fact: 'Seven proofs and a lab that signs real receipts' }

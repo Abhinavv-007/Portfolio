@@ -32,6 +32,7 @@
   window.addEventListener('pageswap', function (e) {
     note();
     if (!e.viewTransition) return;
+    e.viewTransition.finished.catch(function () {});
     if (!sheet || reduce) { e.viewTransition.skipTransition(); return; }
     // The pointer's lens and label are not part of the sheet being carried off.
     d.classList.add('is-swapping');

@@ -20,7 +20,9 @@
 /research/paper         /p1/                       301
 /research/paper/*       /p1/                       301
 /research/paper3        /p2/                       301
-/research/paper3/prototype/*  /p2/prototype/:splat  301
+/p2/prototype           https://vote.driped.in/e/reader-ledger-2026 302
+/p2/prototype/*         https://vote.driped.in/e/reader-ledger-2026 302
+/research/paper3/prototype/*  https://vote.driped.in/e/reader-ledger-2026 302
 /research/paper3/*      /p2/                       301
 /research/risk          /p3/                       301
 /research/risk/*        /p3/                       301

@@ -1252,15 +1252,15 @@ export const papers = [
   },
   {
     "title": "The Glass Ballot Box",
-    "slug": "glass-ballot-box",
+    "slug": "glass-ballot",
     "number": 2,
     "date": "June 2025",
     "label": "Elections, cryptography and public trust",
     "deck": "Verifiable voting without giving up the secret ballot",
     "spot": "#1f45d6",
     "url": "https://abhnv.in/p2/",
-    "type": "Interactive research paper with a live ledger and prototype",
-    "description": "How an election can prove it counted correctly without revealing a vote: receipts that cannot be sold, risk-limiting audits, where blockchain helps and where it does not. Includes a live public ledger you can vote on and a working prototype.",
+    "type": "Interactive research paper with a verified live log",
+    "description": "How an election can prove it counted correctly without revealing a vote: encrypted ballots, threshold trustees, and a public append-only Merkle log with signed checkpoints and independent witnesses. Includes a read-only live board of sealed commitments and a separate credentialed voting booth.",
     "tags": [
       "Civic tech",
       "Cryptography",
