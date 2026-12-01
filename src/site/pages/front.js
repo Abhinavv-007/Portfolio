@@ -46,7 +46,7 @@ function nameplate() {
   <div class="front__rule rule" data-hero-rule></div>`;
 }
 
-// Nine months of research, as a ladder: no rank, Top 50, Top 20.
+// Nine months of research, as a ladder: no rank, Top 50, Top 15.
 const MONTHS = [
   { m: 'Mar', kind: 'first' },
   { m: 'Apr' }, { m: 'May' },
@@ -55,7 +55,7 @@ const MONTHS = [
   { m: 'Aug' },
   { m: 'Sep', rank: 50 },
   { m: 'Oct', rank: 50 },
-  { m: 'Nov', rank: 20 }
+  { m: 'Nov', rank: 15 }
 ];
 
 function lead() {
@@ -64,8 +64,8 @@ function lead() {
     <div class="lead__main">
     <header class="lead__head">
       <p class="kicker" data-hero="kicker">Security desk <span aria-hidden="true">/</span> Bugcrowd leaderboard</p>
-      <h2 class="lead__title" id="lead-title" data-hero="title">Global <span data-mark="hl" data-mark-delay="1.7">Top&nbsp;20</span>, <em class="em">nine months in</em></h2>
-      <p class="deck lead__deck" data-hero="deck">First program in March 2026. In Bugcrowd’s global Top 50 in June, July, September and October. In the global Top 20 in November.</p>
+      <h2 class="lead__title" id="lead-title" data-hero="title">Global <span data-mark="hl" data-mark-delay="1.7">Top&nbsp;15</span>, <em class="em">nine months in</em></h2>
+      <p class="deck lead__deck" data-hero="deck">First program in March 2026. In Bugcrowd’s global Top 50 in June, July, September and October. In the global Top 15 in November.</p>
       <p class="lead__by label" data-hero="by"><span>By <b>Abhinav Raj</b></span><span>Security researcher &amp; product builder</span><span>India</span></p>
     </header>
 
@@ -78,7 +78,7 @@ function lead() {
 
       <div class="months" data-months>
         <p class="label months__label"><span>Nine months on Bugcrowd, 2026</span><span>Global rank</span></p>
-        <ol class="months__row" aria-label="March: first program. June, July, September and October: global Top 50. November: global Top 20.">
+        <ol class="months__row" aria-label="March: first program. June, July, September and October: global Top 50. November: global Top 15.">
           ${MONTHS.map((x) => html`<li class="months__m${x.rank ? ` months__m--r${x.rank}` : ''}${x.kind ? ` months__m--${x.kind}` : ''}" aria-hidden="true">
             <span class="months__bar">${x.rank ? html`<i></i><b><small>Top</small>${x.rank}</b>` : x.kind === 'first' ? html`<em>first<br>program</em>` : ''}</span>
             <span class="months__name">${x.m}</span>
@@ -194,7 +194,7 @@ function exhibit() {
   </section>`;
 }
 
-const CLIMB_NOTE = { first: 'First program', 50: 'Global Top 50', 20: 'Global Top 20' };
+const CLIMB_NOTE = { first: 'First program', 50: 'Global Top 50', 15: 'Global Top 15' };
 
 function climb() {
   return html`
@@ -203,16 +203,16 @@ function climb() {
       <div class="climb__flood" data-climb-flood aria-hidden="true"></div>
       <div class="climb__in wrap">
         <p class="kicker climb__k">The climb <span aria-hidden="true">/</span> Bugcrowd, 2026</p>
-        <h2 class="vh" id="climb-title">From a first program in March to the global Top 20 in November</h2>
+        <h2 class="vh" id="climb-title">From a first program in March to the global Top 15 in November</h2>
         <div class="climb__stage" aria-hidden="true">
           <p class="climb__month"><span data-climb-month>Nov</span></p>
-          <p class="climb__rank"><span class="climb__top" data-climb-top>Top</span><b><span data-climb-n>20</span></b></p>
-          <p class="climb__note"><span data-climb-note>Global Top 20</span></p>
+          <p class="climb__rank"><span class="climb__top" data-climb-top>Top</span><b><span data-climb-n>15</span></b></p>
+          <p class="climb__note"><span data-climb-note>Global Top 15</span></p>
         </div>
         <ol class="climb__rail" aria-hidden="true">
           ${MONTHS.map((x) => html`<li class="is-on" data-climb-cell data-month="${x.m}" data-rank="${x.rank || ''}" data-note="${CLIMB_NOTE[x.rank] || CLIMB_NOTE[x.kind] || 'Researching'}"><b>${x.rank || ''}</b><span>${x.m}</span></li>`)}
         </ol>
-        <p class="climb__text">First program in March 2026. In Bugcrowd’s global Top 50 in June, July, September and October. In the global Top 20 in November.</p>
+        <p class="climb__text">First program in March 2026. In Bugcrowd’s global Top 50 in June, July, September and October. In the global Top 15 in November.</p>
       </div>
     </div>
   </section>`;
@@ -221,7 +221,7 @@ function climb() {
 function tally() {
   const rows = [
     { n: '5', l: 'Products live', s: 'each at its own domain', href: '/work', letter: 'C', label: 'Products' },
-    { pre: 'Top', n: '20', l: 'Bugcrowd, worldwide', s: 'November 2026, after four months in the Top 50', href: '/security', letter: 'B', label: 'Security' },
+    { pre: 'Top', n: '15', l: 'Bugcrowd, worldwide', s: 'November 2026, after four months in the Top 50', href: '/security', letter: 'B', label: 'Security' },
     { n: '27', l: 'Verified credentials', s: 'every one links to its issuer', href: '/credentials', letter: 'E', label: 'Credentials' },
     { n: '5', l: 'Research papers', s: 'with figures you can operate', href: '/research/', letter: 'D', label: 'Research' }
   ];
@@ -382,7 +382,7 @@ function closing() {
   </section>`;
 }
 
-const WIRE = ['Global Top 20, November 2026', 'Global Top 50, October 2026', 'Global Top 50, September 2026', 'Global Top 50, July 2026', 'Global Top 50, June 2026', 'Five products live', '27 verified credentials', 'Five research papers', 'Researching since March 2026'];
+const WIRE = ['Global Top 15, November 2026', 'Global Top 50, October 2026', 'Global Top 50, September 2026', 'Global Top 50, July 2026', 'Global Top 50, June 2026', 'Five products live', '27 verified credentials', 'Five research papers', 'Researching since March 2026'];
 
 function wire() {
   const run = WIRE.map((w) => html`<span>${w}</span><i></i>`);

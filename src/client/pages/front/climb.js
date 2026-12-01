@@ -1,5 +1,5 @@
 // The climb. The section pins and the scroll steps through nine months:
-// the month rolls, the rank rolls, the rail fills, and at the Top 20 the
+// the month rolls, the rank rolls, the rail fills, and at the Top 15 the
 // whole picture floods red.
 import { gsap, ScrollTrigger } from '../../core/motion.js';
 import { env } from '../../core/env.js';
@@ -53,7 +53,7 @@ export function initClimb(root) {
     if (i === last && !instant) impact();
   };
 
-  // Top 20 lands hard: the number punches in, the frame takes the hit and a
+  // Top 15 lands hard: the number punches in, the frame takes the hit and a
   // ring of halftone dots goes out from the figure.
   const frame = root.querySelector('.climb__in');
   function impact() {

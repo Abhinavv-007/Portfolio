@@ -16,7 +16,7 @@ export const profile = {
     "handle": "abhnv8",
     "ranks": [
       {
-        "label": "Global Top 20",
+        "label": "Global Top 15",
         "period": "November 2026"
       },
       {
@@ -71,8 +71,8 @@ export const timeline = [
   },
   {
     "when": "June to November 2026",
-    "title": "Bugcrowd global Top 50, then Top 20",
-    "body": "Ranked among Bugcrowd’s global Top 50 researchers in June, July, September and October 2026, and in the global Top 20 in November."
+    "title": "Bugcrowd global Top 50, then Top 15",
+    "body": "Ranked among Bugcrowd’s global Top 50 researchers in June, July, September and October 2026, and in the global Top 15 in November."
   },
   {
     "when": "March 2026",
