@@ -39,7 +39,7 @@ p{font:italic 380 27px/1.2 F;margin:20px 0 0;max-width:700px}
 </style>
 <div class="top"><span>Security researcher &amp; product builder</span><span>abhnv.in</span></div>
 <h1>Abhinav Raj</h1><div class="rule"></div>
-<h2>Global Top&nbsp;20, <em>nine months in</em></h2>
+<h2>Global Top&nbsp;15, <em>nine months in</em></h2>
 <p>Bugcrowd, November 2026. Builder of Clex, Clex AI, Driped, trgt and Modih Mail.</p>
 <div class="ph"></div>`;
 

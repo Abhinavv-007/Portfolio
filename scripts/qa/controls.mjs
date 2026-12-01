@@ -48,7 +48,7 @@ const open = async (ctx, url, wait = 2200) => { const p = await ctx.newPage(); p
   await p.evaluate((y) => window.scrollTo(0, y), climb.top + climb.h - 950);
   await p.waitForTimeout(1600);
   const last = await p.evaluate(() => [document.querySelector('[data-climb-month]').textContent, document.querySelector('[data-climb-n]').textContent].join(' '));
-  check('the climb: scroll steps from March to the Top 20', first === 'Mar' && last === 'Nov 20', `${first} → ${last}`);
+  check('the climb: scroll steps from March to the Top 15', first === 'Mar' && last === 'Nov 15', `${first} → ${last}`);
   const ex = await p.evaluate(() => { const c = document.querySelector('[data-exhibit]'); return { top: c.offsetTop, h: c.offsetHeight }; });
   await p.evaluate((y) => window.scrollTo(0, y), ex.top + ex.h - 905);
   await p.waitForTimeout(1600);

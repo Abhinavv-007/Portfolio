@@ -7,7 +7,7 @@ export const site = {
   url: 'https://abhnv.in',
   name: 'Abhinav Raj',
   title: 'Abhinav Raj · Security researcher and product builder',
-  description: 'Security researcher and product builder. Researching on Bugcrowd since March 2026: global Top 50 in June, July, September and October, global Top 20 in November 2026. Builder of Clex, Clex AI, Driped, trgt and Modih Mail.',
+  description: 'Security researcher and product builder. Researching on Bugcrowd since March 2026: global Top 50 in June, July, September and October, global Top 15 in November 2026. Builder of Clex, Clex AI, Driped, trgt and Modih Mail.',
   motto: ['Read before you test.', 'Prove the minimum.', 'Leave it as you found it.']
 };
 

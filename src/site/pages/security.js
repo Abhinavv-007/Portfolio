@@ -26,10 +26,10 @@ function hero() {
       </div>
       <aside class="board" aria-labelledby="board-title" data-hero="board" data-tilt="4">
         <p class="board__top label"><span>Bugcrowd</span><span>@${profile.bugcrowd.handle}</span></p>
-        <h2 class="board__title" id="board-title">Global <span data-mark="hl" data-mark-delay="1.5">Top&nbsp;20</span>, <em class="em">this November</em></h2>
+        <h2 class="board__title" id="board-title">Global <span data-mark="hl" data-mark-delay="1.5">Top&nbsp;15</span>, <em class="em">this November</em></h2>
         <ol class="board__ranks">
           ${profile.bugcrowd.ranks.map((r) => html`
-          <li${r.label.includes('20') ? raw(' class="board__lead"') : ''}>
+          <li${r.label.includes('15') ? raw(' class="board__lead"') : ''}>
             <span class="board__rank">${r.label.replace('Global ', '')}</span>
             <span class="board__when">Global <b>${r.period}</b></span>
           </li>`)}
@@ -207,7 +207,7 @@ export function securityPage(assets) {
   ${disclosure()}`;
   return layout({
     assets, id: 'security', path: '/security', title: 'Security research',
-    description: 'How Abhinav Raj, a Bugcrowd global Top 20 researcher, tests web applications and APIs: nine research areas, eight rules, the shape of a report, and how to disclose a problem in one of his products.',
+    description: 'How Abhinav Raj, a Bugcrowd global Top 15 researcher, tests web applications and APIs: nine research areas, eight rules, the shape of a report, and how to disclose a problem in one of his products.',
     body
   });
 }
