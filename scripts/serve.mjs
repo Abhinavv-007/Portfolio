@@ -133,7 +133,12 @@ export function createServer({ port = 4321, live = false, quiet = false } = {}) 
         if (!m) continue;
         const target = r.to.replace(':splat', m[1] || '');
         if (r.status === 200) {
-          pathname = new URL(target, url).pathname;
+          const rewrittenUrl = new URL(target, url);
+          if (rewrittenUrl.pathname.endsWith('/index.html')) {
+            res.writeHead(308, { location: rewrittenUrl.pathname.replace(/index\.html$/, '') + rewrittenUrl.search });
+            return res.end();
+          }
+          pathname = rewrittenUrl.pathname;
           rewritten = true;
           break;
         }
