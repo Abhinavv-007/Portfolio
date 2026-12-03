@@ -4,12 +4,12 @@
 
   const P = window.DripedProof;
   const BASE = "https://proof.abhnv.in";
-  const ORIGIN = "proof.abhnv.in/ballot/reader-ledger-abhnv";
-  const BALLOT_PATH = "/ballot/reader-ledger-abhnv";
+  const ORIGIN = "proof.abhnv.in/ballot/reader-ledger-2026-12";
+  const BALLOT_PATH = "/ballot/reader-ledger-2026-12";
   const ROOT_ORIGIN = "proof.abhnv.in/root";
   const ROOT_PATH = "/root";
   const BALLOT_KEY =
-    "proof.abhnv.in/ballot/reader-ledger-abhnv+63f4b61f+AebRrYywnh5yeGj7+7fheV8tJwZEOSXfi+kEI6hPr0rt";
+    "proof.abhnv.in/ballot/reader-ledger-2026-12+8e5aaf2e+AWARSV62WvdkAtU8N8x0ieqg41fQTvY4Re7Oy4AthIJ6";
   const ROOT_KEY =
     "proof.abhnv.in/root+85b8e1f2+Ac4AFI6NEIQIlEsS5iSxYV5j5EJUVCg4R88POAU8fOSY";
   const WITNESS_KEYS = [
@@ -19,7 +19,7 @@
   ];
   const MANIFEST = {
     v: 1,
-    id: "reader-ledger-abhnv",
+    id: "reader-ledger-2026-12",
     title: "The reader ledger",
     org: "Driped Proof",
     questions: [
@@ -35,12 +35,12 @@
         title: "What should an election you can trust protect first?"
       }
     ],
-    opens: 1796040211,
-    closes: 1827576211,
+    opens: 1796332710,
+    closes: 1827868710,
     trustees: { k: 2, n: 2 },
     trusteeNames: ["Trustee 1", "Trustee 2"],
     voters: 24,
-    clientBundleHash: "921f414fa2dff51cc31266b622cb82b39be9ef026e4e6d4ae416805e52e7b063"
+    clientBundleHash: "114ca0fb840e29044f382575b6900e1931d871460d1c5acdd975b3e187d99968"
   };
 
   function compareBytes(left, right) {
@@ -169,7 +169,7 @@
             <p><span>Cast entries</span><b data-count>—</b></p>
           </div>
           <p class="ledger-count-note">Counts every <code>ballot.cast</code> entry, including revotes. The tally uses the latest accepted cast per credential.</p>
-          <a class="ledger-booth" href="/glass-ballot/e/reader-ledger-abhnv" rel="noopener">Vote in the booth <span aria-hidden="true">↗</span></a>
+          <a class="ledger-booth" href="/glass-ballot/e/reader-ledger-2026-12" rel="noopener">Vote in the booth <span aria-hidden="true">↗</span></a>
           <p class="ledger-credential">Voting needs a one-time credential from the organiser.</p>
         </section>
         <section class="tape" aria-label="Sealed ballot commitments">
