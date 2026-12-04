@@ -11,7 +11,7 @@ import { papers } from '../src/data/content.js';
 import { paperArt } from '../src/data/editorial.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const VERSION = 6;
+const VERSION = 7;
 // The spot colours as they print on the dark colophon.
 const ON_INK = { 1: '#ff6146', 2: '#7894ff', 3: '#ff9a3d', 4: '#f05bb0', 5: '#a98cff' };
 const check = process.argv.includes('--check');

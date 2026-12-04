@@ -2,10 +2,10 @@
 (function () {
   "use strict";
   const { el, svg, button, tabs, fmt, lerp, clamp, icon, sha256, randomHex, wait, loop } = FK;
-  const ORIGIN = "proof.abhnv.in/ballot/reader-ledger-abhnv";
-  const LOG_PATH = "/ballot/reader-ledger-abhnv";
+  const ORIGIN = "proof.abhnv.in/ballot/reader-ledger-2026-12";
+  const LOG_PATH = "/ballot/reader-ledger-2026-12";
   const BALLOT_KEY =
-    "proof.abhnv.in/ballot/reader-ledger-abhnv+63f4b61f+AebRrYywnh5yeGj7+7fheV8tJwZEOSXfi+kEI6hPr0rt";
+    "proof.abhnv.in/ballot/reader-ledger-2026-12+8e5aaf2e+AWARSV62WvdkAtU8N8x0ieqg41fQTvY4Re7Oy4AthIJ6";
   window.GB = {};
 
   /* ---------- Ear: ballots on the reader ledger ---------- */
