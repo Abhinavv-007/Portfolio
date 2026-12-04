@@ -193,6 +193,6 @@ export function storyPage(assets, p, index) {
 
   return layout({
     assets, id: 'story', section: 'work', sub: index + 1, path: `/work/${p.slug}/`, title: `${p.title}: ${p.headline}`,
-    description: p.subtitle + ' ' + p.description, body, jsonLd
+    description: p.subtitle, body, jsonLd
   });
 }
