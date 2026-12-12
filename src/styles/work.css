@@ -20,7 +20,7 @@
   inset: 0;
   background: var(--card-bg);
   transform: scaleY(0);
-  transform-origin: center bottom;
+  transform-origin: center var(--ink-edge, bottom);
   transition: transform 0.6s var(--ease-press);
   z-index: -1;
 }

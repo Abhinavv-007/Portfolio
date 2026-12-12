@@ -107,6 +107,15 @@ html:not(.js) [data-mark],
   overflow: hidden;
   will-change: transform;
 }
+.is-intro.tier-high .titles {
+  box-shadow: 0 0.4svh var(--paper), 0 5svh var(--red);
+}
+.failsafe .nameplate__fit {
+  clip-path: none !important;
+}
+.failsafe .nameplate__ink {
+  display: none;
+}
 .is-intro body {
   overflow: hidden;
 }
@@ -189,4 +198,13 @@ html:not(.js) [data-mark],
 /* The titles must sit above the folio bar while they run. */
 .is-intro main {
   z-index: 190;
+}
+
+/* The red letter on the cover stands in for the printed one until it
+   arrives. The rest of the flag is already in place under the paper. */
+.js:not(.reduce):not(.failsafe) .flag.is-carried {
+  opacity: 1;
+}
+.js:not(.reduce):not(.failsafe).is-arriving .is-carried .flag__letter {
+  opacity: 0;
 }

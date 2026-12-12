@@ -159,7 +159,7 @@ function colophonName() {
 // own entrance timeline so it plays after the page turn, not under it.
 export function inkFolios(hero) {
   if (env.reduce) return;
-  document.querySelectorAll('.flag__letter').forEach((el) => {
+  document.querySelectorAll('.flag:not(.is-carried) .flag__letter').forEach((el) => {
     el.classList.add('is-inking');
     hero.fromTo(el, { '--ink-fill': 0, fontWeight: 100, rotation: -14, yPercent: 30, transformOrigin: '0% 100%' }, {
       '--ink-fill': 1, fontWeight: 300, rotation: 0, yPercent: 0, duration: 1.6, ease: 'press',

@@ -358,3 +358,28 @@
     order: 4;
   }
 }
+
+/* On a landscape phone, keep the report beside its caption so it has
+   the full height of the pin to move through. */
+@media (min-width: 600px) and (max-width: 1000px) and (max-height: 500px) {
+  .exhibit.is-pinned .exhibit__stage {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    column-gap: 1rem;
+  }
+  .exhibit.is-pinned .exhibit__view {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+  .exhibit.is-pinned .exhibit__steps {
+    align-self: stretch;
+    height: auto;
+  }
+  .exhibit.is-pinned .doc {
+    font-size: clamp(0.62rem, 1.55vw, 0.86rem);
+  }
+  .exhibit.is-pinned .exhibit__title,
+  .exhibit.is-pinned .exhibit__h {
+    font-size: 1.2rem;
+  }
+}

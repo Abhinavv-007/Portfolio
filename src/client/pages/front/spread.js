@@ -6,6 +6,14 @@ import { env, clamp } from '../../core/env.js';
 
 export function initSpread(root) {
   if (!root) return;
+  if (env.reduce) return mountSpread(root, false);
+  gsap.matchMedia().add({
+    base: 'all',
+    wide: '(min-width: 1001px) and (hover: hover) and (pointer: fine)'
+  }, ({ conditions }) => mountSpread(root, conditions.wide));
+}
+
+function mountSpread(root, pinned) {
   const scrollerEl = root.querySelector('[data-spread-scroller]');
   const track = root.querySelector('[data-spread-track]');
   const cards = [...root.querySelectorAll('[data-pcard]')];
@@ -37,8 +45,6 @@ export function initSpread(root) {
   };
   const progress = (p) => { bar.style.transform = `scaleX(${clamp(p, 0.04, 1)})`; };
 
-  const pinned = env.fine && !env.reduce && window.innerWidth > 1000;
-
   if (!pinned) {
     const onScroll = () => {
       const max = scrollerEl.scrollWidth - scrollerEl.clientWidth;
@@ -47,9 +53,14 @@ export function initSpread(root) {
     };
     scrollerEl.addEventListener('scroll', onScroll, { passive: true });
     // Only the card in front plays, and only while the row is on screen.
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) onScroll(); }, { threshold: 0.3 }).observe(root);
+    const observer = new IntersectionObserver(([e]) => { if (e.isIntersecting) onScroll(); }, { threshold: 0.3 });
+    observer.observe(root);
     onScroll();
-    return;
+    return () => {
+      observer.disconnect();
+      scrollerEl.removeEventListener('scroll', onScroll);
+      scrollerEl.scrollLeft = 0;
+    };
   }
 
   root.classList.add('is-pinned');
@@ -83,7 +94,8 @@ export function initSpread(root) {
     });
   };
   measure();
-  ScrollTrigger.addEventListener('refresh', () => { measure(); follow(); });
+  const refresh = () => { measure(); follow(); };
+  ScrollTrigger.addEventListener('refresh', refresh);
 
   // How far a card has come into the middle: 0 out at the side, 1 centred.
   const filled = (off) => { const t = clamp((0.42 - Math.abs(off)) / 0.3); return t * t * (3 - 2 * t); };
@@ -98,6 +110,13 @@ export function initSpread(root) {
       if (d < bestD) { bestD = d; best = i; }
       const g = geo[i];
       const e = filled(off / g.w);
+      // Even a fraction of a degree makes the browser rasterise the
+      // player before scaling it. Only tilt the neighbouring prints.
+      if (!env.low) {
+        const tilt = clamp((d / g.w - 0.52) / 0.48);
+        cards[i].style.transform = tilt
+          ? `perspective(1800px) rotateY(${-Math.sign(off) * 14 * tilt * tilt * (3 - 2 * tilt)}deg)` : '';
+      }
       // Off to the side, the film lags a little behind its card for depth;
       // in the middle it takes the whole card.
       const lag = env.low ? 0 : clamp(off / window.innerWidth, -1, 1) * -24;
@@ -111,11 +130,16 @@ export function initSpread(root) {
     });
     const d = distance();
     progress(d ? -x / d : 1);
+    // On an ultrawide screen even the first or last active card can
+    // sit more than half a card away from the centre.
+    cards[best].style.transform = '';
     setActive(best);
   };
+
   root.classList.add('has-fill');
 
   // The sheet leans into a fast scroll and stands up again when it stops.
+  let settle;
   if (!env.low) {
     const lean = gsap.quickTo(track, 'skewX', { duration: 0.6, ease: 'power3' });
     ScrollTrigger.create({
@@ -125,7 +149,8 @@ export function initSpread(root) {
       onUpdate: (self) => lean(clamp(self.getVelocity() / 420, -5, 5)),
       onToggle: () => lean(0)
     });
-    ScrollTrigger.addEventListener('scrollEnd', () => lean(0));
+    settle = () => lean(0);
+    ScrollTrigger.addEventListener('scrollEnd', settle);
   }
 
   const st = ScrollTrigger.create({
@@ -141,13 +166,27 @@ export function initSpread(root) {
   follow();
 
   // Keyboard: bring a focused card into the frame by scrolling the page.
-  cards.forEach((card) => {
-    card.addEventListener('focusin', () => {
-      const d = distance();
-      if (!d) return;
-      const want = clamp(card.offsetLeft - (window.innerWidth - card.offsetWidth) / 2, 0, d);
-      const y = st.start + (want / d) * (st.end - st.start);
-      scroller.to(y, { offset: 0, duration: 0.8 });
+  const focus = ({ currentTarget: card }) => {
+    const d = distance();
+    if (!d) return;
+    const want = clamp(card.offsetLeft - (window.innerWidth - card.offsetWidth) / 2, 0, d);
+    scroller.to(st.start + (want / d) * (st.end - st.start));
+  };
+  cards.forEach((card) => card.addEventListener('focusin', focus));
+
+  // matchMedia reverts the tweens and triggers. Release the listeners and
+  // direct writes too, so a narrow window gets the original swipe layout.
+  return () => {
+    ScrollTrigger.removeEventListener('refreshInit', layout);
+    ScrollTrigger.removeEventListener('refresh', refresh);
+    if (settle) ScrollTrigger.removeEventListener('scrollEnd', settle);
+    root.classList.remove('is-pinned', 'has-fill');
+    root.style.height = '';
+    cards.forEach((card, i) => {
+      card.removeEventListener('focusin', focus);
+      card.style.removeProperty('--fill');
+      card.style.transform = '';
+      films[i].style.transform = '';
     });
-  });
+  };
 }

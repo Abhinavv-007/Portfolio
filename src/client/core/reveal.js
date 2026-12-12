@@ -126,7 +126,7 @@ export function heroTimeline(root = document) {
     tl.call(() => { split.revert(); syncMarks(); }, null, '>');
   });
 
-  const rest = [...root.querySelectorAll('[data-hero]:not([data-hero="title"])')];
+  const rest = [...root.querySelectorAll('[data-hero]:not([data-hero="title"], .is-carried)')];
   if (rest.length) {
     gsap.set(rest, { opacity: 0, y: 22, ...SOFT });
     tl.to(rest, { opacity: 1, y: 0, ...SHARP, duration: 1.1, stagger: 0.08, clearProps: pull ? 'transform,filter' : 'transform' }, 0.35);

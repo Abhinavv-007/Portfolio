@@ -93,6 +93,27 @@ function setup(root) {
 
 export function initFilms(root = document) {
   root.querySelectorAll('[data-film]').forEach(setup);
+
+  // A <picture> follows orientation changes automatically. A <video>
+  // chooses its source only on load. Keep both front-page players on the
+  // matching cut without starting downloads for the other nine players.
+  const players = root.querySelectorAll('[data-reel] video, [data-spread] video');
+  if (!players.length) return;
+  const cut = matchMedia('(max-width: 700px)');
+  cut.addEventListener('change', () => {
+    for (const video of players) {
+      if (!video.currentSrc || video.currentSrc.includes('-tall.') === cut.matches) continue;
+      const resume = !video.paused;
+      const time = video.currentTime;
+      video.closest('[data-film], [data-reel-clip]').classList.remove('is-rolling', 'has-played');
+      video.preload = resume ? 'auto' : 'none';
+      video.load();
+      if (resume) {
+        video.currentTime = time;
+        video.play().catch(() => {});
+      }
+    }
+  });
 }
 
 // Small living figures only animate while they are on screen.

@@ -8,8 +8,8 @@ import { SHOTS } from './shots.js';
 
 export const CUTS = {
   // layout size in CSS pixels, and the scale that takes it to output pixels
-  wide: { w: 800, h: 450, scale: 1.6 },   // 1280 x 720
-  tall: { w: 432, h: 540, scale: 2 }      // 864 x 1080
+  wide: { w: 800, h: 450, scale: 3.2 },   // 2560 x 1440
+  tall: { w: 432, h: 540, scale: 3 }      // 1296 x 1620
 };
 
 export const FILMS = {

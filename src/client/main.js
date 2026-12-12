@@ -46,11 +46,11 @@ async function start() {
   ScrollTrigger.refresh();
   root.classList.add('ready');
 
-  // A link to a part of the page. Under a sliding sheet the page is moved to
-  // it at once, unseen; otherwise it travels there after the entrance.
+  // Resolve deep links under the cover before revealing the destination.
   const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
   const sheet = await sheetIn();
-  if (target && sheet) scroller.to(target, { immediate: true });
+  const covered = sheet || root.classList.contains('is-arriving');
+  if (target && covered) scroller.to(target, { immediate: true });
 
   if (root.classList.contains('is-intro') && mod && mod.intro) await mod.intro(ctx);
   else { await arrive(); await landed(); }
@@ -59,7 +59,7 @@ async function start() {
   hero.play();
   if (mod && mod.entered) mod.entered(ctx);
 
-  if (target && !sheet) setTimeout(() => scroller.to(target, { immediate: env.reduce }), 350);
+  if (target && !covered) setTimeout(() => scroller.to(target, { immediate: env.reduce }), 350);
 
   // Layout settles once late fonts and images are in.
   window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });

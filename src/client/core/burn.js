@@ -1,127 +1,117 @@
-// The page turn, as a burn. The screen is a 45 degree halftone grid; every
-// dot knows the moment the fire reaches it (distance from where it was lit,
-// bent by noise, so the front runs in fingers rather than a clean circle).
-// Leaving, dots catch, glow and swell until they close into solid char.
-// Arriving, the char burns away the same way. Drawn on one 2D canvas: a few
-// thousand arcs a frame, cheap on any device.
-import { env } from './env.js';
+// A piece of paper burns through from the press point. Sample the edge in
+// polar coordinates once, then draw nested contours of soot, flame and ink.
+// On the incoming page the very same contours cut a hole in the black.
+import { env, seeded } from './env.js';
 
 const INK = '#121110';
-const EMBER = '#e0461b';
-const HOT = '#ffa63d';
-const BAND = 0.2;            // how wide the burning edge is, as a share of the run
-
-function hash(x, y) {
-  let n = Math.imul(x, 374761393) + Math.imul(y, 668265263);
-  n = Math.imul(n ^ (n >>> 13), 1274126177);
-  return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
-}
-function noise(x, y) {
-  const xi = Math.floor(x), yi = Math.floor(y);
-  const xf = x - xi, yf = y - yi;
-  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
-  const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
-  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
-}
+// Distance from the rim in CSS pixels, colour. The hot core is very thin.
+const layers = [
+  [26, '#e95c1518'], [14, '#9b390535'], [8, '#52200bd9'],
+  [5, '#301609'], [3, '#e13b0a'], [1.6, '#ffac32'],
+  [0, '#fff3b5'], [-1.5, '#ff7116'], [-4, '#c42e09'], [-7, '#461c0d'], [-10, INK]
+];
 
 export function createBurn(canvas) {
   const ctx = canvas.getContext('2d');
-  let W = 0, H = 0, dpr = 1, R = 0, count = 0;
-  let xs = null, ys = null, ts = null;
-  let sparks = [], last = 0, before = 0;
+  if (!ctx) return null;
+  let w, h, ox, oy, reach, scale, rays, sparks;
 
-  // Lay out the screen and light it at a point.
-  function light(ox, oy) {
-    W = window.innerWidth;
-    H = window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, env.low ? 1 : 2);
-    canvas.width = Math.round(W * dpr);
-    canvas.height = Math.round(H * dpr);
-    const pitch = W < 700 ? 19 : 25;
-    const s = pitch / Math.SQRT2;
-    R = s * 1.05;                         // just enough for neighbours to close
-    const cols = Math.ceil(W / s) + 2, rows = Math.ceil(H / s) + 2;
-    const cap = Math.ceil((cols + 1) * (rows + 1) / 2) + 4;
-    xs = new Float32Array(cap); ys = new Float32Array(cap); ts = new Float32Array(cap);
-    const far = Math.max(Math.hypot(ox, oy), Math.hypot(W - ox, oy), Math.hypot(ox, H - oy), Math.hypot(W - ox, H - oy)) || 1;
-    let lo = Infinity, hi = -Infinity;
-    count = 0;
-    for (let j = -1; j < rows; j++) {
-      for (let i = -1; i < cols; i++) {
-        if ((i + j) & 1) continue;
-        const x = i * s, y = j * s;
-        const reach = Math.hypot(x - ox, y - oy) / far;
-        const grain = noise(x / 150, y / 150) * 0.65 + noise(x / 52 + 9, y / 52 + 4) * 0.35;
-        const t = reach * 0.7 + grain * 0.3;
-        xs[count] = x; ys[count] = y; ts[count] = t;
-        if (t < lo) lo = t;
-        if (t > hi) hi = t;
-        count++;
+  function light(x, y) {
+    w = window.innerWidth;
+    h = window.innerHeight;
+    ox = x;
+    oy = y;
+    const dpr = Math.min(devicePixelRatio, env.low ? 1 : 1.5);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    reach = Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
+    scale = Math.min(1.3, Math.max(0.64, reach / 1350));
+
+    // Periodic noise at several scales keeps the seam closed. The largest
+    // waves move the whole front. The smallest leave a frayed paper edge.
+    const random = seeded(416);
+    const count = env.low ? 480 : Math.ceil(Math.min(2400, reach * 1.65));
+    const contour = new Float32Array(count);
+    for (let bands = 8, strength = 68; bands < count; bands *= 2, strength *= 0.64) {
+      const heights = Array.from({ length: bands }, () => (random() * 2 - 1) * strength);
+      for (let i = 0; i < count; i++) {
+        const u = i * bands / count;
+        const j = Math.floor(u), f = u - j;
+        contour[i] += heights[j] + (heights[(j + 1) % bands] - heights[j]) * f * f * (3 - 2 * f);
       }
     }
-    const span = hi - lo || 1;
-    for (let k = 0; k < count; k++) ts[k] = (ts[k] - lo) / span;
     sparks = [];
-    last = performance.now();
-    before = 0;
+    rays = Array.from(contour, (rough, i) => {
+      const angle = i / count * Math.PI * 2;
+      if (!env.low && random() < 0.33) {
+        sparks.push({ i, phase: random(), drift: random() - 0.5, speed: 35 + random() * 145, size: 0.5 + random() * 2 });
+      }
+      return {
+        x: Math.cos(angle), y: Math.sin(angle), rough,
+        wave: angle * 13, flicker: random() * 2 * Math.PI, r: 0, heat: 0
+      };
+    });
   }
 
-  // progress runs 0 to 1. away=false: the page chars over. away=true: the
-  // char burns off.
   function draw(progress, away) {
-    const now = performance.now();
-    const dt = Math.min(0.05, (now - last) / 1000);
-    last = now;
-    const T = progress * (1 + BAND);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-    if ((!away && progress >= 1) || (away && progress <= 0)) {
-      ctx.fillStyle = INK;
-      ctx.fillRect(0, 0, W, H);
-      before = T;
+    ctx.clearRect(0, 0, w, h);
+    if (progress <= 0 || progress >= 1) {
+      const covered = away ? progress <= 0 : progress >= 1;
+      if (covered) {
+        ctx.fillStyle = INK;
+        ctx.fillRect(0, 0, w, h);
+      }
       return;
     }
-    const ink = new Path2D(), ember = new Path2D(), hot = new Path2D();
-    for (let k = 0; k < count; k++) {
-      const t = ts[k];
-      const p = (T - t) / BAND;
-      const c = p <= 0 ? 0 : p >= 1 ? 1 : p;
-      const r = R * (away ? 1 - c * c : 1 - (1 - c) * (1 - c));
-      if (!env.low && t > before && t <= T && hash(k, 7) < 0.035) {
-        sparks.push({ x: xs[k], y: ys[k], vx: (hash(k, 1) - 0.5) * 110, vy: -70 - hash(k, 2) * 170, life: 0.3 + hash(k, 3) * 0.4, age: 0, size: 1.5 + hash(k, 4) * 2.5 });
-      }
-      if (r < 0.35) continue;
-      const burning = c > 0 && c < 1;
-      // Black, with only a thin line of ember where the fire actually is.
-      const path = !burning ? ink
-        : away ? (c > 0.82 ? hot : c > 0.6 ? ember : ink)
-          : (c < 0.1 ? hot : c < 0.27 ? ember : ink);
-      path.moveTo(xs[k] + r, ys[k]);
-      path.arc(xs[k], ys[k], r, 0, 6.2832);
+
+    const radius = (reach + 60 * scale) * progress;
+    const amplitude = scale * Math.min(1, radius / (220 * scale), (1 - progress) * 5);
+    for (const ray of rays) {
+      ray.r = radius + amplitude * (ray.rough + 22 * Math.sin(ray.wave + 9 * progress) + 5 * Math.sin(ray.flicker + 28 * progress));
+      ray.heat = scale * (0.78 + 0.52 * Math.sin(ray.flicker + 17 * progress));
     }
-    ctx.fillStyle = INK; ctx.fill(ink);
-    ctx.fillStyle = EMBER; ctx.fill(ember);
-    ctx.fillStyle = HOT; ctx.fill(hot);
-    // Sparks thrown off the edge.
-    if (sparks.length) {
-      ctx.fillStyle = HOT;
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const q = sparks[i];
-        q.age += dt;
-        if (q.age >= q.life) { sparks.splice(i, 1); continue; }
-        q.x += q.vx * dt;
-        q.y += q.vy * dt;
-        ctx.globalAlpha = 1 - q.age / q.life;
-        ctx.fillRect(q.x, q.y, q.size, q.size);
+
+    const side = away ? -1 : 1;
+    ctx.save();
+    ctx.translate(ox, oy);
+    for (const [width, colour] of layers) {
+      if (env.low && width !== 8 && width !== 3 && width !== 0 && width !== -4 && width !== -10) continue;
+      ctx.beginPath();
+      for (const ray of rays) {
+        const r = Math.max(0, ray.r + side * width * ray.heat);
+        ctx.lineTo(r * ray.x, r * ray.y);
       }
-      ctx.globalAlpha = 1;
+      ctx.closePath();
+      if (away) ctx.rect(-ox - 1, -oy - 1, w + 2, h + 2);
+      ctx.fillStyle = colour;
+      ctx.fill('evenodd');
     }
-    before = T;
+
+    // Small trails stream back into the burnt side. Their age follows
+    // distance, so a dropped frame never leaves a gap in the trail.
+    for (const spark of sparks) {
+      const ray = rays[spark.i];
+      const age = (progress * 2 + spark.phase) % 1;
+      const r = ray.r - side * age * spark.speed * scale;
+      if (r < 0) continue;
+      const x = r * ray.x + age * spark.drift * 60;
+      const y = r * ray.y - age * age * 58;
+      if (x < -ox || x > w - ox || y < -oy || y > h - oy) continue;
+      ctx.globalAlpha = (1 - age) * Math.min(1, (1 - progress) * 7);
+      ctx.strokeStyle = age < 0.24 ? '#ffda72' : '#ff6323';
+      ctx.lineWidth = spark.size * scale;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + ray.x * spark.size * 3, y + ray.y * spark.size * 3);
+      ctx.stroke();
+    }
+    ctx.restore();
   }
 
   function clear() {
-    sparks = [];
-    if (W) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); }
+    rays = sparks = null;
+    canvas.width = canvas.height = 1;
   }
 
   return { light, draw, clear };

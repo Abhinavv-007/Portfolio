@@ -1,6 +1,7 @@
 import { html } from '../html.js';
 import { products } from '../../data/content.js';
 import { productArt } from '../../data/editorial.js';
+import { filmMedia } from './film.js';
 import { arrow } from './icons.js';
 
 // The reel: the five product films cut together as one sequence. With script
@@ -25,21 +26,11 @@ export function reel() {
         <ol class="showreel__clips">
           ${products.map((p, i) => {
             const art = productArt[p.slug];
-            const base = `/media/films/${p.slug}`;
             return html`
           <li class="showreel__clip" data-reel-clip style="--tone: var(--${art.ink})">
             <div class="showreel__media">
               <div class="showreel__img">
-                <video class="showreel__video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true">
-                  <source src="${base}-tall.webm" type="video/webm" media="(max-width: 700px)">
-                  <source src="${base}-tall.mp4" type="video/mp4" media="(max-width: 700px)">
-                  <source src="${base}-wide.webm" type="video/webm">
-                  <source src="${base}-wide.mp4" type="video/mp4">
-                </video>
-                <picture class="showreel__poster">
-                  <source srcset="${base}-tall.jpg" media="(max-width: 700px)" width="864" height="1080">
-                  <img src="${base}-wide.jpg" width="1280" height="720" alt="${p.title}: ${art.film.caption}" loading="lazy" decoding="async">
-                </picture>
+                ${filmMedia(p.slug, 'reel', `${p.title}: ${art.film.caption}`)}
               </div>
             </div>
             <a class="showreel__credit" href="/work/${p.slug}/" data-reel-credit data-turn-letter="${art.folio}" data-turn-label="${p.title}">

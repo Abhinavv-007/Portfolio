@@ -138,10 +138,9 @@ export function initHalftone(frame) {
   let dpr = 1, w = 0, h = 0, queued = false;
 
   function size() {
-    const box = frame.getBoundingClientRect();
     dpr = Math.min(window.devicePixelRatio || 1, env.low ? 1.5 : 2);
-    w = Math.max(2, Math.round(box.width * dpr));
-    h = Math.max(2, Math.round(box.height * dpr));
+    w = Math.max(2, Math.round(frame.clientWidth * dpr));
+    h = Math.max(2, Math.round(frame.clientHeight * dpr));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     gl.viewport(0, 0, w, h);
     render();
@@ -190,7 +189,10 @@ export function initHalftone(frame) {
 
   // Pointer: the loupe follows, and opens and closes on a spring.
   const lensTo = (v) => gsap.to(state, { lens: v, duration: v ? 0.55 : 0.35, ease: v ? 'back.out(1.6)' : 'power2.in', onUpdate: render, overwrite: 'auto' });
+  // A reader taking the loupe always gets control, even during the hint.
+  let taken = false;
   const move = (e) => {
+    taken = true;
     const box = frame.getBoundingClientRect();
     const touch = e.pointerType !== 'mouse';
     state.x = clamp(e.clientX - box.left, 0, box.width);
@@ -220,14 +222,15 @@ export function initHalftone(frame) {
         t: 1,
         duration: 2.1,
         ease: 'sine.inOut',
-        onStart: () => lensTo(1),
+        onStart: () => { if (!taken) lensTo(1); },
         onUpdate: () => {
+          if (taken) return;
           const bw = frame.clientWidth, bh = frame.clientHeight;
           state.x = bw * (0.72 - 0.34 * hint.t);
           state.y = bh * (0.46 - 0.2 * Math.sin(hint.t * Math.PI));
           render();
         },
-        onComplete: () => { if (!frame.matches(':hover')) lensTo(0); }
+        onComplete: () => { if (!taken) lensTo(0); }
       }, '+=0.15');
       return tl;
     }

@@ -3,6 +3,7 @@
 // the curtain that lifts off the colophon.
 import { gsap, ScrollTrigger } from './motion.js';
 import { env, clamp } from './env.js';
+import { initSheets } from './sheets.js';
 import { scramble } from './cinema.js';
 
 // A figure is uncovered like a plate being pulled off a print.
@@ -263,5 +264,6 @@ export function initFx(root = document) {
   assemble(root);
   slides(root);
   if (!env.low) stacks(root);
+  initSheets(root);
   curtain();
 }

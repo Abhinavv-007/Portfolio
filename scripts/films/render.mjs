@@ -21,7 +21,7 @@ const names = args.filter((a) => !a.startsWith('--'));
 const slugs = names.filter((n) => FILMS[n]);
 const cuts = names.filter((n) => CUTS[n]);
 const FPS = 30;
-const outDir = path.join(root, 'static/media/films');
+const outDir = path.resolve(root, process.env.FILM_OUT || 'static/media/films');
 const tmp = path.join(root, 'scripts/films/.frames');
 await mkdir(outDir, { recursive: true });
 
@@ -91,10 +91,10 @@ for (const slug of slugs.length ? slugs : Object.keys(FILMS)) {
     const out = path.join(outDir, `${slug}-${cut}`);
     const input = ['-y', '-framerate', String(FPS), '-i', path.join(dir, 'f%04d.png')];
     const even = ['-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2:flags=lanczos'];
-    await run([...input, ...even, '-c:v', 'libx264', '-preset', 'slow', '-crf', '25', '-tune', 'animation', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-movflags', '+faststart', '-an', `${out}.mp4`]);
-    await run([...input, ...even, '-c:v', 'libvpx-vp9', '-crf', '36', '-b:v', '0', '-row-mt', '1', '-deadline', 'good', '-cpu-used', '2', '-pix_fmt', 'yuv420p', '-an', `${out}.webm`]);
+    await run([...input, ...even, '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-tune', 'animation', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-movflags', '+faststart', '-an', `${out}.mp4`]);
+    await run([...input, ...even, '-c:v', 'libvpx-vp9', '-crf', '23', '-b:v', '0', '-row-mt', '1', '-deadline', 'good', '-cpu-used', '4', '-pix_fmt', 'yuv420p', '-an', `${out}.webm`]);
     const posterFrame = Math.min(total - 1, Math.round(film.poster * FPS));
-    await sharp(path.join(dir, `f${String(posterFrame).padStart(4, '0')}.png`)).jpeg({ quality: 80, mozjpeg: true }).toFile(`${out}.jpg`);
+    await sharp(path.join(dir, `f${String(posterFrame).padStart(4, '0')}.png`)).jpeg({ quality: 94, chromaSubsampling: '4:4:4', mozjpeg: true }).toFile(`${out}.jpg`);
     await rm(dir, { recursive: true, force: true });
     console.log(`${slug}-${cut}: ${total} frames in ${((Date.now() - t0) / 1000).toFixed(0)} s · mp4 ${await kb(`${out}.mp4`)} · webm ${await kb(`${out}.webm`)} · poster ${await kb(`${out}.jpg`)}`);
   }

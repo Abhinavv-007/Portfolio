@@ -673,7 +673,7 @@
   inset: 0 calc(var(--gutter) * -1);
   background: var(--tone);
   transform: scaleY(0);
-  transform-origin: center bottom;
+  transform-origin: center var(--ink-edge, bottom);
   transition: transform 0.5s var(--ease-press);
   z-index: -1;
 }

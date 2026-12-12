@@ -49,15 +49,52 @@ const open = async (ctx, url, wait = 2200) => { const p = await ctx.newPage(); p
   await p.waitForTimeout(1600);
   const last = await p.evaluate(() => [document.querySelector('[data-climb-month]').textContent, document.querySelector('[data-climb-n]').textContent].join(' '));
   check('the climb: scroll steps from March to the Top 15', first === 'Mar' && last === 'Nov 15', `${first} → ${last}`);
+  await p.locator('[data-month="Jun"] button').press('Enter');
+  await p.waitForTimeout(1700);
+  check('the climb: keyboard selection returns to June and its rank', await p.evaluate(() =>
+    document.querySelector('[data-climb-month]').textContent === 'Jun' &&
+    document.querySelector('[data-climb-n]').textContent === '50' &&
+    document.querySelector('.climb__rail [aria-current="step"]').parentElement.dataset.month === 'Jun'));
+  await p.keyboard.press('ArrowRight');
+  await p.waitForTimeout(1500);
+  check('the climb: the arrow key moves focus and the active month together', await p.evaluate(() =>
+    document.activeElement.matches('[data-month="Jul"] button[aria-current="step"]') &&
+    document.querySelector('[data-climb-month]').textContent === 'Jul'));
   const ex = await p.evaluate(() => { const c = document.querySelector('[data-exhibit]'); return { top: c.offsetTop, h: c.offsetHeight }; });
   await p.evaluate((y) => window.scrollTo(0, y), ex.top + ex.h - 905);
   await p.waitForTimeout(1600);
   check('exhibit: ends on step 05 with the status flipped to Fixed', await p.evaluate(() => document.querySelector('[data-exhibit-count]').textContent === '05' && document.querySelector('[data-status]').textContent === 'Fixed'));
+  await p.evaluate(() => {
+    const reel = document.querySelector('[data-reel]');
+    window.scrollTo(0, reel.offsetTop + (reel.offsetHeight - innerHeight) * 0.22);
+  });
+  await p.waitForTimeout(1600);
+  check('showreel: the wide film plays with the still cleared', await p.evaluate(() => {
+    const clip = document.querySelector('[data-reel-clip].is-on');
+    const v = clip.querySelector('video');
+    return !v.paused && v.currentTime > 0 && v.videoWidth === 2560 && v.videoHeight === 1440 &&
+      getComputedStyle(clip.querySelector('.showreel__poster')).opacity === '0';
+  }));
   const sp = await p.evaluate(() => { const c = document.querySelector('[data-spread]'); return { top: c.offsetTop, h: c.offsetHeight }; });
   await p.evaluate((y) => window.scrollTo(0, y), sp.top + sp.h - 905);
   await p.waitForTimeout(1600);
   check('products spread: page scroll carries the sheet to card 5', await p.evaluate(() => document.querySelector('[data-spread-count]').textContent.trim() === '5 / 5'));
-  check('products spread: only the card in front plays its film', await p.evaluate(() => [...document.querySelectorAll('[data-pcard] video')].filter((v) => !v.paused).length <= 1));
+  check('products spread: only the card in front plays, clear of the 3D tilt', await p.evaluate(() => {
+    const playing = [...document.querySelectorAll('[data-pcard] video')].filter((v) => !v.paused);
+    const active = document.querySelector('[data-pcard].is-active');
+    return playing.length === 1 && active.contains(playing[0]) && playing[0].videoWidth === 2560 &&
+      getComputedStyle(active).transform === 'none';
+  }));
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.waitForTimeout(700);
+  check('products spread: narrowing the window restores the swipe row', await p.evaluate(() =>
+    getComputedStyle(document.querySelector('[data-spread-scroller]')).overflowX === 'auto' &&
+    !document.querySelector('[data-spread]').classList.contains('is-pinned') &&
+    [...document.querySelectorAll('[data-pcard] .film')].every((film) => !film.style.transform)));
+  await p.setViewportSize({ width: 1440, height: 900 });
+  await p.waitForTimeout(700);
+  check('products spread: widening the window pins the row again', await p.evaluate(() =>
+    document.querySelector('[data-spread]').classList.contains('is-pinned')) && !p.errors.length);
   await p.close();
 }
 
@@ -73,12 +110,30 @@ const open = async (ctx, url, wait = 2200) => { const p = await ctx.newPage(); p
   check('phone: Escape closes it and scrolling is restored', await p.evaluate(() => document.querySelector('[data-menu]').hidden && document.body.style.overflow === ''));
   await p.tap('[data-menu-open]');
   await p.waitForTimeout(800);
-  await p.tap('.index__list a[href="/work"]');
+  const row = await p.locator('.index__list a[href="/work"]').boundingBox();
+  const tap = { x: Math.round(row.x + row.width * 0.3), y: Math.round(row.y + row.height * 0.6) };
+  await p.touchscreen.tap(tap.x, tap.y);
   await p.waitForURL('**/work', { timeout: 6000 });
   check('phone: an index link turns to its section', new URL(p.url()).pathname === '/work');
+  check('phone: the burn starts where the row was tapped', await p.evaluate(({ x, y }) =>
+    window.__turn?.letter === 'C' && Math.abs(window.__turn.x * innerWidth - x) < 2 &&
+    Math.abs(window.__turn.y * innerHeight - y) < 2, tap));
   await p.goto(base + '/?notitles', { waitUntil: 'load' });
   await p.waitForTimeout(2000);
+  await p.evaluate(() => window.scrollTo(0, document.querySelector('[data-climb]').offsetTop + 100));
+  await p.waitForTimeout(700);
+  await p.tap('[data-month="Sep"] button');
+  await p.waitForTimeout(1600);
+  check('phone: tapping September selects its place in the climb', await p.evaluate(() =>
+    document.querySelector('[data-climb-month]').textContent === 'Sep' &&
+    document.querySelector('[data-month="Sep"] button').getAttribute('aria-current') === 'step'));
   check('phone: products row is a native swipe row with snap', await p.evaluate(() => { const s = document.querySelector('[data-spread-scroller]'); return getComputedStyle(s).overflowX === 'auto' && s.scrollWidth > s.clientWidth && !document.querySelector('[data-spread]').classList.contains('is-pinned'); }));
+  await p.evaluate(() => document.querySelector('[data-spread]').scrollIntoView());
+  await p.waitForTimeout(1400);
+  check('phone: the active product plays the portrait cut', await p.evaluate(() => {
+    const v = document.querySelector('[data-pcard].is-active video');
+    return !v.paused && v.currentTime > 0 && v.videoWidth === 1296 && v.videoHeight === 1620;
+  }));
   await p.evaluate(() => { const s = document.querySelector('[data-spread-scroller]'); s.scrollLeft = s.scrollWidth; });
   await p.waitForTimeout(700);
   check('phone: swiping to the end reaches card 5', await p.evaluate(() => document.querySelector('[data-spread-count]').textContent.trim() === '5 / 5'));
@@ -250,18 +305,27 @@ const open = async (ctx, url, wait = 2200) => { const p = await ctx.newPage(); p
 // ---- Page turns, long jumps and presses
 {
   const p = await open(desktop, '/?notitles');
-  const turned = () => p.evaluate(() => (window.__sheet ? window.__sheet.dir : 'burn'));
+  const turned = () => p.evaluate(() => window.__sheet?.dir || window.__turn?.letter || 'plain');
   const settled = () => p.evaluate(() => !document.documentElement.hasAttribute('data-sheet') && !document.documentElement.classList.contains('is-swapping') && [...document.querySelectorAll('main [data-hero]')].every((el) => Number(getComputedStyle(el).opacity) > 0.99 && getComputedStyle(el).filter === 'none'));
   const sheets = await p.evaluate(() => document.documentElement.classList.contains('has-sheet'));
   await p.click('.bar__nav a[href="/credentials"]');
   await p.waitForURL('**/credentials', { timeout: 6000 });
   await p.waitForTimeout(2600);
-  check('page turn: a later section comes over from the right', !sheets || await turned() === 'forward', await turned());
+  check('page turn: the burn carries the Credentials initial', await turned() === 'E', await turned());
+  check('page turn: the printed letter replaces the moving letter', await p.evaluate(() => {
+    const flag = document.querySelector('.flag.is-carried .flag__letter');
+    return flag?.textContent.trim() === 'E' && getComputedStyle(flag).opacity === '1' &&
+      getComputedStyle(document.querySelector('[data-turn]')).visibility === 'hidden' &&
+      document.querySelector('[data-burn]').width === 1;
+  }));
   check('page turn: the page has landed, in focus, with nothing left over', await settled());
-  await p.click('.bar__nav a[href="/work"]');
+  const link = p.locator('.bar__nav a[href="/work"]');
+  const origin = await link.boundingBox();
+  await link.press('Enter');
   await p.waitForURL('**/work', { timeout: 6000 });
   await p.waitForTimeout(2200);
-  check('page turn: an earlier section is uncovered from the left', !sheets || await turned() === 'back', await turned());
+  check('page turn: Enter lights the burn at the middle of the Products link', await turned() === 'C' &&
+    await p.evaluate((box) => Math.abs(window.__turn.x * innerWidth - box.x - box.width / 2) < 2, origin));
   await p.click('[data-strip] a[href="/work/driped/"]');
   await p.waitForURL('**/work/driped/', { timeout: 6000 });
   await p.waitForTimeout(2200);
@@ -320,13 +384,16 @@ const open = async (ctx, url, wait = 2200) => { const p = await ctx.newPage(); p
 {
   const p = await open(calm, '/', 1500);
   check('reduced motion: no titles, no pinning, no smooth scroll', await p.evaluate(() => !document.documentElement.classList.contains('is-intro') && !document.querySelector('.is-pinned') && !document.documentElement.classList.contains('lenis')));
+  check('reduced motion: masthead and months stay in print', await p.evaluate(() =>
+    !document.querySelector('.nameplate__ink, .climb__terrain, .climb__rail button') &&
+    getComputedStyle(document.querySelector('.nameplate__fit')).clipPath === 'none'));
   check('reduced motion: nothing is left hidden', await p.evaluate(() => [...document.querySelectorAll('main [data-reveal], main [data-split], main [data-hero], main [data-stagger] > *, main [data-assemble] > *, main .kicker, main [data-wipe]')].every((el) => getComputedStyle(el).visibility === 'visible' && Number(getComputedStyle(el).opacity) === 1)));
   check('reduced motion: the report is shown whole, already annotated', await p.evaluate(() => getComputedStyle(document.querySelector('[data-a="id"]')).getPropertyValue('--m').trim() === '1.000' && document.querySelector('[data-status]').textContent === 'Fixed'));
   check('reduced motion: films wait to be asked', await p.evaluate(() => [...document.querySelectorAll('video')].every((v) => v.paused)));
   await p.click('.lead__jump a');
   await p.waitForURL('**/security', { timeout: 5000 });
   await p.waitForTimeout(600);
-  check('reduced motion: links are plain navigations', await p.evaluate(() => getComputedStyle(document.querySelector('[data-turn]')).visibility === 'hidden'));
+  check('reduced motion: links are plain navigations', await p.evaluate(() => !window.__turn && getComputedStyle(document.querySelector('[data-turn]')).visibility === 'hidden'));
   check('reduced motion: no sliding sheet, no whip, no ink', await p.evaluate(() => !window.__sheet && !document.querySelector('.stamp') && !document.documentElement.hasAttribute('data-sheet')));
   await p.goto(base + '/work/clex/', { waitUntil: 'load' });
   await p.waitForTimeout(900);

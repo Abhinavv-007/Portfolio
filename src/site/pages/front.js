@@ -64,7 +64,7 @@ function lead() {
     <div class="lead__main">
     <header class="lead__head">
       <p class="kicker" data-hero="kicker">Security desk <span aria-hidden="true">/</span> Bugcrowd leaderboard</p>
-      <h2 class="lead__title" id="lead-title" data-hero="title">Global <span data-mark="hl" data-mark-delay="1.7">Top&nbsp;15</span>, <em class="em">nine months in</em></h2>
+      <h2 class="lead__title" id="lead-title" data-hero="title">Global <span data-mark="hl" data-mark-delay="1.45">Top&nbsp;15,</span> <em class="em">nine months in</em></h2>
       <p class="deck lead__deck" data-hero="deck">First program in March 2026. In Bugcrowd’s global Top 50 in June, July, September and October. In the global Top 15 in November.</p>
       <p class="lead__by label" data-hero="by"><span>By <b>Abhinav Raj</b></span><span>Security researcher &amp; product builder</span><span>India</span></p>
     </header>
@@ -202,7 +202,10 @@ function climb() {
     <div class="climb__pin">
       <div class="climb__flood" data-climb-flood aria-hidden="true"></div>
       <div class="climb__in wrap">
-        <p class="kicker climb__k">The climb <span aria-hidden="true">/</span> Bugcrowd, 2026</p>
+        <div class="climb__head">
+          <p class="kicker climb__k">The climb <span aria-hidden="true">/</span> Bugcrowd, 2026</p>
+          <span class="climb__cue label" aria-hidden="true">Choose a month</span>
+        </div>
         <h2 class="vh" id="climb-title">From a first program in March to the global Top 15 in November</h2>
         <div class="climb__stage" aria-hidden="true">
           <p class="climb__month"><span data-climb-month>Nov</span></p>

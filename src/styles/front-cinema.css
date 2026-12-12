@@ -91,3 +91,23 @@
   position: relative;
   z-index: 1;
 }
+
+.nameplate {
+  position: relative;
+}
+.nameplate__ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* A native swipe brings the next print level with the glass. */
+.js.tier-high:not(.reduce):not(.failsafe) .spread:not(.is-pinned) .pcard {
+  transition: transform 0.55s var(--ease-press), opacity 0.45s var(--ease-set);
+}
+.js.tier-high:not(.reduce):not(.failsafe) .spread:not(.is-pinned) .pcard:not(.is-active, :focus-within) {
+  transform: perspective(900px) rotateY(-5deg) scale(0.94);
+  opacity: 0.72;
+}

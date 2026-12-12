@@ -8,14 +8,20 @@
   try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   if (reduce) d.classList.add('reduce');
 
-  // Browsers that can carry one page into the next (cross-document view
-  // transitions) turn the page as a sliding sheet, drawn by styles/sheet.css.
-  // The rest keep the burn (core/turn.js).
-  // Set TURN to 'burn' to have the burn back in every browser.
+  // Section links burn through the sheet. Product films and history
+  // navigation keep the browser's directional slide where supported.
+  // Set TURN to 'burn' to use the burn for story links as well.
   var TURN = 'sheet';
   var can = typeof CSSViewTransitionRule !== 'undefined' && 'onpagereveal' in window;
   var sheet = can && TURN === 'sheet';
   if (sheet) d.classList.add('has-sheet');
+
+  function skip(vt) {
+    // A skipped snapshot rejects ready, sometimes only when the browser
+    // restores this document from the back-forward cache.
+    vt.ready.catch(function () {});
+    vt.skipTransition();
+  }
 
   // Which way the sheet travels. Sections run left to right in the order of
   // the index; a story sits below its section. Each page leaves its place
@@ -33,7 +39,7 @@
     note();
     if (!e.viewTransition) return;
     e.viewTransition.finished.catch(function () {});
-    if (!sheet || reduce) { e.viewTransition.skipTransition(); return; }
+    if (!sheet || reduce || d.classList.contains('is-burning')) { skip(e.viewTransition); return; }
     // The pointer's lens and label are not part of the sheet being carried off.
     d.classList.add('is-swapping');
   });
@@ -44,7 +50,7 @@
     if (!can) { resolve(null); return; }
     window.addEventListener('pagereveal', function (e) {
       var vt = e.viewTransition || null;
-      if (vt && (!sheet || reduce)) { vt.skipTransition(); vt = null; }
+      if (vt && (!sheet || reduce || d.classList.contains('is-arriving'))) { skip(vt); vt = null; }
       if (vt) {
         var from = NaN;
         try { var kept = sessionStorage.getItem('from'); if (kept !== null) from = Number(kept); } catch (err) {}
@@ -61,8 +67,8 @@
   try {
     var turn = sessionStorage.getItem('turn');
     sessionStorage.removeItem('turn');
-    if (turn && !reduce && !sheet) {
-      var t = JSON.parse(turn);
+    var t = turn && JSON.parse(turn);
+    if (t && !reduce && t.to === location.pathname + location.search && Date.now() - t.time < 15000) {
       window.__turn = t;            // where the burn was lit; turn.js reads it
       d.classList.add('is-arriving');
       d.style.setProperty('--turn-letter', JSON.stringify(String(t.letter || '')));

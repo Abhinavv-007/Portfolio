@@ -216,12 +216,13 @@
   height: 100%;
   object-fit: cover;
 }
-.showreel.is-pinned .showreel__video {
-  opacity: 0;
+/* The still covers the player until the first decoded frame arrives. */
+.showreel.is-pinned .showreel__poster {
   transition: opacity 0.3s;
+  pointer-events: none;
 }
-.showreel.is-pinned .showreel__clip.is-rolling .showreel__video {
-  opacity: 1;
+.showreel.is-pinned .showreel__clip.is-rolling .showreel__poster {
+  opacity: 0;
 }
 
 /* Lower third: the credit sits under the screen, one at a time. */

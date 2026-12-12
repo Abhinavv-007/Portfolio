@@ -466,7 +466,7 @@
   }
 }
 
-/* Page turn: a black halftone burn drawn on a canvas (core/burn.js). The
+/* Page turn: a burning paper edge drawn on a canvas (core/burn.js). The
    solid cover only holds the screen for the instant before the script takes
    over on the arriving page. */
 
@@ -491,8 +491,13 @@
   background: var(--ink);
   opacity: 0;
 }
+.is-burning .turn,
 .is-arriving .turn {
   visibility: visible;
+}
+.is-burning .turn {
+  pointer-events: auto;
+  touch-action: none;
 }
 .is-arriving .turn__ink {
   opacity: 1;
@@ -505,19 +510,21 @@
   align-items: baseline;
   gap: 0.35em;
   font-family: var(--serif);
-  font-size: clamp(2.5rem, 1rem + 7vw, 7rem);
+  font-size: min(12vw, 21svh, 9rem);
   line-height: 1;
   letter-spacing: -0.04em;
-  overflow: hidden;
+  white-space: nowrap;
   padding: 0.1em 0.06em 0.16em;
 }
 .turn__letter {
   font-style: italic;
-  font-weight: 340;
+  font-weight: 300;
+  line-height: 0.72;
   color: #ff5a3c;
 }
 .turn__label {
   font-weight: 640;
+  font-variation-settings: "SOFT" 0, "WONK" 0;
 }
 .is-arriving .turn__line {
   opacity: 1;
@@ -644,4 +651,13 @@ main::after {
     transform: rotate(-14deg) scale(1.3);
     color: var(--accent-text);
   }
+}
+
+/* The index folds down along its horizontal rules. */
+.js:not(.reduce):not(.failsafe) .index__list li {
+  perspective: 650px;
+}
+.js:not(.reduce):not(.failsafe) .index:not(.is-open) .index__list a {
+  transform: translateY(100%) rotateX(-65deg);
+  transform-origin: 50% 100%;
 }

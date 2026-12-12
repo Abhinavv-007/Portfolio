@@ -125,6 +125,9 @@
   --fill: 0;
   overflow: hidden;
 }
+.spread.has-fill .pcard__media {
+  z-index: 1;
+}
 .spread.has-fill .pcard .film {
   transform-origin: 50% 50%;
   will-change: transform;
@@ -133,8 +136,8 @@
   border-color: rgb(18 17 16 / calc(0.85 * (1 - var(--fill))));
 }
 .spread.has-fill .pcard__text {
-  opacity: calc(1 - var(--fill) * 1.4);
-  translate: calc(var(--fill) * -2.5rem) 0;
+  opacity: calc(1 - var(--fill) * 4);
+  translate: calc(var(--fill) * -25%) 0;
 }
 .pcard__over {
   display: none;

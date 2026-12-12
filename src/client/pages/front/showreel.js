@@ -5,7 +5,7 @@
 import { gsap, ScrollTrigger, scroller } from '../../core/motion.js';
 import { env, clamp } from '../../core/env.js';
 
-const FPS = 24;
+const FPS = 30;
 const TAKE = 12.4;                 // every film runs 12.4 s
 const FILMS_FROM = 1.7;            // timeline time at which the films own the scroll
 const FILMS_TO = 9.75;
@@ -150,8 +150,7 @@ export function initReel(root) {
   const io = new IntersectionObserver(([e]) => {
     inView = e.isIntersecting;
     if (inView) {
-      // First film ready to go; the rest only learn their size.
-      videos.forEach((v, k) => { if (v.preload === 'none') v.preload = k === active ? 'auto' : 'metadata'; });
+      // Leave the other films on their posters until their cut.
       play(active);
       gsap.ticker.add(tick);
     } else {

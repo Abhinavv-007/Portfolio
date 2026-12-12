@@ -17,7 +17,7 @@ export const env = {
   // choreography with the expensive passes (smooth scroll, filters) left out.
   low: saveData || cores <= 4 && memory <= 2 || /[?&]tier=low\b/.test(location.search),
   saveData,
-  // Page turns are a sliding sheet (boot.js decides) rather than the burn.
+  // Native sheets are available for stories and history navigation.
   sheet: document.documentElement.classList.contains('has-sheet'),
   root: document.documentElement
 };

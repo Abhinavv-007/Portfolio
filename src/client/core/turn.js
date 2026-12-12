@@ -1,12 +1,6 @@
-// Page turns. Where the browser can carry one page into the next, the turn is
-// a sheet sliding over the last one: the browser navigates as usual, boot.js
-// names the direction and styles/sheet.css moves the two pages. This file
-// then only has to tell the page when its sheet has landed.
-// Everywhere else the turn is a burn. Leaving: the page catches fire where it
-// was touched; a black halftone burn spreads until the screen is solid char,
-// carrying the next section's folio. Arriving: the new page starts under that
-// char (boot.js arranges it before first paint) and it burns away from the
-// same spot.
+// Section turns burn out from the reader's press. The destination letter
+// holds across the document change, then flies to its place on the page.
+// Story links and browser history keep the sliding sheet where available.
 import { gsap, scroller } from './motion.js';
 import { env } from './env.js';
 import { createBurn } from './burn.js';
@@ -16,13 +10,18 @@ const canvas = turn && turn.querySelector('[data-burn]');
 const cover = turn && turn.querySelector('.turn__ink');
 const line = turn && turn.querySelector('.turn__line');
 const marks = turn && turn.querySelector('.turn__marks');
+const initial = turn && turn.querySelector('.turn__letter');
+const title = turn && turn.querySelector('.turn__label');
+let destination = null;
 let fire = null;
+let transition = null;
+let watchdog = 0;
 let leaving = false;
 
 const burn = () => fire || (fire = createBurn(canvas));
 
 // Paths that are separate publications or plain files: no page turn.
-const PLAIN = /^\/(p[1-4]|research\/press|Aether|Air-Blocks|Dash|\.well-known|media|fonts|assets)(\/|$)|\.[a-z0-9]{2,5}$/i;
+const PLAIN = /^\/(p[1-5]|research\/press|Aether|Air-Blocks|Dash|\.well-known|media|fonts|assets)(\/|$)|\.[a-z0-9]{2,5}$/i;
 
 function setLabel(letter, label) {
   env.root.style.setProperty('--turn-letter', JSON.stringify(letter || ''));
@@ -48,51 +47,85 @@ function internal(a) {
   return url;
 }
 
+function reset() {
+  clearTimeout(watchdog);
+  leaving = false;
+  transition = null;
+  env.root.classList.remove('is-arriving', 'is-burning');
+  gsap.set([cover, line, marks, initial, title], { clearProps: 'transform,opacity,color' });
+  if (fire) fire.clear();
+  if (!env.root.classList.contains('menu-open')) scroller.start();
+}
+
 function leave(url, a, point) {
   if (leaving) return;
+  // A quick second navigation may interrupt the previous reveal.
+  if (transition) transition.progress(1);
   leaving = true;
   const letter = a.dataset.turnLetter || '';
   const label = a.dataset.turnLabel || '';
-  const at = { x: point.x / window.innerWidth, y: point.y / window.innerHeight };
-  try { sessionStorage.setItem('turn', JSON.stringify({ letter, label, ...at })); } catch {}
+  const at = { x: point.x / innerWidth, y: point.y / innerHeight };
   setLabel(letter, label);
   scroller.stop();
-  gsap.set(turn, { visibility: 'visible' });
-  const go = () => { location.href = url.href; };
+  env.root.classList.add('is-burning');
+
+  const go = () => {
+    clearTimeout(watchdog);
+    const to = url.pathname + url.search;
+    try { sessionStorage.setItem('turn', JSON.stringify({ letter, label, ...at, to, time: Date.now() })); } catch {}
+    location.assign(url.href);
+    // If navigation is cancelled, release the page without navigating twice.
+    watchdog = setTimeout(reset, 4000);
+  };
+
   const state = { t: 0 };
-  burn().light(point.x, point.y);
-  gsap.timeline({ onComplete: go })
-    .to(state, { t: 1, duration: 0.72, ease: 'power1.in', onUpdate: () => burn().draw(state.t, false) }, 0)
-    .fromTo(line, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.42, ease: 'press' }, 0.36)
-    .fromTo(marks, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.46)
-    .to({}, { duration: 0.05 });
-  // Never strand the reader under the char if navigation stalls.
-  setTimeout(go, 1900);
+  const duration = env.narrow || env.low ? 0.42 : 0.52;
+  fire.light(point.x, point.y);
+  transition = gsap.timeline({ onComplete: go })
+    .to(state, { t: 1, duration, ease: 'sine.inOut', onUpdate: () => fire.draw(state.t, false) }, 0)
+    .fromTo(line, { y: 25, opacity: 0 }, { y: 0, opacity: 1, duration: 0.2, ease: 'power2.out' }, duration * 0.65)
+    .fromTo(marks, { opacity: 0 }, { opacity: 1, duration: 0.15 }, duration * 0.7);
+  watchdog = setTimeout(() => transition.progress(1), 1400);
 }
 
 export function arrive() {
   if (!env.root.classList.contains('is-arriving')) return Promise.resolve();
+  if (!burn()) {
+    reset();
+    return Promise.resolve();
+  }
   return new Promise((resolve) => {
-    const from = window.__turn || {};
-    const x = (Number.isFinite(from.x) ? from.x : 0.5) * window.innerWidth;
-    const y = (Number.isFinite(from.y) ? from.y : 0.5) * window.innerHeight;
+    const from = window.__turn;
     const state = { t: 0 };
-    burn().light(x, y);
-    burn().draw(0, true);              // the canvas takes over from the CSS cover
+    const duration = env.narrow || env.low ? 0.46 : 0.56;
+    fire.light(from.x * innerWidth, from.y * innerHeight);
+    fire.draw(0, true);
     cover.style.opacity = '0';
-    gsap.timeline({
-      onComplete: () => {
-        env.root.classList.remove('is-arriving');
-        gsap.set(turn, { visibility: 'hidden' });
-        gsap.set([cover, line, marks], { clearProps: 'all' });
-        burn().clear();
-      }
-    })
-      .to(line, { yPercent: -60, opacity: 0, duration: 0.3, ease: 'power2.in' }, 0.06)
-      .to(marks, { opacity: 0, duration: 0.25 }, 0.06)
-      .to(state, { t: 1, duration: 0.82, ease: 'power1.out', onUpdate: () => burn().draw(state.t, true) }, 0.16)
-      // The page starts moving while the char is still burning off.
-      .call(resolve, null, 0.4);
+    const tl = transition = gsap.timeline({ onComplete: reset });
+    if (destination) {
+      // Both letters are the same italic face and line box. Match their
+      // centres and font sizes, then expose the real glyph at the handoff.
+      const start = initial.getBoundingClientRect();
+      const end = destination.getBoundingClientRect();
+      const scale = parseFloat(getComputedStyle(destination).fontSize) / parseFloat(getComputedStyle(initial).fontSize);
+      // Travel sideways first so the initial clears the headline. Draw
+      // the rule and section name out of the letter as it touches down.
+      tl.to(initial, {
+        x: end.left + end.width / 2 - start.left - start.width / 2,
+        duration: duration * 0.84, ease: 'ink'
+      }, 0.06)
+      .to(initial, {
+        y: end.top + end.height / 2 - start.top - start.height / 2,
+        scale, color: getComputedStyle(destination).color, duration, ease: 'ink'
+      }, 0.06)
+      .fromTo(destination.closest('.flag'), { clipPath: 'inset(0 100% 0 0)' }, {
+        clipPath: 'inset(0 0% 0 0)', duration: 0.36, ease: 'power2.out', clearProps: 'clipPath'
+      }, 0.06 + duration * 0.73);
+    }
+    tl.to(destination ? title : line, { y: -24, opacity: 0, duration: 0.18, ease: 'power2.in' }, 0.02)
+      .to(marks, { opacity: 0, duration: 0.18 }, 0.02)
+      .to(state, { t: 1, duration, ease: 'power1.inOut', onUpdate: () => fire.draw(state.t, true) }, 0.06)
+      .call(resolve, null, 0.15);
   });
 }
 
@@ -113,6 +146,12 @@ export async function landed() {
 
 export function initTurn() {
   if (!turn) return;
+
+  const flag = document.querySelector('.flag__letter');
+  if (flag && !env.low && !location.hash && window.__turn?.letter === flag.textContent.trim()) {
+    destination = flag;
+    flag.closest('.flag').classList.add('is-carried');
+  }
 
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -139,7 +178,8 @@ export function initTurn() {
     }
 
     if (env.reduce) return; // a plain navigation is the right transition here
-    if (env.sheet) return;  // the browser turns the page itself: styles/sheet.css
+    if (env.sheet && !/^[A-F]$/.test(a.dataset.turnLetter || '')) return;
+    if (!burn()) return;
     e.preventDefault();
     // Light the page where it was touched. A keyboard "click" has no
     // position, so use the middle of the link itself.
@@ -160,14 +200,17 @@ export function initTurn() {
   document.addEventListener('touchstart', warm, { capture: true, passive: true });
   document.addEventListener('focusin', warm);
 
-  // Coming back through the back-forward cache: nothing may be left burnt.
+  // BFCache can freeze even a pending timer. Never replay an old
+  // navigation when the reader goes back.
+  window.addEventListener('pagehide', () => {
+    clearTimeout(watchdog);
+    if (leaving) transition.kill();
+    else if (transition) transition.progress(1);
+  });
   window.addEventListener('pageshow', (e) => {
-    if (!e.persisted) return;
-    leaving = false;
-    env.root.classList.remove('is-arriving');
-    gsap.set(turn, { visibility: 'hidden' });
-    gsap.set([cover, line, marks], { clearProps: 'all' });
-    if (fire) fire.clear();
-    scroller.start();
+    if (e.persisted) {
+      transition = null;
+      reset();
+    }
   });
 }

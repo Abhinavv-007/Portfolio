@@ -1,6 +1,8 @@
 /* A1: nameplate, lead story, the index box. */
 
 .front {
+  /* Keep the nameplate margin on the sheet, above the sticky colophon. */
+  display: flow-root;
   padding-bottom: var(--space-3);
 }
 
@@ -171,7 +173,8 @@
   padding-bottom: 0.6rem;
   border-bottom: 1px solid var(--rule);
 }
-.plate__tip--touch {
+.plate__tip--touch,
+.plate__frame:not(.is-live) + figcaption .plate__tip {
   display: none;
 }
 @media (hover: none), (pointer: coarse) {
@@ -295,7 +298,7 @@
   inset: 0;
   background: var(--ink);
   transform: scaleY(0);
-  transform-origin: center bottom;
+  transform-origin: center var(--ink-edge, bottom);
   transition: transform 0.45s var(--ease-press);
   z-index: -1;
 }
